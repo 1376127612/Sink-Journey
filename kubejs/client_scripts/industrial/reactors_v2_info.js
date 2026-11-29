@@ -13,28 +13,24 @@
 RecipeViewerEvents.addInformation('item', event => {
     var pages = {}
 
-    pages['mmcr:universal_reactor_controller'] = [
-        'jei.kubejs.universal_reactor.info',
-        'jei.kubejs.universal_reactor.pools',
-        'jei.kubejs.universal_reactor.catalyst'
-    ]
-    pages['mmcr:column_reactor_controller'] = [
-        'jei.kubejs.column_reactor.info',
-        'jei.kubejs.column_reactor.pools'
-    ]
+    // 四档 × 两族 × 大小两端，说明页按族挂（档位差异在正文里写）
+    var grades = ['basic', 'improved', 'advanced', 'perfect']
 
-    var reactorGrades = ['stainless', 'titanium', 'cobalt']
-    var columnGrades = ['inconel', 'titanium', 'cobalt']
-
-    for (var i = 0; i < reactorGrades.length; i++) {
-        pages['mmcr:large_reactor_' + reactorGrades[i] + '_controller'] = [
+    for (var i = 0; i < grades.length; i++) {
+        pages['mmcr:universal_reactor_' + grades[i] + '_controller'] = [
+            'jei.kubejs.universal_reactor.info',
+            'jei.kubejs.universal_reactor.pools',
+            'jei.kubejs.universal_reactor.catalyst'
+        ]
+        pages['mmcr:large_reactor_' + grades[i] + '_controller'] = [
             'jei.kubejs.large_reactor.info',
             'jei.kubejs.large_reactor.ports'
         ]
-    }
-
-    for (var j = 0; j < columnGrades.length; j++) {
-        pages['mmcr:large_column_' + columnGrades[j] + '_controller'] = [
+        pages['mmcr:column_reactor_' + grades[i] + '_controller'] = [
+            'jei.kubejs.column_reactor.info',
+            'jei.kubejs.column_reactor.pools'
+        ]
+        pages['mmcr:large_column_' + grades[i] + '_controller'] = [
             'jei.kubejs.large_column.info'
         ]
     }

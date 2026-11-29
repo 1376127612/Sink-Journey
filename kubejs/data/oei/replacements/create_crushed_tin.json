@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_tin"
+  ],
+  "resultItems": "industrialupgrade:crushed/tin",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

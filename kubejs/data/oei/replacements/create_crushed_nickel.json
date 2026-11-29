@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_nickel"
+  ],
+  "resultItems": "industrialupgrade:crushed/nickel",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

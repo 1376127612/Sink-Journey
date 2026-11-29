@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_aluminum"
+  ],
+  "resultItems": "industrialupgrade:crushed/aluminium",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

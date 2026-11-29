@@ -1,58 +1,71 @@
 // ============================================================
-// 通用反应器（两台）—— 结构与配方
+// 通用反应器（两族 × 四档 × 大小两端）—— 结构与配方
 // ------------------------------------------------------------
 // 机器与内件注册见 startup_scripts/industrial/reactors_v2.js。
 //
-//   通用反应器     3×3×6   气固 / 流化 / 高压 / 管式裂解（控制器里选池）
-//   通用塔器       3×3×8   塔器（气液吸收 / 反应精馏）
+//   档位  基础 / 改良 / 高级 / 完美（与仓、与 IU 机器等级、与六档釜同一套）
+//   标准  通用反应器 3×3×6   气固 / 流化 / 高压 / 管式裂解（控制器里选池）
+//         通用塔器   3×3×8   塔器（气液吸收 / 反应精馏）
+//   大型  通用反应器 5×5×7~10、塔器 5×5×9~12，是标准机型的放大升级版
 //
-// 通用反应器结构（控制器朝北时为列，C 在北墙中层）：
+// 四档 × 两族 × 大小两端 = 16 台，端口位全部锁在本档：
+// 基础位只认 mmcr:*_basic 那套仓，放别的档的仓组不起来，壳与能量仓也同档。
 //
-//   y0  XXX      F = 流体输入（北）      I = 物品输入（西）   J = 流体输入（东）
-//       XCX      R = 催化剂等级槽（北）  G/K = 流体输出（北/东）
+// MMCR 的 pattern(...) 一次收一张「竖直切面」，不是模型机那种「一层一层往上叠」：
+// 一次调用 = 一个 Z 位置上的整面墙，行是 Y（注册时按自下而上排好），切面沿 Z 推进。
+// 按「一层一层叠」写的话，3×3×8 会变成一个 3 高 × 8 长的横躺结构——塔器就是这么躺下的。
+// 所以下面全部按 y 分层写（levels[y][z]，y 从上往下），registerStructure 负责转置成切面。
+//
+// 机壳 X 用 sinkjourneycore:reactor_casing_<档>：四档各一种方块，Athena 连通纹理，
+// 控制器与仓的 appearance 指到同一个方块，成型后整台机器是一张连续钢板。
+//
+// 通用反应器（每层三行 = z 由北到南）：
+//
+//   y5  XHX      F = 流体输入（北）      I = 物品输入（西）   J = 流体输入（东）
+//       XXX      R = 催化剂等级槽（北）  G/K = 流体输出（北/东）
 //       XXX      O = 物品输出（西）      P = 耐压容器槽（北）
-//   y1  XFX      E = 能量输入（南）      H = 热量仓（北，可选：机壳或热量仓）
-//       I J
-//       XXX
-//   y2  XRX      T = 炉管等级槽（南，管式裂解用）
-//       X X
-//       XTX
+//   y4  XPX      E = 能量输入（南）      T = 炉管等级槽（南）
+//       X X      H = 热量仓（北，可选）  C = 控制器（北墙底层）
+//       XEX
 //   y3  XGX
 //       O K
 //       XXX
-//   y4  XPX
+//   y2  XRX
 //       X X
-//       XEX
-//   y5  XHX
-//       X X
+//       XTX
+//   y1  XFX
+//       I J
+//       XXX
+//   y0  XCX
+//       XXX
 //       XXX
 //
-// 塔器结构：
+// 塔器：
 //
-//   y0  XXX      C = 控制器（北墙中层）
-//       XCX
-//       XXX
-//   y1  XFX      F = 气体输入（北，塔底进气）  O = 液体输出（南，塔底釜液）
+//   y7  XEX      C = 控制器（北墙底层）  E = 能量输入（北）  H = 热量仓（南，可选）
+//       XXX      F = 气体输入（北，塔底进气）  O = 液体输出（南，塔底釜液）
+//       XHX      A = 液体输入（北，塔顶回流/吸收剂）  K = 气体输出（南，尾气）
+//   y6  XAX      T = 塔板等级槽（北）    R = 树脂等级槽（北，反应精馏用）
 //       X X
-//       XOX
-//   y2  XXX
-//       X X
-//       XXX
-//   y3  XTX      T = 塔板等级槽（北）
+//       XKX
+//   y5  XRX
 //       X X
 //       XXX
 //   y4  XXX
 //       X X
 //       XXX
-//   y5  XRX      R = 树脂等级槽（北，反应精馏用）
+//   y3  XTX
 //       X X
 //       XXX
-//   y6  XAX      A = 液体输入（北，塔顶回流/吸收剂）  K = 气体输出（南，尾气）
+//   y2  XXX
 //       X X
-//       XKX
-//   y7  XEX      E = 能量输入（北）  H = 热量仓（南，可选）
+//       XXX
+//   y1  XFX
 //       X X
-//       XHX
+//       XOX
+//   y0  XCX
+//       XXX
+//       XXX
 //
 // 温度门槛（mmcr:heat_input_hatch + mekanism:temperature）先不写进配方：
 // 本包还没有热输入来源，热源链条要在中期验证后再收紧。热量仓位置已经留出来了。
@@ -63,14 +76,35 @@
 MMCREvents.server(event => {
     const api = event.getAPI()
 
-    const CATALYST = 'industrialupgrade:baseblockalloy/inconel'
-    const COLUMN = 'industrialupgrade:baseblockalloy/stainless_steel'
+    // 一套表驱动四档 × 两族 × 大小两端：
+    //   [档名, 本档机壳, 本档端口时代, 本档能量仓, 大型机型的垫层数]
+    // 档名与仓、与 IU 机器等级、与六档釜同一套：基础 → 改良 → 高级 → 完美。
+    const GRADES = [
+        ['basic', 'sinkjourneycore:reactor_casing_basic', 'basic', 'mmcr:energy_input_hatch_reinforced', 0],
+        ['improved', 'sinkjourneycore:reactor_casing_improved', 'improved', 'mmcr:energy_input_hatch_big', 1],
+        ['advanced', 'sinkjourneycore:reactor_casing_advanced', 'advanced', 'mmcr:energy_input_hatch_huge', 2],
+        ['perfect', 'sinkjourneycore:reactor_casing_perfect', 'perfect', 'mmcr:energy_input_hatch_ludicrous', 3]
+    ]
 
-    // 每台结构单独 try：MMCR 0.1.7 同一会话不允许结构 id 注册第二次。
-    const registerStructure = (id, layers, casing, ports) => {
+    // levels[y][z]：y 0 是顶层（和文件头的图同一顺序），z 由北到南。
+    // 注册时转置：每个 z 一张切面，行按 y 升序（MMCR 的 row 0 = 最底层）。
+    const registerStructure = (id, levels, casing, ports) => {
+        var depth = levels[0].length
+        var width = levels[0][0].length
+        for (var li = 0; li < levels.length; li++) {
+            if (levels[li].length !== depth) throw new Error(id + ' 第 ' + li + ' 层的 Z 切片数不一致')
+            for (var zi = 0; zi < depth; zi++) {
+                if (levels[li][zi].length !== width) throw new Error(id + ' 第 ' + li + ' 层第 ' + zi + ' 片宽度不一致')
+            }
+        }
+
         try {
             var built = event.createStructure(id)
-            for (var li = 0; li < layers.length; li++) built.pattern(layers[li])
+            for (var z = 0; z < depth; z++) {
+                var rows = []
+                for (var y = levels.length - 1; y >= 0; y--) rows.push(levels[y][z])
+                built.pattern(rows)
+            }
             built.set('X', api.block(casing))
             for (var key in ports) built.set(key, ports[key])
             built.controller('C').build()
@@ -79,69 +113,78 @@ MMCREvents.server(event => {
         }
     }
 
-    registerStructure('sinkjourney:universal_reactor', [
-        ['XXX', 'XCX', 'XXX'],
-        ['XFX', 'I J', 'XXX'],
-        ['XRX', 'X X', 'XTX'],
-        ['XGX', 'O K', 'XXX'],
+    // ---- 标准反应器（3×3×6）----
+    const REACTOR_LEVELS = [
+        ['XHX', 'XXX', 'XXX'],
         ['XPX', 'X X', 'XEX'],
-        ['XHX', 'X X', 'XXX']
-    ], CATALYST, {
-        F: api.anyOfFluidInput(),
-        J: api.anyOfFluidInput(),
-        G: api.anyOfFluidOutput(),
-        K: api.anyOfFluidOutput(),
-        I: api.anyOfItemInput(),
-        O: api.anyOfItemOutput(),
-        R: api.levelSlot('sinkjourney:catalyst'),
-        T: api.levelSlot('sinkjourney:furnace_tube'),
-        P: api.levelSlot('sinkjourney:pressure_vessel'),
-        E: api.anyOfEnergyInput(),
-        H: api.anyOf(api.block(CATALYST), api.anyOfHeatPorts())
-    })
+        ['XGX', 'O K', 'XXX'],
+        ['XRX', 'X X', 'XTX'],
+        ['XFX', 'I J', 'XXX'],
+        ['XCX', 'XXX', 'XXX']
+    ]
 
-    registerStructure('sinkjourney:column_reactor', [
-        ['XXX', 'XCX', 'XXX'],
-        ['XFX', 'X X', 'XOX'],
+    // ---- 标准塔器（3×3×8）----
+    const COLUMN_LEVELS = [
+        ['XEX', 'XXX', 'XHX'],
+        ['XAX', 'X X', 'XKX'],
+        ['XRX', 'X X', 'XXX'],
         ['XXX', 'X X', 'XXX'],
         ['XTX', 'X X', 'XXX'],
         ['XXX', 'X X', 'XXX'],
-        ['XRX', 'X X', 'XXX'],
-        ['XAX', 'X X', 'XKX'],
-        ['XEX', 'X X', 'XHX']
-    ], COLUMN, {
-        F: api.anyOfFluidInput(),
-        A: api.anyOfFluidInput(),
-        O: api.anyOfFluidOutput(),
-        K: api.anyOfFluidOutput(),
-        T: api.levelSlot('sinkjourney:tray'),
-        R: api.levelSlot('sinkjourney:resin'),
-        E: api.anyOfEnergyInput(),
-        H: api.anyOf(api.block(COLUMN), api.anyOfHeatPorts())
-    })
-
-    // ---- 大型通用反应器（三档：不锈钢 → 钛 → 钴铬）----
-    // 5×5 底，高度 7/8/9；仓锁在本档，放别的档的仓组不起来（与六档釜同一套规则）。
-    // 端口按大宗与多股工艺留：4 流体进 / 5 流体出 / 1 物品对，两路能量、热量进出口各一。
-    const LARGE_REACTOR = [
-        ['stainless', 'industrialupgrade:baseblockalloy/stainless_steel', 'improved', 'mmcr:energy_input_hatch_big', 0],
-        ['titanium', 'industrialupgrade:baseblockingot/titanium', 'advanced', 'mmcr:energy_input_hatch_huge', 1],
-        ['cobalt', 'industrialupgrade:baseblockalloy1/cobalt_chrome', 'perfect', 'mmcr:energy_input_hatch_ludicrous', 2]
+        ['XFX', 'X X', 'XOX'],
+        ['XCX', 'XXX', 'XXX']
     ]
 
-    const registerLargeReactor = (id, casing, era, energy, padding) => {
-        var layers = [
-            ['XXCXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX'],
-            ['XFIFX', 'J   K', 'X   X', 'X   X', 'XXAXX'],
-            ['XXRXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
-            ['XXPXX', 'X   X', 'X   X', 'X   X', 'XXTXX']
-        ]
-        for (var pi = 0; pi < padding; pi++) layers.push(['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
-        layers.push(['XGOGX', 'M   N', 'X   X', 'X   X', 'XXSXX'])
-        layers.push(['XXEXX', 'H   W', 'X   X', 'X   X', 'XXEXX'])
-        layers.push(['XXXXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX'])
+    for (var gi = 0; gi < GRADES.length; gi++) {
+        var grade = GRADES[gi][0]
+        var casing = GRADES[gi][1]
+        var era = GRADES[gi][2]
+        var energy = GRADES[gi][3]
 
-        registerStructure('sinkjourney:large_reactor_' + id, layers, casing, {
+        registerStructure('sinkjourney:universal_reactor_' + grade, REACTOR_LEVELS, casing, {
+            F: 'mmcr:fluid_input_hatch_' + era,
+            J: 'mmcr:fluid_input_hatch_' + era,
+            G: 'mmcr:fluid_output_hatch_' + era,
+            K: 'mmcr:fluid_output_hatch_' + era,
+            I: 'mmcr:item_input_bus_' + era,
+            O: 'mmcr:item_output_bus_' + era,
+            R: api.levelSlot('sinkjourney:catalyst'),
+            T: api.levelSlot('sinkjourney:furnace_tube'),
+            P: api.levelSlot('sinkjourney:pressure_vessel'),
+            E: energy,
+            H: api.anyOf(api.block(casing), api.anyOfHeatPorts())
+        })
+
+        registerStructure('sinkjourney:column_reactor_' + grade, COLUMN_LEVELS, casing, {
+            F: 'mmcr:fluid_input_hatch_' + era,
+            A: 'mmcr:fluid_input_hatch_' + era,
+            O: 'mmcr:fluid_output_hatch_' + era,
+            K: 'mmcr:fluid_output_hatch_' + era,
+            T: api.levelSlot('sinkjourney:tray'),
+            R: api.levelSlot('sinkjourney:resin'),
+            E: energy,
+            H: api.anyOf(api.block(casing), api.anyOfHeatPorts())
+        })
+    }
+
+    // ---- 大型反应器（5×5×7~10）----
+    // 端口按大宗与多股工艺留：4 流体进 / 5 流体出 / 1 物品对，两路能量、热量进出口各一。
+    const registerLargeReactor = (id, casing, era, energy, padding) => {
+        var levels = [
+            ['XXXXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX'],
+            ['XXEXX', 'H   W', 'X   X', 'X   X', 'XXEXX'],
+            ['XGOGX', 'M   N', 'X   X', 'X   X', 'XXSXX'],
+            ['XXPXX', 'X   X', 'X   X', 'X   X', 'XXTXX'],
+            ['XXRXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
+            ['XFIFX', 'J   K', 'X   X', 'X   X', 'XXAXX'],
+            ['XXCXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX']
+        ]
+        // padding 层插在进料层和内件层之间：塔身长一档
+        for (var pi = 0; pi < padding; pi++) {
+            levels.splice(5, 0, ['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
+        }
+
+        registerStructure(id, levels, casing, {
             F: 'mmcr:fluid_input_hatch_' + era,
             J: 'mmcr:fluid_input_hatch_' + era,
             K: 'mmcr:fluid_input_hatch_' + era,
@@ -161,34 +204,26 @@ MMCREvents.server(event => {
         })
     }
 
-    for (var ri = 0; ri < LARGE_REACTOR.length; ri++) {
-        registerLargeReactor(LARGE_REACTOR[ri][0], LARGE_REACTOR[ri][1], LARGE_REACTOR[ri][2], LARGE_REACTOR[ri][3], LARGE_REACTOR[ri][4])
-    }
-
-    // ---- 大型塔器（三档）----
-    // 5×5 底，高度 9/10/11；两个塔板槽分上下两段，树脂槽在塔顶下沿，
-    // 气体两路进、液体两路进（塔顶回流 + 塔底回流），塔底三路出、塔顶一路尾气。
-    const LARGE_COLUMN = [
-        ['inconel', 'industrialupgrade:baseblockalloy/inconel', 'improved', 'mmcr:energy_input_hatch_big', 0],
-        ['titanium', 'industrialupgrade:baseblockingot/titanium', 'advanced', 'mmcr:energy_input_hatch_huge', 1],
-        ['cobalt', 'industrialupgrade:baseblockalloy1/cobalt_chrome', 'perfect', 'mmcr:energy_input_hatch_ludicrous', 2]
-    ]
-
+    // ---- 大型塔器（5×5×9~12）----
+    // 两个塔板槽分上下两段，树脂槽在塔顶下沿；气体两路进、液体两路进，
+    // 塔底三路出、塔顶一路尾气。
     const registerLargeColumn = (id, casing, era, energy, padding) => {
-        var layers = [
-            ['XXCXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX'],
+        var levels = [
+            ['XXEXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXWXX'],
+            ['XXAXX', 'X   X', 'X   X', 'X   X', 'XXQXX'],
+            ['XXRXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
+            ['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
+            ['XXTXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
+            ['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
+            ['XXTXX', 'X   X', 'X   X', 'X   X', 'XXXXX'],
             ['XFFXX', 'J   K', 'X   X', 'X   X', 'XOOOX'],
-            ['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX']
+            ['XXCXX', 'XXXXX', 'XXXXX', 'XXXXX', 'XXXXX']
         ]
-        for (var ci = 0; ci < padding; ci++) layers.push(['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
-        layers.push(['XXTXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
-        layers.push(['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
-        layers.push(['XXTXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
-        layers.push(['XXRXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
-        layers.push(['XXAXX', 'X   X', 'X   X', 'X   X', 'XXQXX'])
-        layers.push(['XXEXX', 'X   X', 'X   X', 'X   X', 'XXWXX'])
+        for (var ci = 0; ci < padding; ci++) {
+            levels.splice(7, 0, ['XXXXX', 'X   X', 'X   X', 'X   X', 'XXXXX'])
+        }
 
-        registerStructure('sinkjourney:large_column_' + id, layers, casing, {
+        registerStructure(id, levels, casing, {
             F: 'mmcr:fluid_input_hatch_' + era,
             J: 'mmcr:fluid_input_hatch_' + era,
             K: 'mmcr:fluid_input_hatch_' + era,
@@ -202,8 +237,9 @@ MMCREvents.server(event => {
         })
     }
 
-    for (var ci2 = 0; ci2 < LARGE_COLUMN.length; ci2++) {
-        registerLargeColumn(LARGE_COLUMN[ci2][0], LARGE_COLUMN[ci2][1], LARGE_COLUMN[ci2][2], LARGE_COLUMN[ci2][3], LARGE_COLUMN[ci2][4])
+    for (var gj = 0; gj < GRADES.length; gj++) {
+        registerLargeReactor('sinkjourney:large_reactor_' + GRADES[gj][0], GRADES[gj][1], GRADES[gj][2], GRADES[gj][3], GRADES[gj][4])
+        registerLargeColumn('sinkjourney:large_column_' + GRADES[gj][0], GRADES[gj][1], GRADES[gj][2], GRADES[gj][3], GRADES[gj][4])
     }
 })
 
@@ -240,48 +276,36 @@ ServerEvents.recipes(event => {
     const SO3 = 'industrialupgrade:iufluidsulfurtrioxide'
     const SULFURIC = 'industrialupgrade:iufluidsulfuricacid'
 
-    // ---- 控制器 ----
-    event.shaped('mmcr:universal_reactor_controller', [
-        'PCP',
-        'CSC',
-        'PCP'
-    ], {
-        P: 'industrialupgrade:baseblockalloy/inconel',
-        C: 'industrialupgrade:itemplates/titanium_plate',
-        S: 'create:precision_mechanism'
-    }).id('kubejs:reactors/universal_reactor_controller')
-
-    const LARGE_CONTROLLERS = [
-        ['large_reactor_stainless', 'industrialupgrade:baseblockalloy/stainless_steel', { tag: 'c:plates/steel' }],
-        ['large_reactor_titanium', 'industrialupgrade:baseblockingot/titanium', { item: 'industrialupgrade:itemplates/titanium_plate' }],
-        ['large_reactor_cobalt', 'industrialupgrade:baseblockalloy1/cobalt_chrome', { tag: 'c:plates/niobiumtitanium' }],
-        ['large_column_inconel', 'industrialupgrade:baseblockalloy/inconel', { item: 'industrialupgrade:itemplates/nickel_plate' }],
-        ['large_column_titanium', 'industrialupgrade:baseblockingot/titanium', { item: 'industrialupgrade:itemplates/titanium_plate' }],
-        ['large_column_cobalt', 'industrialupgrade:baseblockalloy1/cobalt_chrome', { tag: 'c:plates/niobiumtitanium' }]
+    // ---- 机壳 ----
+    // 配方在 industrial/casings.js（六档，反应器与釜共用）；这里只要 id 与本档板。
+    const GRADES = [
+        ['basic', 'sinkjourneycore:reactor_casing_basic', { tag: 'c:plates/steel' }],
+        ['improved', 'sinkjourneycore:reactor_casing_improved', { item: 'industrialupgrade:itemplates/nickel_plate' }],
+        ['advanced', 'sinkjourneycore:reactor_casing_advanced', { item: 'industrialupgrade:itemplates/titanium_plate' }],
+        ['perfect', 'sinkjourneycore:reactor_casing_perfect', { tag: 'c:plates/niobiumtitanium' }]
     ]
 
-    for (var xi = 0; xi < LARGE_CONTROLLERS.length; xi++) {
-        var row = LARGE_CONTROLLERS[xi]
-        event.shaped('mmcr:' + row[0] + '_controller', [
-            'PCP',
-            'CSC',
-            'PCP'
-        ], {
-            P: row[1],
-            C: row[2],
-            S: 'create:precision_mechanism'
-        }).id('kubejs:reactors/' + row[0] + '_controller')
-    }
+    // ---- 控制器：四档 × 四条线，全部只用本档壳 + 本档板 ----
+    const CONTROLLER_FAMILIES = [
+        'universal_reactor',
+        'large_reactor',
+        'column_reactor',
+        'large_column'
+    ]
 
-    event.shaped('mmcr:column_reactor_controller', [
-        'PCP',
-        'CSC',
-        'PCP'
-    ], {
-        P: 'industrialupgrade:baseblockalloy/stainless_steel',
-        C: 'industrialupgrade:itemplates/steel_plate',
-        S: 'create:precision_mechanism'
-    }).id('kubejs:reactors/column_reactor_controller')
+    for (var gi = 0; gi < GRADES.length; gi++) {
+        for (var fi = 0; fi < CONTROLLER_FAMILIES.length; fi++) {
+            event.shaped('mmcr:' + CONTROLLER_FAMILIES[fi] + '_' + GRADES[gi][0] + '_controller', [
+                'PCP',
+                'CSC',
+                'PCP'
+            ], {
+                P: GRADES[gi][1],
+                C: GRADES[gi][2],
+                S: 'create:precision_mechanism'
+            }).id('kubejs:reactors/' + CONTROLLER_FAMILIES[fi] + '_' + GRADES[gi][0] + '_controller')
+        }
+    }
 
     // 内件不另造方块：催化剂槽与耐压槽放的就是等级定义里的那些合金块（见 startup 脚本），
     // 台子上要换催化剂，把槽里的块换掉就行——这就是"内件决定工艺"的操作面。
@@ -642,5 +666,5 @@ ServerEvents.recipes(event => {
         }).id('kubejs:reactors/cracker_' + tube)
     }
 
-    console.info('[化工] 通用反应器就绪：反应器 15 条（固定床 6 / 流化床 2 / 高压 3 / 管式裂解 4）、塔器 4 条（吸收 3 / 精馏 1）；大型各三档')
+    console.info('[化工] 通用反应器就绪：反应器 15 条（固定床 6 / 流化床 2 / 高压 3 / 管式裂解 4）、塔器 4 条（吸收 3 / 精馏 1）；两族各四档、标准与大型共 16 台')
 })

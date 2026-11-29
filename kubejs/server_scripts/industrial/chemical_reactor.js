@@ -12,21 +12,28 @@
 //
 // 结构都是「控制器在下、进料在中、出料在上、能量封顶」：
 //
-//   y0  XCX        C = 控制器（北墙中层）
+//   y3  XEX        E = 本档能量输入仓（北墙）
 //       XXX
-//       XXX
-//   y1  XFX        F/J = 本档流体输入仓（北墙、东墙）
-//       IXJ        I   = 本档物品输入总线（西墙）
-//       XAX        A   = 气压输入接口（南墙，加压液相反应用）
+//       XLX        L = 衬里槽（南墙，搪玻璃 / 不锈钢 / 钛）
 //   y2  XGX        G/K = 本档流体输出仓（北墙、东墙）
 //       OXK        O   = 本档物品输出总线（西墙，固体反应釜类配方用）
 //       XRX        R   = 搅拌槽（南墙，桨式 / 涡轮 / 螺带）
-//   y3  XEX        E   = 本档能量输入仓
+//   y1  XFX        F/J = 本档流体输入仓（北墙、东墙）
+//       IXJ        I   = 本档物品输入总线（西墙）
+//       XAX        A   = 气压输入接口（南墙，加压液相反应用）
+//   y0  XCX        C = 控制器（北墙中层）
 //       XXX
-//       XLX        L   = 衬里槽（南墙，搪玻璃 / 不锈钢 / 钛）
+//       XXX
 //
 // 蒸汽之后的每一档在进料层与出料层之间多垫机壳层（0/1/1/2/3 层），
 // 体积就是它们的材料成本；换档只换机壳与仓，不动配方池。
+//
+// 轴向：MMCR 的 pattern(...) 一次是「竖直切面」——每一行是 Y（自下而上），
+// 调用顺序沿 Z 推进；把 3×3 的一层整层塞进一次 pattern 会让整台釜横躺。
+// 所以下面按 y 层写（levels[y][z]，y 从上往下），由 registerGrade 转置成切面。
+//
+// 机壳 X 用 sinkjourneycore:reactor_casing_<档>：六档各一种方块，Athena 连通纹理，
+// 控制器与仓的 appearance 指到同一个方块，成型后整台釜是一张连续钢板。
 //
 // 配方池按工艺类别拆开（见下），JEI 每池一个页签：
 //   chemical_reactor_recycle 氯循环      chemical_reactor_polymer 聚合与固化
@@ -56,12 +63,12 @@ MMCREvents.server(event => {
 
     // id / 机壳 / 仓后缀 / 能量仓 / 额外机壳层数
     const GRADES = [
-        ['kinetic', 'create:brass_casing', 'kinetic', 'mmcr:energy_input_hatch_small', 0],
-        ['steam', 'industrialupgrade:blockresource/steel_block', 'steam', 'mmcr:energy_input_hatch', 0],
-        ['basic', 'industrialupgrade:baseblockalloy/stainless_steel', 'basic', 'mmcr:energy_input_hatch_reinforced', 1],
-        ['improved', 'industrialupgrade:baseblockalloy/inconel', 'improved', 'mmcr:energy_input_hatch_big', 1],
-        ['advanced', 'industrialupgrade:baseblockingot/titanium', 'advanced', 'mmcr:energy_input_hatch_huge', 2],
-        ['perfect', 'industrialupgrade:baseblockalloy1/cobalt_chrome', 'perfect', 'mmcr:energy_input_hatch_ludicrous', 3]
+        ['kinetic', 'sinkjourneycore:reactor_casing_kinetic', 'kinetic', 'mmcr:energy_input_hatch_small', 0],
+        ['steam', 'sinkjourneycore:reactor_casing_steam', 'steam', 'mmcr:energy_input_hatch', 0],
+        ['basic', 'sinkjourneycore:reactor_casing_basic', 'basic', 'mmcr:energy_input_hatch_reinforced', 1],
+        ['improved', 'sinkjourneycore:reactor_casing_improved', 'improved', 'mmcr:energy_input_hatch_big', 1],
+        ['advanced', 'sinkjourneycore:reactor_casing_advanced', 'advanced', 'mmcr:energy_input_hatch_huge', 2],
+        ['perfect', 'sinkjourneycore:reactor_casing_perfect', 'perfect', 'mmcr:energy_input_hatch_ludicrous', 3]
     ]
 
     // 坑：Rhino 会把函数体里的 const/let 提到外层函数作用域，同一个结构函数被调用第二次
@@ -76,17 +83,23 @@ MMCREvents.server(event => {
     const registerGrade = (id, casing, era, energy, padding) => {
         var structureId = 'sinkjourney:chemical_reactor_' + id
 
-        var layers = [
-            ['XCX', 'XXX', 'XXX'],
-            ['XFX', 'IXJ', 'XAX']
+        // levels[y][z]，y 从上往下；表层（能量）朝上，控制器垫底
+        var levels = [
+            ['XEX', 'XXX', 'XLX'],
+            ['XGX', 'OXK', 'XRX']
         ]
-        for (var pi = 0; pi < padding; pi++) layers.push(['XXX', 'XXX', 'XXX'])
-        layers.push(['XGX', 'OXK', 'XRX'])
-        layers.push(['XEX', 'XXX', 'XLX'])
+        for (var pi = 0; pi < padding; pi++) levels.push(['XXX', 'XXX', 'XXX'])
+        levels.push(['XFX', 'IXJ', 'XAX'])
+        levels.push(['XCX', 'XXX', 'XXX'])
 
         try {
             var built = event.createStructure(structureId)
-            for (var li = 0; li < layers.length; li++) built.pattern(layers[li])
+            // pattern(...) 一次是一面竖直切面：行 = Y 自下而上，切面沿 Z 推进
+            for (var z = 0; z < 3; z++) {
+                var rows = []
+                for (var y = levels.length - 1; y >= 0; y--) rows.push(levels[y][z])
+                built.pattern(rows)
+            }
 
             built
                 .set('X', api.block(casing))
@@ -120,13 +133,14 @@ ServerEvents.recipes(event => {
 
     // ---- 控制器 ----
     // 八块本档机壳 + 四块本档板 + 一个本档核心。
+    // 机壳配方在 industrial/casings.js（反应器与釜共用的六个档位）。
     const CONTROLLERS = [
-        ['kinetic', 'create:brass_casing', { item: 'create:brass_sheet' }],
-        ['steam', 'industrialupgrade:blockresource/steel_block', { item: 'industrialupgrade:itemplates/steel_plate' }],
-        ['basic', 'industrialupgrade:baseblockalloy/stainless_steel', { tag: 'c:plates/steel' }],
-        ['improved', 'industrialupgrade:baseblockalloy/inconel', { item: 'industrialupgrade:itemplates/nickel_plate' }],
-        ['advanced', 'industrialupgrade:baseblockingot/titanium', { item: 'industrialupgrade:itemplates/titanium_plate' }],
-        ['perfect', 'industrialupgrade:baseblockalloy1/cobalt_chrome', { tag: 'c:plates/niobiumtitanium' }]
+        ['kinetic', 'sinkjourneycore:reactor_casing_kinetic', { item: 'create:brass_sheet' }],
+        ['steam', 'sinkjourneycore:reactor_casing_steam', { item: 'industrialupgrade:itemplates/steel_plate' }],
+        ['basic', 'sinkjourneycore:reactor_casing_basic', { tag: 'c:plates/steel' }],
+        ['improved', 'sinkjourneycore:reactor_casing_improved', { item: 'industrialupgrade:itemplates/nickel_plate' }],
+        ['advanced', 'sinkjourneycore:reactor_casing_advanced', { item: 'industrialupgrade:itemplates/titanium_plate' }],
+        ['perfect', 'sinkjourneycore:reactor_casing_perfect', { tag: 'c:plates/niobiumtitanium' }]
     ]
 
     for (const [id, casing, plate] of CONTROLLERS) {

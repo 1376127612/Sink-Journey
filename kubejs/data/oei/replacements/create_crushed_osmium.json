@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_osmium"
+  ],
+  "resultItems": "industrialupgrade:crushed/osmium",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

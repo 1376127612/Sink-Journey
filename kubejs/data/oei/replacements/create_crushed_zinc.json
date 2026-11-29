@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_zinc"
+  ],
+  "resultItems": "industrialupgrade:crushed/zinc",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

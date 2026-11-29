@@ -52,6 +52,14 @@
 
 > 「产物」表里的「唯一」表示该形态只有一个物品（例如碎矿只有 IU 的 `crushed/*`），本来就不需要统一；
 > 只有出现两个以上模组的物品时才会标 ✅ / ❌。初期冶金研钵产出的碎矿就是这套 `c:crushed/*`。
+>
+> 碎矿这一形态在 2026-11-29 之前并不"唯一"：Create 自带 13 种 `create:crushed_raw_*`，
+> 和 IU 是两份同义物、产量也不同。现在按 OneEnoughItem 的路子逐物品替换：
+> `kubejs/data/oei/replacements/create_crushed_<金属>.json`（11 条，`rules.data.recipe = replace`）
+> 把配方里的引用整体换成 IU 的 `crushed/*`——Create 的粉碎/研磨因此直接产出 IU 碎矿，
+> 产率仍是 Create 自己的 1 原矿 → 1 碎矿（比 IU 粉碎机的 2 低，属于机器差异，不是漏配）。
+> `client_scripts/bans/create_crushed_jei.js` 把旧物品从 JEI 里隐藏。
+> quicksilver 不在统一之列（IU 没有汞）。
 
 ### 1.1 **铜** copper
 

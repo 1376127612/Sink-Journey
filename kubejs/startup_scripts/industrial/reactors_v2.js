@@ -1,18 +1,22 @@
 // ============================================================
-// 通用反应器（两台）—— 机器与内件注册
+// 通用反应器 —— 机器与内件注册
 // ------------------------------------------------------------
-//   sinkjourney:universal_reactor   通用反应器  3×3×6
-//     pools: reactor_gas_solid / reactor_fluidized / reactor_high_pressure / reactor_cracking
-//   sinkjourney:column_reactor      通用塔器        3×3×8
-//     pools: reactor_gas_liquid / reactor_reactive_distillation
-//   大型机型分三档（不锈钢 → 钛 → 钴铬），与 IU 的机器等级同序，仓也锁在同档：
+//   pools: reactor_gas_solid / reactor_fluidized / reactor_high_pressure / reactor_cracking  （反应器）
+//          reactor_gas_liquid / reactor_reactive_distillation                              （塔器）
 //
-//   sinkjourney:large_reactor_stainless   5×5×7  改良仓 + 大型能量仓     并行 8
-//   sinkjourney:large_reactor_titanium    5×5×8  高级仓 + 巨型能量仓     并行 10
-//   sinkjourney:large_reactor_cobalt      5×5×9  完美仓 + 超级能量仓     并行 12
-//   sinkjourney:large_column_inconel      5×5×9  改良仓 + 大型能量仓     并行 3
-//   sinkjourney:large_column_titanium     5×5×10 高级仓 + 巨型能量仓     并行 4
-//   sinkjourney:large_column_cobalt       5×5×11 完美仓 + 超级能量仓     并行 6
+// 四档 × 两条线 × 大小两端 = 16 台，档名跟仓、跟 IU 机器等级、跟六档釜同一套
+// （基础 → 改良 → 高级 → 完美）：
+//
+//   标准反应器   universal_reactor_<档>   3×3×6   并行 2 / 3 / 4 / 6
+//   大型反应器   large_reactor_<档>       5×5×7~10   并行 6 / 8 / 10 / 12
+//   标准塔器     column_reactor_<档>      3×3×8   并行 1 / 2 / 3 / 4
+//   大型塔器     large_column_<档>        5×5×9~12   并行 2 / 3 / 4 / 6
+//
+//   每档的端口位锁在本档（基础位只认 mmcr:*_basic 那套仓），能量仓同档：
+//   强化 → 大型 → 巨型 → 超级。
+//
+//   四档机壳：sinkjourneycore:reactor_casing_<基础/改良/高级/完美>，
+//   贴图分别是 不锈钢 / 因科镍 / 钛 / 钴铬 的金属色。
 //
 // 通用性靠三层判定，不靠机器名：
 //   能力池   机器入几个池，配方面向池；控制器界面里选池
@@ -21,6 +25,11 @@
 //
 // 所以加一条反应只加配方，加一台机器只声明它入哪个池。
 //
+// 外观：机壳统一用 sinkjourneycore:reactor_casing_<档>（四档各一种方块，
+// Athena 连通纹理，见 Sink-Journey-Core 的 SJReactorCasings）；结构和 appearance
+// 都指到同一个方块，成型后控制器、仓、壳体是一张连续钢板——仓和控制器在 MMCR 里
+// 本来就读机器的 appearance，所以它们天生跟着壳体走连通纹理。
+//
 // 结构 / 配方：server_scripts/industrial/reactors_v2.js
 // 设计文档：kubejs/docs/REACTOR_TYPES_PLAN.md
 // ============================================================
@@ -28,74 +37,75 @@
 MMCREvents.startup(event => {
     const api = event.getAPI()
 
-    // ---- 机器：一台多池 ----
-    event.createMachine('sinkjourney:universal_reactor')
-        .displayNameKey('machine.sinkjourney.universal_reactor')
-        .recipePool(
-            'sinkjourney:reactor_gas_solid',
-            'sinkjourney:reactor_fluidized',
-            'sinkjourney:reactor_high_pressure',
-            'sinkjourney:reactor_cracking'
-        )
-        .appearance('industrialupgrade:baseblockalloy/inconel')
-        .allowModifiers()
-        .allowParallelism()
-        .maxParallelAmount(4)
-        .register()
-
-    // 大型反应器三档：同一套结构与池，换壳换仓换并行
-    const LARGE_REACTOR_GRADES = [
-        ['stainless', 'industrialupgrade:baseblockalloy/stainless_steel', 8],
-        ['titanium', 'industrialupgrade:baseblockingot/titanium', 10],
-        ['cobalt', 'industrialupgrade:baseblockalloy1/cobalt_chrome', 12]
-    ]
-
-    for (const [id, casing, parallel] of LARGE_REACTOR_GRADES) {
-        event.createMachine('sinkjourney:large_reactor_' + id)
-            .displayNameKey('machine.sinkjourney.large_reactor_' + id)
-            .recipePool(
-                'sinkjourney:reactor_gas_solid',
-                'sinkjourney:reactor_fluidized',
-                'sinkjourney:reactor_high_pressure',
-                'sinkjourney:reactor_cracking'
-            )
-            .appearance(casing)
-            .allowModifiers()
-            .allowParallelism()
-            .maxParallelAmount(parallel)
-            .register()
+    // 机壳四档与 IU 机器等级同序（基础 / 改良 / 高级 / 完美），
+    // 方块见 Sink-Journey-Core 的 SJReactorCasings。
+    const CASING = {
+        basic: 'sinkjourneycore:reactor_casing_basic',
+        improved: 'sinkjourneycore:reactor_casing_improved',
+        advanced: 'sinkjourneycore:reactor_casing_advanced',
+        perfect: 'sinkjourneycore:reactor_casing_perfect'
     }
 
-    event.createMachine('sinkjourney:column_reactor')
-        .displayNameKey('machine.sinkjourney.column_reactor')
-        .recipePool(
-            'sinkjourney:reactor_gas_liquid',
-            'sinkjourney:reactor_reactive_distillation'
-        )
-        .appearance('industrialupgrade:baseblockalloy/stainless_steel')
-        .allowModifiers()
-        .allowParallelism()
-        .maxParallelAmount(2)
-        .register()
-
-    // 大型塔器三档
-    const LARGE_COLUMN_GRADES = [
-        ['inconel', 'industrialupgrade:baseblockalloy/inconel', 3],
-        ['titanium', 'industrialupgrade:baseblockingot/titanium', 4],
-        ['cobalt', 'industrialupgrade:baseblockalloy1/cobalt_chrome', 6]
+    // ---- 机器：四档 × 两条线 × 大小两端 ----
+    // [档名, 本档机壳, 标准反应器并行, 标准塔器并行, 大型反应器并行, 大型塔器并行]
+    // 档位与仓、与 IU 机器等级、与化学反应釜同一套：基础 → 改良 → 高级 → 完美。
+    const GRADES = [
+        ['basic', CASING.basic, 2, 1, 6, 2],
+        ['improved', CASING.improved, 3, 2, 8, 3],
+        ['advanced', CASING.advanced, 4, 3, 10, 4],
+        ['perfect', CASING.perfect, 6, 4, 12, 6]
     ]
 
-    for (const [id, casing, parallel] of LARGE_COLUMN_GRADES) {
-        event.createMachine('sinkjourney:large_column_' + id)
-            .displayNameKey('machine.sinkjourney.large_column_' + id)
-            .recipePool(
-                'sinkjourney:reactor_gas_liquid',
-                'sinkjourney:reactor_reactive_distillation'
-            )
+    const REACTOR_POOLS = [
+        'sinkjourney:reactor_gas_solid',
+        'sinkjourney:reactor_fluidized',
+        'sinkjourney:reactor_high_pressure',
+        'sinkjourney:reactor_cracking'
+    ]
+
+    const COLUMN_POOLS = [
+        'sinkjourney:reactor_gas_liquid',
+        'sinkjourney:reactor_reactive_distillation'
+    ]
+
+    for (var gi = 0; gi < GRADES.length; gi++) {
+        var grade = GRADES[gi][0]
+        var casing = GRADES[gi][1]
+
+        event.createMachine('sinkjourney:universal_reactor_' + grade)
+            .displayNameKey('machine.sinkjourney.universal_reactor_' + grade)
+            .recipePool(REACTOR_POOLS[0], REACTOR_POOLS[1], REACTOR_POOLS[2], REACTOR_POOLS[3])
             .appearance(casing)
             .allowModifiers()
             .allowParallelism()
-            .maxParallelAmount(parallel)
+            .maxParallelAmount(GRADES[gi][2])
+            .register()
+
+        event.createMachine('sinkjourney:large_reactor_' + grade)
+            .displayNameKey('machine.sinkjourney.large_reactor_' + grade)
+            .recipePool(REACTOR_POOLS[0], REACTOR_POOLS[1], REACTOR_POOLS[2], REACTOR_POOLS[3])
+            .appearance(casing)
+            .allowModifiers()
+            .allowParallelism()
+            .maxParallelAmount(GRADES[gi][4])
+            .register()
+
+        event.createMachine('sinkjourney:column_reactor_' + grade)
+            .displayNameKey('machine.sinkjourney.column_reactor_' + grade)
+            .recipePool(COLUMN_POOLS[0], COLUMN_POOLS[1])
+            .appearance(casing)
+            .allowModifiers()
+            .allowParallelism()
+            .maxParallelAmount(GRADES[gi][3])
+            .register()
+
+        event.createMachine('sinkjourney:large_column_' + grade)
+            .displayNameKey('machine.sinkjourney.large_column_' + grade)
+            .recipePool(COLUMN_POOLS[0], COLUMN_POOLS[1])
+            .appearance(casing)
+            .allowModifiers()
+            .allowParallelism()
+            .maxParallelAmount(GRADES[gi][5])
             .register()
     }
 
@@ -152,5 +162,5 @@ MMCREvents.startup(event => {
         }
     }
 
-    console.info('[化工] 通用反应器已注册：标准反应器 + 大型三档 / 标准塔器 + 大型三档；催化剂 6 级 / 耐压 3 级 / 树脂 2 级')
+    console.info('[化工] 通用反应器已注册：反应器 / 塔器 × 四档 × 标准与大型共 16 台；催化剂 6 级 / 耐压 3 级 / 树脂 2 级')
 })

@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_copper"
+  ],
+  "resultItems": "industrialupgrade:crushed/copper",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

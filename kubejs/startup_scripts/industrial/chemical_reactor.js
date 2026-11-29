@@ -42,13 +42,15 @@
 MMCREvents.startup(event => {
     const api = event.getAPI()
 
+    // 外观指到本档机壳（sinkjourneycore 的 Athena 连通纹理），
+    // 成型后控制器与仓跟壳体连着，整台釜是一张钢板。
     const GRADES = [
-        ['kinetic', 'create:brass_casing', 1],
-        ['steam', 'industrialupgrade:blockresource/steel_block', 2],
-        ['basic', 'industrialupgrade:baseblockalloy/stainless_steel', 2],
-        ['improved', 'industrialupgrade:baseblockalloy/inconel', 4],
-        ['advanced', 'industrialupgrade:baseblockingot/titanium', 6],
-        ['perfect', 'industrialupgrade:baseblockalloy1/cobalt_chrome', 8]
+        ['kinetic', 'sinkjourneycore:reactor_casing_kinetic', 1],
+        ['steam', 'sinkjourneycore:reactor_casing_steam', 2],
+        ['basic', 'sinkjourneycore:reactor_casing_basic', 2],
+        ['improved', 'sinkjourneycore:reactor_casing_improved', 4],
+        ['advanced', 'sinkjourneycore:reactor_casing_advanced', 6],
+        ['perfect', 'sinkjourneycore:reactor_casing_perfect', 8]
     ]
 
     for (const [id, casing, parallel] of GRADES) {

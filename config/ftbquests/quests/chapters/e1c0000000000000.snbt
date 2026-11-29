@@ -110,12 +110,15 @@
 		{
 			dependencies: ["649891A244FD0BF3"]
 			icon: {
-				id: "mmcr:universal_reactor_controller"
+				components: {
+					"ftbquests:missing_item": "mmcr:universal_reactor_controller"
+				}
+				id: "ftbquests:missing_item"
 			}
 			id: "0C41A7B3D9E25710"
 			tasks: [{
 				id: "0C41A7B3D9E25720"
-				item: { count: 1, id: "mmcr:universal_reactor_controller" }
+				item: { components: { "ftbquests:missing_item": "mmcr:universal_reactor_controller" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 12.0d
@@ -124,7 +127,10 @@
 		{
 			dependencies: ["0C41A7B3D9E25710"]
 			icon: {
-				id: "mmcr:universal_reactor_controller"
+				components: {
+					"ftbquests:missing_item": "mmcr:universal_reactor_controller"
+				}
+				id: "ftbquests:missing_item"
 			}
 			id: "0C41A7B3D9E256F1"
 			rewards: [{
@@ -138,7 +144,7 @@
 			}]
 			tasks: [{
 				id: "0C41A7B3D9E256F3"
-				item: { count: 1, id: "mmcr:universal_reactor_controller" }
+				item: { components: { "ftbquests:missing_item": "mmcr:universal_reactor_controller" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 14.0d
@@ -578,12 +584,15 @@
 		{
 			dependencies: ["0C41A7B3D9E25710"]
 			icon: {
-				id: "mmcr:column_reactor_controller"
+				components: {
+					"ftbquests:missing_item": "mmcr:column_reactor_controller"
+				}
+				id: "ftbquests:missing_item"
 			}
 			id: "0C41A7B3D9E25711"
 			tasks: [{
 				id: "0C41A7B3D9E25721"
-				item: { count: 1, id: "mmcr:column_reactor_controller" }
+				item: { components: { "ftbquests:missing_item": "mmcr:column_reactor_controller" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 12.0d
@@ -592,12 +601,15 @@
 		{
 			dependencies: ["0C41A7B3D9E25711"]
 			icon: {
-				id: "mmcr:large_column_inconel_controller"
+				components: {
+					"ftbquests:missing_item": "mmcr:large_column_inconel_controller"
+				}
+				id: "ftbquests:missing_item"
 			}
 			id: "0C41A7B3D9E25713"
 			tasks: [{
 				id: "0C41A7B3D9E25723"
-				item: { count: 1, id: "mmcr:large_column_inconel_controller" }
+				item: { components: { "ftbquests:missing_item": "mmcr:large_column_inconel_controller" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 14.0d
@@ -606,12 +618,15 @@
 		{
 			dependencies: ["0C41A7B3D9E25710"]
 			icon: {
-				id: "mmcr:large_reactor_stainless_controller"
+				components: {
+					"ftbquests:missing_item": "mmcr:large_reactor_stainless_controller"
+				}
+				id: "ftbquests:missing_item"
 			}
 			id: "0C41A7B3D9E25712"
 			tasks: [{
 				id: "0C41A7B3D9E25722"
-				item: { count: 1, id: "mmcr:large_reactor_stainless_controller" }
+				item: { components: { "ftbquests:missing_item": "mmcr:large_reactor_stainless_controller" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 20.0d

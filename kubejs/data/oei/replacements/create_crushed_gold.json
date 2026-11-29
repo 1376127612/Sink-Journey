@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "create:crushed_raw_gold"
+  ],
+  "resultItems": "industrialupgrade:crushed/gold",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

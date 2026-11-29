@@ -18,11 +18,16 @@
 //       XXX
 //       XRX      R   = 选别槽（南墙，选别方式）
 //
-// 配方按工艺族分五个池，族表就是下面这张 ORE_TABLE。加一种矿只加一行。
-// 产率口径见 kubejs/docs/ORE_UNIVERSAL_LINE.md §4：
-//   磨矿 raw 1 → 碎矿 2
-//   洗选 碎矿 2 + 水 → 净碎 2 + 尾矿浆
-//   选别 净碎 2 + 药剂/气 → 金属粉 3 + 尾矿浆      （R3：3.0 锭/矿）
+// 分工（一台机器只干一道工序，前段用时代机器，选矿机只管浮选/磁选/重选）：
+//   R1 磨矿   IU 粉碎机 / Create 粉碎轮      raw 1 → 碎矿 2        （tag 驱动，全金属）
+//   R2 洗选   选矿机 · 洗选池                碎矿 2 + 水 500 → 净碎 2 + 尾矿浆 250（29 种）
+//   R3 选别   选矿机（本品，电力时代）       净碎 2 + 药剂/气 → 金属粉 3 + 尾矿浆 250 + 族浆 250
+//   伴生      选矿机 · 族浆再选              族浆 1250 + 水 250 → 伴生粉 1（每 10 矿 1 粉 = 0.1 锭/矿）
+//   尾矿      釜 · 浸出池（唯一出口）        尾矿浆 1000 + 水 250 → 砂 1 + 石粉 1
+//
+// 选矿机三个池（洗选 / 选别 / 族浆再选）与釜那条尾矿浓密都写在这里，是为了
+// 和 ORE_TABLE 同源（加一种矿只改一张表）。产率口径见 ORE_UNIVERSAL_LINE.md §4、
+// 分工依据见 MBM2_REFERENCE.md §4。
 // 粉 → 锭 走 IU 电炉既有链路，本线不自建熔炼。
 // ============================================================
 
@@ -116,6 +121,8 @@ ServerEvents.recipes(event => {
 
     const REAGENT = 'kubejs:xanthate'
     const TAILINGS = 'kubejs:tailings_slurry'
+    const SULFIDE = 'kubejs:sulfide_slurry'
+    const OXIDE = 'kubejs:oxide_slurry'
     const WATER = 'minecraft:water'
 
     const itemIn = (item, count) => ({ type: 'minecraft:item', io: 'input', item: { item: item }, count: count })
@@ -148,17 +155,9 @@ ServerEvents.recipes(event => {
     // Rhino 的坑：循环体里再写 const/let 会在第二次迭代抛 "redeclaration of var"，
     // 所以循环内一律不声明局部变量，金属 id 直接拼进字符串。
     for (const [metal, family] of ORE_TABLE) {
-        // 1. 磨矿：原矿 1 -> 碎矿 2
-        // 铁与铜没有 IU 的 raw_metals 物品（原版就有 raw_iron / raw_copper），单独走原版 id。
-        add('kubejs:ore_line/crush/' + metal, 'ore_beneficiator_crush', 100, [
-            metal === 'iron' ? itemIn('minecraft:raw_iron', 1)
-                : metal === 'copper' ? itemIn('minecraft:raw_copper', 1)
-                : itemIn('industrialupgrade:raw_metals/raw_' + metal, 1),
-            itemOut('industrialupgrade:crushed/' + metal, 2),
-            fe(4)
-        ])
-
-        // 2. 洗选：碎矿 2 + 水 500 -> 净碎 2 + 尾矿浆 250
+        // 1. 洗选：碎矿 2 + 水 500 -> 净碎 2 + 尾矿浆 250
+        //    IU 洗矿机只认九种金属的硬编码 tag，其余二十种靠这一步补齐，
+        //    所以洗选留在选矿机上（釜只做湿法化学，不抢选矿的工序）。
         add('kubejs:ore_line/wash/' + metal, 'ore_beneficiator_wash', 120, [
             itemIn('industrialupgrade:crushed/' + metal, 2),
             fluidIn(WATER, 500),
@@ -167,10 +166,11 @@ ServerEvents.recipes(event => {
             fe(5)
         ])
 
-        // 3. 选别：净碎 2 -> 金属粉 3 + 尾矿浆 250
+        // 2. 选别：净碎 2 -> 金属粉 3 + 尾矿浆 250
         //    族的门槛写在"药剂 + 充气"上，不在等级槽上：MMCR 的等级匹配是
         //    "已装 priority >= 配方要求 priority"，三个互斥的选别方式会互相满足，
         //    所以等级槽只做 modifier（速度/能耗），族靠黄药与 2 bar 空气区分。
+        //    净碎这一级多出一股族浆（250/批 = 每 10 矿 1250，再选得 1 伴生粉 = 0.1 锭/矿）。
         if (family === 'A') {
             add('kubejs:ore_line/separate/' + metal, 'ore_beneficiator_A', 160, [
                 itemIn('industrialupgrade:purifiedcrushed/' + metal, 2),
@@ -178,6 +178,7 @@ ServerEvents.recipes(event => {
                 air(10, 2.0),
                 itemOut('industrialupgrade:itemdust/' + metal + '_dust', 3),
                 fluidOut(TAILINGS, 250),
+                fluidOut(SULFIDE, 250),
                 fe(8)
             ])
         } else if (family === 'B') {
@@ -185,6 +186,7 @@ ServerEvents.recipes(event => {
                 itemIn('industrialupgrade:purifiedcrushed/' + metal, 2),
                 itemOut('industrialupgrade:itemdust/' + metal + '_dust', 3),
                 fluidOut(TAILINGS, 250),
+                fluidOut(OXIDE, 250),
                 fe(8)
             ])
         } else {
@@ -198,28 +200,37 @@ ServerEvents.recipes(event => {
         }
     }
 
-    // ---- 尾矿浆的出路 ----
-    // 选矿机自己把尾矿浆洗成砂与石粉（P2 的尾矿再选第一段）；
-    // 釜里那条中和保留，给不想摆第二台选矿机的人一个兜底。
-    add('kubejs:ore_line/tailings_wash', 'ore_beneficiator_wash', 100, [
-        fluidIn(TAILINGS, 1000),
+    // ---- 族浆再选：伴生金属的唯一入口（A 族硫、B 族钒）----
+    // 1250 mB = 5 批选别 = 10 矿，所以 1 粉 = 0.1 锭/矿，对上 ORE_UNIVERSAL_LINE.md §4 的 R3 伴生 0.1。
+    add('kubejs:ore_line/tailings/sulfide', 'ore_beneficiator_tailings', 160, [
+        fluidIn(SULFIDE, 1250),
         fluidIn(WATER, 250),
-        itemOut('minecraft:sand', 1),
-        itemOut('industrialupgrade:itemdust/stone_dust', 1),
-        fe(4)
+        itemOut('industrialupgrade:itemdust/sulfur_dust', 1),
+        fe(6)
     ])
 
+    add('kubejs:ore_line/tailings/oxide', 'ore_beneficiator_tailings', 160, [
+        fluidIn(OXIDE, 1250),
+        fluidIn(WATER, 250),
+        itemOut('industrialupgrade:itemdust/vanadium_dust', 1),
+        fe(6)
+    ])
+
+    // ---- 尾矿浆的出路：只有釜这一处出口 ----
+    // 浓密 + 中和一步走（尾矿浆本来就是碱性/含药剂的浆，中和后砂与石粉才分得开）。
+    // 原先"选矿机洗尾矿"与"釜中和尾矿"两条都出石粉，等于同一条产线两个出处，已删前者。
     event.custom({
         type: 'mmcr:machine_recipe',
         recipe_pool: 'sinkjourney:chemical_reactor_leach',
-        tick_time: 80,
+        tick_time: 100,
         requirements: [
-            fluidIn(TAILINGS, 500),
+            fluidIn(TAILINGS, 1000),
+            fluidIn(WATER, 250),
+            itemOut('minecraft:sand', 1),
             itemOut('industrialupgrade:itemdust/stone_dust', 1),
-            fluidOut(WATER, 250),
             fe(48)
         ]
-    }).id('kubejs:chem_reactor/tailings_neutralize')
+    }).id('kubejs:chem_reactor/tailings_thickener')
 
-    console.info('[选矿] 通用选矿机结构与 ' + (ORE_TABLE.length * 3) + ' 条配方就绪（磨矿 / 洗选 / 选别）')
+    console.info('[选矿] 选矿机 ' + (ORE_TABLE.length * 2 + 2) + ' 条配方（洗选 / 选别 / 族浆再选）、釜 1 条尾矿浓密就绪')
 })

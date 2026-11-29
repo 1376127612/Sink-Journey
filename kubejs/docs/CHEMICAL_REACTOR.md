@@ -20,12 +20,12 @@
 
 | # | 档位 | 中文 | 结构 | 物品 / 流体仓（槽 / mB） | 能量仓（FE/t 上限） | 并行 |
 | ---: | --- | --- | --- | --- | --- | ---: |
-| 1 | `chemical_reactor_kinetic` | 化学反应釜（机动） | 3×3×4 黄铜机壳 | 机动（9 / 16,000） | 小型（1,000） | 1 |
-| 2 | `chemical_reactor_steam` | 化学反应釜（蒸汽） | 3×3×4 钢壳 | 蒸汽（12 / 32,000） | 普通（2,000） | 2 |
-| 3 | `chemical_reactor_basic` | 化学反应釜（IU 基础） | 3×3×5 不锈钢壳 | 基础（12 / 32,000） | 强化（4,000） | 2 |
-| 4 | `chemical_reactor_improved` | 化学反应釜（IU 改良） | 3×3×5 因科镍壳 | 改良（16 / 64,000） | 大型（8,000） | 4 |
-| 5 | `chemical_reactor_advanced` | 化学反应釜（IU 高级） | 3×3×6 钛壳 | 高级（32 / 128,000） | 巨型（64,000） | 6 |
-| 6 | `chemical_reactor_perfect` | 化学反应釜（IU 完美） | 3×3×7 钴铬壳 | 完美（32 / 256,000） | 超级（256,000） | 8 |
+| 1 | `chemical_reactor_kinetic` | 化学反应釜（机动） | 3×3×4 本档机壳（黄铜） | 机动（9 / 16,000） | 小型（1,000） | 1 |
+| 2 | `chemical_reactor_steam` | 化学反应釜（蒸汽） | 3×3×4 本档机壳（锅炉钢） | 蒸汽（12 / 32,000） | 普通（2,000） | 2 |
+| 3 | `chemical_reactor_basic` | 化学反应釜（IU 基础） | 3×3×5 本档机壳（不锈钢） | 基础（12 / 32,000） | 强化（4,000） | 2 |
+| 4 | `chemical_reactor_improved` | 化学反应釜（IU 改良） | 3×3×5 本档机壳（因科镍） | 改良（16 / 64,000） | 大型（8,000） | 4 |
+| 5 | `chemical_reactor_advanced` | 化学反应釜（IU 高级） | 3×3×6 本档机壳（钛） | 高级（32 / 128,000） | 巨型（64,000） | 6 |
+| 6 | `chemical_reactor_perfect` | 化学反应釜（IU 完美） | 3×3×7 本档机壳（钴铬） | 完美（32 / 256,000） | 超级（256,000） | 8 |
 
 > **仓是锁死的**：结构里端口位的符号直接写成方块 id（`mmcr:item_input_bus_steam` 这种），
 > 放别的档的仓（原版普通仓、别的时代、别的 IU 档）**组不起来**，控制器会报结构不匹配。
@@ -56,7 +56,8 @@
 
 ## 2. 结构
 
-六台都是「控制器在下、进料在中、出料在上、能量封顶」：
+六台都是「控制器在下、进料在中、出料在上、能量封顶」。下图是四层那两档（机动 / 蒸汽）
+的剖面，y 从地面往上数；更高的档在 y1 与 y2 之间多垫机壳层，出料层与能量层随之抬高：
 
 ```
 y0  XCX      C = 控制器（北墙中层）
@@ -75,9 +76,22 @@ y3  XEX      E   = 本档能量输入仓
 
 蒸汽之后依次在进料层与出料层之间多垫 **0 / 1 / 1 / 2 / 3** 层机壳（对应 IU 基础到完美），
 体积就是它们的材料成本。控制器朝南时，进料面在北墙与东西两侧，出料在上一层，管路不用绕。
+所以六档实际高度是 **4 / 4 / 5 / 5 / 6 / 7**，剖开都是 3×3。
 
 > 物品输出总线（O）是迁入 IU 固体反应釜那批配方之后加的：固体反应釜、三重固态反应釜、
 > 液体固化反应釜都会出物品，没有这个口就没法出料。
+>
+> **轴向坑（v3 已修）**：MMCR 的 `pattern(...)` 一次是一面**竖直切面**——每行是 Y
+> （自下而上），调用顺序沿 Z 推进。之前把 3×3 的一整层塞进一次 `pattern`，
+> 等于把釜按层「叠到 Z 轴上」，摆出来的釜是横躺的 3 高 × 4~7 长。
+> 现在 `server_scripts/industrial/chemical_reactor.js` 里按 `levels[y][z]`（y 从上往下）
+> 写形状，由 `registerGrade` 转成三面切面再 `pattern`。改了形状必须**重启**游戏。
+>
+> 机壳 X 是 `sinkjourneycore:reactor_casing_<档>`（六档各一种，手画的 Athena 连通纹理；
+> 配色照原模组：机动 = Create 黄铜壳，蒸汽 = IU 蒸汽机器的暖黄褐，IU 四档 = IU 机器外壳的
+> 钢体 + 等级色灰/蓝/金/紫），
+> 控制器与仓的 appearance 都指到同一个方块：成型后整台釜是一张连续钢板，拆开散着的仓
+> 还是自己的原版外观。别档的壳结构不认。
 >
 > 南墙三个口（A / R / L）是釜的机制层加的：A 放 `mmcr:pneumaticcraft_air_input_interface`，
 > R 与 L 放等级方块（R：钢 → 不锈钢 → 因科镍；L：回火玻璃 → 不锈钢 → 钛）。
@@ -280,7 +294,7 @@ IU 自己有七台「反应釜」和一台蒸馏器在跑化学，本包把这�
 192 FE/t × 100 tick，固体反应釜 128 FE/t，三重固态 192 FE/t × 200 tick。料耗比例、
 产物数量一个不动——迁移只换机器和门槛，不改化学。
 
-**物品输出**：固体反应釜、三重固态、液体固化三条会出物品，所以六档结构的 y2 西墙
+**物品输出**：固体反应釜、三重固态、液体固化三条会出物品，所以六档结构的出料层西墙
 加了物品输出总线（`mmcr:item_output_bus_<档位>`）。改完要**重启**一次结构才生效。
 
 **机器本体也一起废止**：这十台已经不能合成、在 JEI 里隐藏
@@ -302,12 +316,16 @@ IU 自己有七台「反应釜」和一台蒸馏器在跑化学，本包把这�
 
 | 档位 | 机壳 | 板 |
 | --- | --- | --- |
-| 机动 | `create:brass_casing` | 黄铜板 |
-| 蒸汽 | 钢块 | 钢板 |
-| IU 基础 | 不锈钢块 | `c:plates/steel` |
-| IU 改良 | 因科镍块 | 镍板 |
-| IU 高级 | 钛块 | 钛板 |
-| IU 完美 | 钴铬块 | `c:plates/niobiumtitanium` |
+| 机动 | `sinkjourneycore:reactor_casing_kinetic` | `create:brass_sheet` |
+| 蒸汽 | `sinkjourneycore:reactor_casing_steam` | `industrialupgrade:itemplates/steel_plate` |
+| IU 基础 | `sinkjourneycore:reactor_casing_basic` | `c:plates/steel` |
+| IU 改良 | `sinkjourneycore:reactor_casing_improved` | `industrialupgrade:itemplates/nickel_plate` |
+| IU 高级 | `sinkjourneycore:reactor_casing_advanced` | `industrialupgrade:itemplates/titanium_plate` |
+| IU 完美 | `sinkjourneycore:reactor_casing_perfect` | `c:plates/niobiumtitanium` |
+
+机壳自己的配方在 `server_scripts/industrial/casings.js`（反应器与釜共用同一张六档表，
+四张本档板压四块壳）；机壳方块由 Sink-Journey-Core 的 `SJReactorCasings` 注册，
+贴图生成器是它仓库里的 `tools/gen_reactor_casing.py`。
 
 仓本身不另画配方：沿用 `era_hatches.js` 的「普通仓 + 8 块本档板」形状，IU 四档那一半在
 同一个脚本的 `GRADES` 表里（板：钢 → 镍 → 钛 → 铌钛）。
@@ -321,6 +339,8 @@ IU 自己有七台「反应釜」和一台蒸馏器在跑化学，本包把这�
   对应类别的池（`chemical_reactor_gas` / `_liquid` / `_leach` / `_polymer` / `_solid` / `_recycle`）。六台立刻都能跑，不需要动机器注册。
 - **加一档**：四处同时改
   1. `startup_scripts/industrial/chemical_reactor.js` 的 `GRADES`（机器 + 并行 + 外观）；
+     外加一档机壳：`SJReactorCasings.Tier`、`gen_reactor_casing.py` 的 `TIERS`、
+     `casings.js` 的配方、lang 里的方块名，少一样这台机器就没壳摆；
   2. `server_scripts/industrial/chemical_reactor.js` 的 `GRADES`（机壳、仓后缀、能量仓、垫层数）；
   3. `client_scripts/industrial/chemical_reactor_info.js` 的 `GRADES`（JEI 说明）；
   4. 语言文件补 `machine.sinkjourney.*` 与 `block.mmcr.*_controller`。
@@ -334,16 +354,16 @@ IU 自己有七台「反应釜」和一台蒸馏器在跑化学，本包把这�
 进游戏后（core mod 已重编，第一次要**完全重启**）：
 
 1. `F3+H` 打开高级提示框，确认控制器显示「化学反应釜控制器（机动）」而不是 `block.mmcr.…`。
-2. 摆一台机动的（3×3×4，黄铜机壳 + `mmcr:*_kinetic` 仓 + 小型能量仓）；
+2. 摆一台机动的（3×3×4，`reactor_casing_kinetic` + `mmcr:*_kinetic` 仓 + 小型能量仓）；
    放**原版**普通输入仓 → 应报结构不匹配。
-3. 摆一台 IU 基础的（3×3×5，不锈钢壳 + `mmcr:*_basic` 仓 + 强化能量仓），确认它不认蒸汽仓。
+3. 摆一台 IU 基础的（3×3×5，`reactor_casing_basic` + `mmcr:*_basic` 仓 + 强化能量仓），确认它不认蒸汽仓。
 4. JEI 里反应釜应出现七个页签（聚合与固化 11 / 浸出与腐蚀 22 / 气体合成 30 / 液相反应 15 /
    固相合成 4 / 氯循环 1 / 稀土湿法 25），六个控制器都能打开，页签标题是中文池名；
    再搜核电工艺的化学反应釜，说明应只剩核燃料定位那一条。
 5. 氯回收跑一轮：3000 mB 四氯化硅 + 3000 mB 氢进，3000 三氯硅烷 + 3000 盐酸出，300 tick；
    歧化已经搬到塔器，在 `REACTOR_TYPES_PLAN.md` 的验收清单里查。
 6. 物品输出跑一轮：液体固化那条（250 mB 聚乙烯 + 100 氧 → 1 个聚乙烯固体），
-   物品应出现在 y2 西墙的 `mmcr:item_output_bus_<档位>` 里。
+   物品应出现在出料层西墙的 `mmcr:item_output_bus_<档位>` 里。
 6b. 釜的机制：聚合那几条没接气压时应阻塞在那个要求上；把搅拌槽换成涡轮、接 5 bar 气压后能跑。
     TNT 硝化在不锈钢衬里 + 涡轮下可跑，换回搪玻璃应被挡。
 7. `/sjcore iu reload`，日志里应看到 `clear gas_combiner / gas_chamber / fluid_mixer / solid_fluid_mixer /
