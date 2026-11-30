@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["qmd:titanium"],
+  "matchFluid": [
+    "qmd:titanium"
+  ],
   "resultFluid": "industrialupgrade:iufluidtitanium"
 }

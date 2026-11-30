@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:tin"],
-  "resultFluid": "industrialupgrade:iufluidtin"
+  "matchFluid": [
+    "nuclearcraftneohaul:tin"
+  ],
+  "resultFluid": "tconstruct:molten_tin"
 }

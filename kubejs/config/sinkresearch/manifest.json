@@ -4,6 +4,8 @@
     "nodes/notes_era.json",
     "nodes/end_gate.json",
     "nodes/era_electric.json",
-    "nodes/midgame.json"
+    "nodes/midgame.json",
+    "nodes/ae_era.json",
+    "nodes/assembly_gate.json"
   ]
 }

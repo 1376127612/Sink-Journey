@@ -1,0 +1,59 @@
+{
+  "_comment": "星网时代：把研究站真正接进应用能源。era.ae_dlc 之前由 AStages 拦着 24 台 AE 附加机器却没有任何节点授予，等于永久锁死；这里用两条研究站节点把它拆成两级发出去：先开整套扩展总线，再单独开无线终端。",
+  "page": "ae",
+  "title_key": "research.page.ae",
+  "nodes": [
+    {
+      "id": "sink:star_bus",
+      "kind": "craft",
+      "era": "ae",
+      "tier": 2,
+      "rank": 5.2,
+      "requires": { "and": [ "sink:electric_grid" ] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 16 },
+          { "id": "create:electron_tube", "count": 8 },
+          { "id": "create:precision_mechanism", "count": 2 }
+        ],
+        "fluids": [],
+        "energy": 12000,
+        "compute": 4
+      },
+      "duration": 1000,
+      "outputs": {
+        "items": [ { "id": "kubejs:research_data", "count": 20 } ]
+      },
+      "unlock": [ "era.ae_dlc" ],
+      "ui": { "x": 0, "y": 0, "doc": "research.star_bus.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/star_bus"
+    },
+    {
+      "id": "sink:star_uplink",
+      "kind": "craft",
+      "era": "ae",
+      "tier": 3,
+      "rank": 5.6,
+      "requires": { "and": [ "sink:star_bus" ] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 24 },
+          { "id": "industrialupgrade:alloyplate/stainless_steel", "count": 4 },
+          { "id": "create:precision_mechanism", "count": 4 }
+        ],
+        "fluids": [],
+        "energy": 20000,
+        "compute": 8
+      },
+      "duration": 1200,
+      "outputs": {
+        "items": [ { "id": "kubejs:research_data", "count": 28 } ]
+      },
+      "unlock": [ "era.ae_wireless" ],
+      "ui": { "x": 0, "y": 1, "doc": "research.star_uplink.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/star_uplink"
+    }
+  ]
+}

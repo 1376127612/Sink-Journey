@@ -48,23 +48,23 @@ MMCREvents.startup(event => {
     const LEVELS = {
         // 炉管：耐温与耐结焦，越高级裂解越深
         furnace_tube: [
-            ['steel', 0, 'industrialupgrade:blockresource/steel_block', 1.00, 1.00, 0],
-            ['molybdenum', 1, 'industrialupgrade:baseblockalloy1/molybdenum_steel', 0.85, 0.85, 2],
-            ['inconel', 2, 'industrialupgrade:baseblockalloy/inconel', 0.72, 0.72, 4],
-            ['titanium', 3, 'industrialupgrade:baseblockingot/titanium', 0.60, 0.60, 8]
+            ['steel', 0, 'kubejs:furnace_tube_steel', 1.00, 1.00, 0],
+            ['molybdenum', 1, 'kubejs:furnace_tube_molybdenum', 0.85, 0.85, 2],
+            ['inconel', 2, 'kubejs:furnace_tube_inconel', 0.72, 0.72, 4],
+            ['titanium', 3, 'kubejs:furnace_tube_titanium', 0.60, 0.60, 8]
         ],
         // 塔板：分馏精度
         tray: [
-            ['steel', 0, 'industrialupgrade:blockresource/steel_block', 1.00, 1.00, 0],
-            ['stainless', 1, 'industrialupgrade:baseblockalloy/stainless_steel', 0.85, 0.85, 2],
-            ['inconel', 2, 'industrialupgrade:baseblockalloy/inconel', 0.72, 0.72, 4],
-            ['titanium', 3, 'industrialupgrade:baseblockingot/titanium', 0.60, 0.60, 8]
+            ['steel', 0, 'kubejs:tray_steel', 1.00, 1.00, 0],
+            ['stainless', 1, 'kubejs:tray_stainless', 0.85, 0.85, 2],
+            ['inconel', 2, 'kubejs:tray_inconel', 0.72, 0.72, 4],
+            ['titanium', 3, 'kubejs:tray_titanium', 0.60, 0.60, 8]
         ],
         // 催化剂床：活性直接换算成时长
         catalyst_bed: [
-            ['silica_alumina', 0, 'industrialupgrade:blockresource/steel_block', 1.00, 1.00, 0],
-            ['molecular_sieve', 1, 'industrialupgrade:baseblockalloy/stainless_steel', 0.85, 0.85, 2],
-            ['pt_re', 2, 'industrialupgrade:baseblockalloy1/cobalt_chrome', 0.72, 0.72, 4]
+            ['silica_alumina', 0, 'kubejs:catalyst_bed_silica_alumina', 1.00, 1.00, 0],
+            ['molecular_sieve', 1, 'kubejs:catalyst_bed_molecular_sieve', 0.85, 0.85, 2],
+            ['pt_re', 2, 'kubejs:catalyst_bed_pt_re', 0.72, 0.72, 4]
         ],
         // 压缩机：压力门槛写在配方里，这里给速度
         compressor: [

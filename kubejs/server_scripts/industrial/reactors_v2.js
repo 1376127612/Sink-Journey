@@ -277,35 +277,16 @@ ServerEvents.recipes(event => {
     const SULFURIC = 'industrialupgrade:iufluidsulfuricacid'
 
     // ---- 机壳 ----
-    // 配方在 industrial/casings.js（六档，反应器与釜共用）；这里只要 id 与本档板。
-    const GRADES = [
-        ['basic', 'sinkjourneycore:reactor_casing_basic', { tag: 'c:plates/steel' }],
-        ['improved', 'sinkjourneycore:reactor_casing_improved', { item: 'industrialupgrade:itemplates/nickel_plate' }],
-        ['advanced', 'sinkjourneycore:reactor_casing_advanced', { item: 'industrialupgrade:itemplates/titanium_plate' }],
-        ['perfect', 'sinkjourneycore:reactor_casing_perfect', { tag: 'c:plates/niobiumtitanium' }]
-    ]
+    // 配方在 industrial/casings.js（六档，反应器与釜共用）；本文件的配方只用本档板。
 
-    // ---- 控制器：四档 × 四条线，全部只用本档壳 + 本档板 ----
-    const CONTROLLER_FAMILIES = [
-        'universal_reactor',
-        'large_reactor',
-        'column_reactor',
-        'large_column'
-    ]
-
-    for (var gi = 0; gi < GRADES.length; gi++) {
-        for (var fi = 0; fi < CONTROLLER_FAMILIES.length; fi++) {
-            event.shaped('mmcr:' + CONTROLLER_FAMILIES[fi] + '_' + GRADES[gi][0] + '_controller', [
-                'PCP',
-                'CSC',
-                'PCP'
-            ], {
-                P: GRADES[gi][1],
-                C: GRADES[gi][2],
-                S: 'create:precision_mechanism'
-            }).id('kubejs:reactors/' + CONTROLLER_FAMILIES[fi] + '_' + GRADES[gi][0] + '_controller')
-        }
-    }
+    // ---- 控制器：只有装配线能做 ----
+    // 四档 × 四条线的控制器全部是装配线专属配方（industrial/assembly_line.js §一）：
+    // 片 1 本档机壳 ×8 → 片 2 本档板 ×4 → 片 3 精密构件 → 片 4 本族工艺内件
+    // （大型两族再加片 5 的第二件内件、改良起加末片的电路），
+    // 配焊料 1440–4320 mB + 工业油 1000–3000 mB，高级起再加氮气保护。
+    //
+    // 合成格里不再有控制器：这台机器的造价由「一条线 + 一张片序」决定，
+    // 不是九宫格里点九下。控制器 id 仍是 mmcr:<族>_<档>_controller，产物没变。
 
     // 内件不另造方块：催化剂槽与耐压槽放的就是等级定义里的那些合金块（见 startup 脚本），
     // 台子上要换催化剂，把槽里的块换掉就行——这就是"内件决定工艺"的操作面。
@@ -587,8 +568,9 @@ ServerEvents.recipes(event => {
     // ============================================================
     // 通用反应器 · 气固固定床：石脑油加氢精制（原 sinkjourney:naphtha_hydrotreater）
     // ============================================================
-    // 现实：Co-Mo/Al2O3 固定床，300~350℃、2~4 MPa，硫以 H2S 摘掉。这里用硅铝催化剂床，
-    // 2 bar 气压当压缩段门槛（气动上限 20 bar，不假装 4 MPa）。
+    // 现实：Co-Mo/Al2O3 固定床，300~350℃、2~4 MPa，硫以 H2S 摘掉。这里放镍转化催化剂
+    // （Al2O3 载镍本来就是温和加氢的常用催化剂），2 bar 气压当压缩段门槛
+    // （气动上限 20 bar，不假装 4 MPa）。
 
     event.custom({
         type: 'mmcr:machine_recipe',
@@ -597,8 +579,8 @@ ServerEvents.recipes(event => {
         requirements: [
             {
                 type: 'mmcr:level', io: 'input',
-                level_type: 'sinkjourney:catalyst_bed',
-                level: 'sinkjourney:catalyst_bed_silica_alumina'
+                level_type: 'sinkjourney:catalyst',
+                level: 'sinkjourney:catalyst_nickel_alumina'
             },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: NAPHTHA }, amount: 8000 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: HYDROGEN }, amount: 240 },
@@ -616,8 +598,8 @@ ServerEvents.recipes(event => {
         requirements: [
             {
                 type: 'mmcr:level', io: 'input',
-                level_type: 'sinkjourney:catalyst_bed',
-                level: 'sinkjourney:catalyst_bed_silica_alumina'
+                level_type: 'sinkjourney:catalyst',
+                level: 'sinkjourney:catalyst_nickel_alumina'
             },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: NAPHTHA }, amount: 8000 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: HYDROGEN }, amount: 480 },

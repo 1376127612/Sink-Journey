@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidquartz"
+  ],
+  "resultFluid": "tconstruct:molten_quartz"
+}

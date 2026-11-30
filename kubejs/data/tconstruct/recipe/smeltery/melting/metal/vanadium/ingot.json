@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/vanadium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_vanadium"
+  },
+  "temperature": 1910,
+  "time": 75
+}

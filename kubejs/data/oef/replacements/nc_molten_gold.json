@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:gold"],
-  "resultFluid": "industrialupgrade:iufluidgold"
+  "matchFluid": [
+    "nuclearcraftneohaul:gold"
+  ],
+  "resultFluid": "tconstruct:molten_gold"
 }

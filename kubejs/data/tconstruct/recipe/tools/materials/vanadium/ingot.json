@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/vanadium_ingot"
+  },
+  "material": "tconstruct:vanadium",
+  "needed": 1,
+  "value": 1
+}

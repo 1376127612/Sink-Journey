@@ -89,6 +89,10 @@ def check(rows):
                 err('unlock key 重复: %s（%s 与 %s）' % (k, unlock_owner[k], nid))
             else:
                 unlock_owner[k] = nid
+            if not k.startswith(('era.', 'gate.', 'item.', 'recipe.', 'draft.')):
+                warn('%s: unlock key %s 没有已知前缀（era./gate./item./recipe.）' % (nid, k))
+            elif k.startswith('recipe.'):
+                warn('%s: %s 只是记录用的键，AStages 的 recipe.json 为空，不会拦配方' % (nid, k))
 
     for nid, node in by_id.items():
         kind = node.get('kind')
@@ -120,6 +124,13 @@ def check(rows):
             compute = inputs.get('compute')
             if compute is not None and (not isinstance(compute, (int, float)) or compute < 0):
                 err('%s: inputs.compute 必须是 >= 0 的数字' % nid)
+            elif compute is not None and compute < 1:
+                warn('%s: inputs.compute=%s，算力占用按 1 计' % (nid, compute))
+            tier = node.get('tier')
+            if tier is None:
+                warn('%s: 缺 tier，研究站按 1 级处理' % nid)
+            elif not isinstance(tier, int) or tier < 1 or tier > 3:
+                err('%s: tier 必须是 1..3 的整数（基础/进阶/精英计算机 = 1/2/3 级）' % nid)
             for out in outs:
                 if ':' not in str(out.get('id', '')):
                     err('%s: 产物 id 不像命名空间 id: %s' % (nid, out.get('id')))

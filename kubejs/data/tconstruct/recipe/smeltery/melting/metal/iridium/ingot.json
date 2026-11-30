@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/iridium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_iridium"
+  },
+  "temperature": 2466,
+  "time": 75
+}

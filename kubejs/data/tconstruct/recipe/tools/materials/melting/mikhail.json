@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "tconstruct:mikhail",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_mikhail"
+  },
+  "temperature": 1800
+}

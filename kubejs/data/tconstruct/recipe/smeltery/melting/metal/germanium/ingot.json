@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/germanium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_germanium"
+  },
+  "temperature": 938,
+  "time": 60
+}

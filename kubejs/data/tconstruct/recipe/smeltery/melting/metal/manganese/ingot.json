@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/manganese_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_manganese"
+  },
+  "temperature": 1246,
+  "time": 75
+}

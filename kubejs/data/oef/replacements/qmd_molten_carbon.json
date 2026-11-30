@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["qmd:carbon"],
+  "matchFluid": [
+    "qmd:carbon"
+  ],
   "resultFluid": "industrialupgrade:iufluidcarbon"
 }

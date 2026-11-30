@@ -1,6 +1,6 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "industrialupgrade:iufluidiron"
+    "#tconstruct:molten_iron"
   ]
 }

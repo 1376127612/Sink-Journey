@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "tconstruct:iron_titanium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_iron_titanium"
+  },
+  "temperature": 1500
+}

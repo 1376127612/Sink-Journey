@@ -131,29 +131,11 @@ ServerEvents.recipes(event => {
     const HCL = 'qmd:hydrochloric_acid'
     const HYDROGEN = 'industrialupgrade:iufluidhydrogen'
 
-    // ---- 控制器 ----
-    // 八块本档机壳 + 四块本档板 + 一个本档核心。
-    // 机壳配方在 industrial/casings.js（反应器与釜共用的六个档位）。
-    const CONTROLLERS = [
-        ['kinetic', 'sinkjourneycore:reactor_casing_kinetic', { item: 'create:brass_sheet' }],
-        ['steam', 'sinkjourneycore:reactor_casing_steam', { item: 'industrialupgrade:itemplates/steel_plate' }],
-        ['basic', 'sinkjourneycore:reactor_casing_basic', { tag: 'c:plates/steel' }],
-        ['improved', 'sinkjourneycore:reactor_casing_improved', { item: 'industrialupgrade:itemplates/nickel_plate' }],
-        ['advanced', 'sinkjourneycore:reactor_casing_advanced', { item: 'industrialupgrade:itemplates/titanium_plate' }],
-        ['perfect', 'sinkjourneycore:reactor_casing_perfect', { tag: 'c:plates/niobiumtitanium' }]
-    ]
-
-    for (const [id, casing, plate] of CONTROLLERS) {
-        event.shaped('mmcr:chemical_reactor_' + id + '_controller', [
-            'PCP',
-            'CSC',
-            'PCP'
-        ], {
-            P: casing,
-            C: plate,
-            S: 'create:precision_mechanism'
-        }).id('kubejs:chem_reactor/' + id + '_controller')
-    }
+    // ---- 控制器：只有装配线能做 ----
+    // 六档控制器在 industrial/assembly_line.js §一：片 1 本档机壳 ×8 → 片 2 本档板 ×4
+    // → 片 3 精密构件 → 片 4 本档衬里 → [改良起加末片电路]，
+    // 配焊料 720–4320 mB + 工业油 640–3000 mB，高级起加氮气保护。
+    // 合成格里不再有控制器；机壳配方还在 industrial/casings.js（结构要用）。
 
     // ---- 氯回收：四氯化硅 + 氢 -> 三氯硅烷 + 盐酸 ----
     // 催化加氢，现实在 500~600℃、加压下做；釜这一档只要求氢压，温度留给通用反应器。

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/strontium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_strontium"
+  },
+  "temperature": 777,
+  "time": 60
+}

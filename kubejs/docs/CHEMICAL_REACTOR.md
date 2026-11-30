@@ -94,7 +94,7 @@ y3  XEX      E   = 本档能量输入仓
 > 还是自己的原版外观。别档的壳结构不认。
 >
 > 南墙三个口（A / R / L）是釜的机制层加的：A 放 `mmcr:pneumaticcraft_air_input_interface`，
-> R 与 L 放等级方块（R：钢 → 不锈钢 → 因科镍；L：回火玻璃 → 不锈钢 → 钛）。
+> R 与 L 放元件方块（R：桨式 → 涡轮 → 螺带搅拌器；L：搪玻璃 → 不锈钢 → 钛衬里）。
 > 没这三个方块组不起来；已摆好的釜要往南墙补上，然后**重启**一次让新形状注册。
 
 ---
@@ -167,8 +167,8 @@ y3  XEX      E   = 本档能量输入仓
 | 机制 | 槽位 | 等级 | 现实含义 |
 | --- | --- | --- | --- |
 | 加压 | A 气压接口 | 配方写 `pneumaticcraft:air` + `min_pressure` | 液相加压反应：浆液聚合 0.5~1 MPa、加氢 1~3 MPa |
-| 搅拌 | R 搅拌槽 | `agitator_paddle` → `turbine` → `ribbon` | 传质：高黏聚合要涡轮，稀相浸出桨式够用，螺带留给膏状体系 |
-| 衬里 | L 衬里槽 | `lining_glass` → `stainless` → `titanium` | 耐蚀：稀硫酸与王水用搪玻璃，高压加氢与聚合用不锈钢，氯气、氯压与热的浓氯化物溶液用钛 |
+| 搅拌 | R 搅拌槽 | 桨式搅拌器 → 涡轮搅拌器 → 螺带搅拌器（`kubejs:agitator_*`） | 传质：高黏聚合要涡轮，稀相浸出桨式够用，螺带留给膏状体系 |
+| 衬里 | L 衬里槽 | 搪玻璃 / 不锈钢 / 钛衬里（`kubejs:lining_*`） | 耐蚀：稀硫酸与王水用搪玻璃，高压加氢与聚合用不锈钢，氯气、氯压与热的浓氯化物溶液用钛 |
 
 哪些反应被门槛挡住（料耗不变，只加条件）：
 
@@ -190,6 +190,12 @@ y3  XEX      E   = 本档能量输入仓
 
 搅拌等级还带时长/能耗/并行加成（桨式 ×1.00 → 涡轮 ×0.85 / 并行 +2 → 螺带 ×0.72 / +4），
 衬里只做门槛不改动力学——换壁厚不会让反应变快。
+
+搅拌器与衬里都是**专用元件方块**（`startup_scripts/industrial/reactor_parts.js` 注册，
+贴图 `tools/gen_reactor_parts.py` 生成）。槽里放的是零件，不是原材料：`钛块` 只表示一坨钛，
+`钛衬里` 才是能挂在釜壁上的东西。制造只在装配线上做（`ASSEMBLY_LINE.md` §4.2）：
+8 块合金 + 两路工艺液体 → 16 件；合成格里只剩「元件拆回合金块」的回收边。
+反应器的催化剂 / 耐压容器 / 炉管 / 塔板 / 催化床 / 树脂走同一套，见 `REACTOR_TYPES_PLAN.md` §1.1。
 
 ### 高中温 / 高压 / 催化剂：谁管哪一段
 
@@ -312,12 +318,15 @@ IU 自己有七台「反应釜」和一台蒸馏器在跑化学，本包把这�
 
 ## 5. 控制器与仓
 
-控制器形状都是 `PCP / CSC / PCP`（P = 本档机壳 ×4，C = 本档板 ×4，S = 精密构件）：
+控制器只有装配线能做（片 1 壳 ×8 / 片 2 板 ×4 / 片 3 精密构件 / 片 4 衬里
+——机动到改良用不锈钢、高级与完美用钛，搪玻璃是釜自己产的不能当启动件
+/ [改良起加末片电路] + 焊料 720–4320 mB、工业油 640–3000 mB，高级起加氮气；
+见 `ASSEMBLY_LINE.md` §4.1）。合成格里已经没有釜控制器了：
 
 | 档位 | 机壳 | 板 |
 | --- | --- | --- |
 | 机动 | `sinkjourneycore:reactor_casing_kinetic` | `create:brass_sheet` |
-| 蒸汽 | `sinkjourneycore:reactor_casing_steam` | `industrialupgrade:itemplates/steel_plate` |
+| 蒸汽 | `sinkjourneycore:reactor_casing_steam` | `industrialupgrade:itemplates/iron_plate` |
 | IU 基础 | `sinkjourneycore:reactor_casing_basic` | `c:plates/steel` |
 | IU 改良 | `sinkjourneycore:reactor_casing_improved` | `industrialupgrade:itemplates/nickel_plate` |
 | IU 高级 | `sinkjourneycore:reactor_casing_advanced` | `industrialupgrade:itemplates/titanium_plate` |

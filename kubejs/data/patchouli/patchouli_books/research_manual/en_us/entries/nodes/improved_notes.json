@@ -1,0 +1,16 @@
+{
+  "name": "电力：改良外壳与钼",
+  "category": "patchouli:basics",
+  "icon": "kubejs:research_data",
+  "sortnum": 19,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "304 外壳是入场券；把钼的氢还原与 316L 的配比写下来，改良机器才允许落地。$(br2)节点：sink:improved_notes　时代：改良电力$(br2)前置：sink:electric_grid"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "成本：industrialupgrade:alloyplate/stainless_steel ×4、industrialupgrade:crafting_elements/crafting_494_element ×4、kubejs:research_data ×16、能量 12000 FE、算力占用 4、研究等级 2、时长 60.0 秒$(br2)产出：kubejs:research_data ×20$(br2)解锁：era.improved$(br2)研究站必须接入 16 格内的在线网络中心：前置、空闲算力、研究等级任一项不够都会拒绝开工，提示发到聊天栏；并发受数据库限制，空闲算力越多跑得越快。"
+    }
+  ]
+}

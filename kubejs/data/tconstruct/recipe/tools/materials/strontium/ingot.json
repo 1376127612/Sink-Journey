@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/strontium"
+  },
+  "material": "tconstruct:strontium",
+  "needed": 1,
+  "value": 1
+}

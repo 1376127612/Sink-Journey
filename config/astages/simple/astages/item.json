@@ -231,7 +231,7 @@
   },
   {
     "id": "ae_dlc_22",
-    "stage": "era.ae_dlc",
+    "stage": "era.ae_wireless",
     "object": "ae2wtlib:wireless_universal_terminal"
   },
   {
@@ -398,5 +398,240 @@
     "id": "improved_mfeiu",
     "stage": "era.improved",
     "object": "industrialupgrade:wiring_storage/mfe_iu"
+  },
+  {
+    "id": "ticon_gate_s0",
+    "stage": "era.steam",
+    "object": "tconstruct:grout"
+  },
+  {
+    "id": "ticon_gate_s1",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_brick"
+  },
+  {
+    "id": "ticon_gate_s2",
+    "stage": "era.steam",
+    "object": "tconstruct:smeltery_controller"
+  },
+  {
+    "id": "ticon_gate_s3",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_melter"
+  },
+  {
+    "id": "ticon_gate_s4",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_heater"
+  },
+  {
+    "id": "ticon_gate_s5",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_fuel_tank"
+  },
+  {
+    "id": "ticon_gate_s6",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_basin"
+  },
+  {
+    "id": "ticon_gate_s7",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_table"
+  },
+  {
+    "id": "ticon_gate_s8",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_drain"
+  },
+  {
+    "id": "ticon_gate_s9",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_faucet"
+  },
+  {
+    "id": "ticon_gate_s10",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_channel"
+  },
+  {
+    "id": "ticon_gate_s11",
+    "stage": "era.steam",
+    "object": "tconstruct:seared_casting_tank"
+  },
+  {
+    "id": "ticon_gate_s12",
+    "stage": "era.steam",
+    "object": "tconstruct:part_builder"
+  },
+  {
+    "id": "ticon_gate_s13",
+    "stage": "era.steam",
+    "object": "tconstruct:tinker_station"
+  },
+  {
+    "id": "ticon_gate_s14",
+    "stage": "era.steam",
+    "object": "tconstruct:tinkers_anvil"
+  },
+  {
+    "id": "ticon_gate_s16",
+    "stage": "era.steam",
+    "object": "tconstruct:modifier_worktable"
+  },
+  {
+    "id": "ticon_gate_e0",
+    "stage": "era.electric",
+    "object": "tconstruct:cobalt_ore"
+  },
+  {
+    "id": "ticon_fantasy_0",
+    "stage": "era.radiance",
+    "object": "tconstruct:slimesteel_ingot"
+  },
+  {
+    "id": "ticon_fantasy_1",
+    "stage": "era.radiance",
+    "object": "tconstruct:slimesteel_nugget"
+  },
+  {
+    "id": "ticon_fantasy_2",
+    "stage": "era.radiance",
+    "object": "tconstruct:slimesteel_block"
+  },
+  {
+    "id": "ticon_fantasy_3",
+    "stage": "era.radiance",
+    "object": "tconstruct:amethyst_bronze_ingot"
+  },
+  {
+    "id": "ticon_fantasy_4",
+    "stage": "era.radiance",
+    "object": "tconstruct:amethyst_bronze_nugget"
+  },
+  {
+    "id": "ticon_fantasy_5",
+    "stage": "era.radiance",
+    "object": "tconstruct:amethyst_bronze_block"
+  },
+  {
+    "id": "ticon_fantasy_6",
+    "stage": "era.radiance",
+    "object": "tconstruct:pig_iron_ingot"
+  },
+  {
+    "id": "ticon_fantasy_7",
+    "stage": "era.radiance",
+    "object": "tconstruct:pig_iron_nugget"
+  },
+  {
+    "id": "ticon_fantasy_8",
+    "stage": "era.radiance",
+    "object": "tconstruct:pig_iron_block"
+  },
+  {
+    "id": "ticon_fantasy_9",
+    "stage": "era.radiance",
+    "object": "tconstruct:manyullyn_ingot"
+  },
+  {
+    "id": "ticon_fantasy_10",
+    "stage": "era.radiance",
+    "object": "tconstruct:manyullyn_nugget"
+  },
+  {
+    "id": "ticon_fantasy_11",
+    "stage": "era.radiance",
+    "object": "tconstruct:manyullyn_block"
+  },
+  {
+    "id": "ticon_fantasy_12",
+    "stage": "era.radiance",
+    "object": "tconstruct:queens_slime_ingot"
+  },
+  {
+    "id": "ticon_fantasy_13",
+    "stage": "era.radiance",
+    "object": "tconstruct:queens_slime_nugget"
+  },
+  {
+    "id": "ticon_fantasy_14",
+    "stage": "era.radiance",
+    "object": "tconstruct:queens_slime_block"
+  },
+  {
+    "id": "ticon_fantasy_15",
+    "stage": "era.radiance",
+    "object": "tconstruct:knightslime_ingot"
+  },
+  {
+    "id": "ticon_fantasy_16",
+    "stage": "era.radiance",
+    "object": "tconstruct:knightslime_nugget"
+  },
+  {
+    "id": "ticon_fantasy_17",
+    "stage": "era.radiance",
+    "object": "tconstruct:knightslime_block"
+  },
+  {
+    "id": "ticon_fantasy_18",
+    "stage": "era.radiance",
+    "object": "tconstruct:cinderslime_ingot"
+  },
+  {
+    "id": "ticon_fantasy_19",
+    "stage": "era.radiance",
+    "object": "tconstruct:cinderslime_nugget"
+  },
+  {
+    "id": "ticon_fantasy_20",
+    "stage": "era.radiance",
+    "object": "tconstruct:cinderslime_block"
+  },
+  {
+    "id": "ticon_gate_f0",
+    "stage": "era.steam",
+    "object": "tconstruct:nether_grout"
+  },
+  {
+    "id": "ticon_gate_f1",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_brick"
+  },
+  {
+    "id": "ticon_gate_f2",
+    "stage": "era.steam",
+    "object": "tconstruct:foundry_controller"
+  },
+  {
+    "id": "ticon_gate_f3",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_faucet"
+  },
+  {
+    "id": "ticon_gate_f4",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_basin"
+  },
+  {
+    "id": "ticon_gate_f5",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_table"
+  },
+  {
+    "id": "ticon_gate_f6",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_channel"
+  },
+  {
+    "id": "ticon_gate_f7",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_drain"
+  },
+  {
+    "id": "ticon_gate_f8",
+    "stage": "era.steam",
+    "object": "tconstruct:scorched_anvil"
   }
 ]

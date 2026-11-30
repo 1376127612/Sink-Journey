@@ -1,6 +1,6 @@
 {
-  "replace": false,
+  "replace": true,
   "values": [
-    "industrialupgrade:iufluidelectrum"
+    "#tconstruct:molten_electrum"
   ]
 }

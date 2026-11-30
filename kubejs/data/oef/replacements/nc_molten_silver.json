@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:silver"],
-  "resultFluid": "industrialupgrade:iufluidsilver"
+  "matchFluid": [
+    "nuclearcraftneohaul:silver"
+  ],
+  "resultFluid": "tconstruct:molten_silver"
 }

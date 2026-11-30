@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidduralumin"
+  ],
+  "resultFluid": "tconstruct:molten_duralumin"
+}

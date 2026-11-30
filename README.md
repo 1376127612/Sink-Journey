@@ -11,6 +11,10 @@ graph LR
     G --> H[末地]
     I[星辉] --> H
 
+    %% 匠魂：冶炼炉与蒸汽同代，幻想合金跟着星辉走
+    F --> U[匠魂·冶炼炉]
+    I --> V[幻想合金·匠魂]
+
     %% 末地后的三条线
     H --> J[基础电力]
     J --> K[改良电力]
@@ -38,7 +42,9 @@ graph LR
     classDef tech fill:#bbdefb,stroke:#0d47a1,stroke-width:2px;
     
     class A,B,C,D,E,F,G,I pre;
+    class U pre;
+    class V magic;
     class J,K,L,M,N tech;
     class O,P,Q,R,S magic;
     class T endmod;
-```P
+```

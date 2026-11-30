@@ -17,11 +17,12 @@ var SRN_HUB_ID = 'kubejs:network_hub'
 var SRN_INDEX = 'sinkresearch.net.index'
 var SRN_PREFIX = 'sinkresearch.net.'
 
-var SRN_COMPUTE = {
-    'kubejs:research_computer_basic': 1,
-    'kubejs:research_computer_advanced': 2,
-    'kubejs:research_computer_elite': 4
-}
+// 单方块计算机只当计算中心里的"核心"用，不再直接供算力；
+// 算力来自多方块计算中心（computation_startup.js）写下的登记表：
+//   sinkresearch.comp.<dim@x_y_z> -> {"compute":n,"grade":n,"ts":t}
+var SRN_COMP_INDEX = 'sinkresearch.comp.index'
+var SRN_COMP_PREFIX = 'sinkresearch.comp.'
+var SRN_COMP_TTL_MS = 15000
 var SRN_CAPACITY = {
     'kubejs:research_database_basic': 1,
     'kubejs:research_database_advanced': 2
@@ -30,8 +31,8 @@ var SRN_CAPACITY = {
 var SRN_RADIUS_XZ = 6
 var SRN_RADIUS_Y = 3
 
-// 中心本身提供的基线算力：没有计算机时网络也算力 1，够开第一条研究，
-// 第二条（compute=2）才逼玩家去造研究计算机。可在 network.json 里改。
+// 中心本身提供的基线算力：没有计算中心时网络也算力 1，够开最轻的第一条研究，
+// 再往上就要搭多方块计算中心。可在 network.json 里改。
 var SRN_CFG = { base_compute: 1, purge_every: 20 }
 
 var SRN_loadCfg = function () {
@@ -99,12 +100,43 @@ var SRN_writeIndex = function (server, list) {
 
 var SRN_scanCount = 0
 
+// 汇总一个中心半径内的计算中心：算力相加，等级取最高。
+var SRN_compSum = function (server, pos, dim) {
+    var out = { compute: 0, grade: 0 }
+    try {
+        var raw = String(server.persistentData.getString(SRN_COMP_INDEX) || '')
+        if (raw.length === 0) return out
+        var now = Date.now()
+        var list = raw.split(';')
+        for (var i = 0; i < list.length; i++) {
+            var token = String(list[i])
+            if (token.length === 0) continue
+            var info = SRN_splitToken(token)
+            if (!info.ok) continue
+            if (dim && info.dim !== dim) continue
+            if (Math.abs(info.x - pos.getX()) > SRN_RADIUS_XZ) continue
+            if (Math.abs(info.z - pos.getZ()) > SRN_RADIUS_XZ) continue
+            if (Math.abs(info.y - pos.getY()) > SRN_RADIUS_Y) continue
+            var state = ''
+            try { state = String(server.persistentData.getString(SRN_COMP_PREFIX + token) || '') } catch (e) { continue }
+            if (state.length === 0) continue
+            var entry = null
+            try { entry = JSON.parse(state) } catch (e) { continue }
+            if (!entry) continue
+            if (now - (Number(entry.ts) || 0) > SRN_COMP_TTL_MS) continue
+            out.compute += Number(entry.compute) || 0
+            var g = Number(entry.grade) || 0
+            if (g > out.grade) out.grade = g
+        }
+    } catch (e) { }
+    return out
+}
+
 var SRN_scan = function (event) {
     var level = event.level
     var pos = event.block.pos
     var server = level.server
 
-    var compute = SRN_CFG.base_compute
     var capacity = 0
     var stations = 0
 
@@ -118,12 +150,17 @@ var SRN_scan = function (event) {
                 } catch (e) {
                     continue
                 }
-                if (SRN_COMPUTE[id]) compute += SRN_COMPUTE[id]
-                else if (SRN_CAPACITY[id]) capacity += SRN_CAPACITY[id]
+                if (SRN_CAPACITY[id]) capacity += SRN_CAPACITY[id]
                 else if (id === 'mmcr:research_station_controller') stations++
             }
         }
     }
+
+    // 计算中心只认登记表（成型 + 心跳在 15 秒内），不看方块摆放：
+    // 这样拆掉核心、结构散了、区块卸载都会自动掉出算力，不需要额外的状态查询。
+    var comp = SRN_compSum(server, pos, SRN_token(level, pos).split('@')[0])
+    var compute = SRN_CFG.base_compute + comp.compute
+    var grade = comp.grade
 
     var token = SRN_token(level, pos)
     var key = SRN_key(token)
@@ -131,6 +168,7 @@ var SRN_scan = function (event) {
         dim: token.substring(0, token.indexOf('@')),
         compute: compute,
         capacity: capacity,
+        grade: grade,
         stations: stations,
         ts: Date.now()
     })
@@ -145,7 +183,7 @@ var SRN_scan = function (event) {
     if (index.indexOf(token) < 0) {
         index.push(token)
         SRN_writeIndex(server, index)
-        console.info('[SRN] 新网络登记 ' + token + ' 算力=' + compute + ' 并发=' + capacity)
+        console.info('[SRN] 新网络登记 ' + token + ' 算力=' + compute + ' 等级=' + grade + ' 并发=' + capacity)
     }
 
     // 顺手清理失效条目（中心被拆 / 区块已卸载很久）。
@@ -343,10 +381,23 @@ ServerEvents.commandRegistry(function (event) {
             if (!info) continue
             var age = Math.round((now - Number(info.ts || 0)) / 1000)
             var online = age < 45
+            var reserved = 0
+            try {
+                var rawJobs = String(server.persistentData.getString('sinkresearch.jobs.' + index[i]) || '')
+                if (rawJobs.length > 0) {
+                    var jobs = JSON.parse(rawJobs)
+                    for (var jk in jobs) {
+                        var entry = jobs[jk]
+                        if (typeof entry === 'object' && entry && now - Number(entry.ts || 0) <= 10000) {
+                            reserved += Number(entry.compute) || 0
+                        }
+                    }
+                }
+            } catch (eJobs) { reserved = 0 }
             src.sendSystemMessage(Text.of(
                 (online ? '§a[在线] ' : '§c[离线] ') + '§f' + index[i] +
-                ' §7算力=' + info.compute + ' 并发=' + info.capacity +
-                ' 研究站=' + info.stations + ' 心跳=' + age + 's'
+                ' §7算力=' + info.compute + '（占用 ' + reserved + '）等级=' + (Number(info.grade) || 0) +
+                ' 并发=' + info.capacity + ' 研究站=' + info.stations + ' 心跳=' + age + 's'
             ))
         }
         return 1

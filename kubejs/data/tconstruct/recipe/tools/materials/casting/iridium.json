@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_fluid",
+  "fluid": {
+    "amount": 90,
+    "tag": "c:molten_iridium"
+  },
+  "output": "tconstruct:iridium",
+  "temperature": 2466
+}

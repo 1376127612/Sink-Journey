@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidnichrome"
+  ],
+  "resultFluid": "tconstruct:molten_nichrome"
+}

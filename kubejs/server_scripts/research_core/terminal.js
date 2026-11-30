@@ -99,7 +99,8 @@ var SRT_costLine = function (node) {
     var fluids = inputs.fluids || []
     for (var k = 0; k < fluids.length; k++) out.push(fluids[k].id + ' ' + fluids[k].amount + 'mB')
     if (inputs.energy) out.push('FE ' + inputs.energy)
-    if (inputs.compute) out.push('算力 ' + inputs.compute)
+    if (inputs.compute) out.push('算力占用 ' + inputs.compute)
+    if (node.tier) out.push('研究等级 ' + node.tier)
     if (node.duration) out.push('基础 ' + Math.round(Number(node.duration) / 20) + 's')
     if (node.kind === 'milestone') out.push('§d[里程碑] ' + (node.trigger ? JSON.stringify(node.trigger) : ''))
     return out.join(' §7/ ')
@@ -129,7 +130,7 @@ var SRT_lines = function (server) {
 // 打开终端时把"解锁集合 + 正在跑的研究"塞进一个 CompoundTag 发给客户端：
 //   channel: sinkresearch:state
 //   unlocks: "era.kinetic,era.steam"
-//   running: "sink:ember_notes|x_y_z|剩余毫秒;..."
+//   running: "sink:ember_notes|x_y_z|剩余毫秒|总毫秒|占用算力;..."
 // 同一个连接上的包是 FIFO，所以先发状态再 openBlockUI，客户端建界面时已经拿到了。
 // 客户端拿不到（旧客户端/发送失败）会退回自己读 persistentData 的老路径。
 
@@ -165,17 +166,21 @@ var SRT_runningList = function (server) {
                     if (cand && String(cand.recipe_id || '') === recipeId) { node = cand; break }
                 }
                 var start = (entry && entry.start) ? Number(entry.start) : hb
-                var totalMs = node ? Number(node.duration || 0) * 50 : 0
+                // 实际时长按开工时写下的 ticks 算（空闲算力会把它缩短），老存档没有 ticks 才退回节点基础时长
+                var totalMs = 0
+                if (entry && Number(entry.ticks) > 0) totalMs = Number(entry.ticks) * 50
+                else if (node) totalMs = Number(node.duration || 0) * 50
                 var left = totalMs > 0 ? Math.max(0, totalMs - (now - start)) : -1
-                out.push((node ? String(node.id) : recipeId) + '|' + String(k) + '|' + left)
+                var compute = Number(entry && entry.compute) || (node && node.inputs ? Number(node.inputs.compute) || 0 : 0)
+                out.push((node ? String(node.id) : recipeId) + '|' + String(k) + '|' + left + '|' + totalMs + '|' + compute)
             }
         }
     } catch (e) { }
     return out
 }
 
-// 终端 16 格内最近的那个研究网络：算力 / 并发上限 / 正在跑几条。
-// 返回 "1|算力|并发|在跑" 或 "0"（没有网络）。数据形状同 network.js：
+// 终端 16 格内最近的那个研究网络：算力 / 并发上限 / 在跑 / 占用 / 等级。
+// 返回 "1|算力|并发|在跑|占用|等级" 或 "0"（没有网络）。数据形状同 network.js：
 //   sinkresearch.net.index   -> "dim@x_y_z;..."
 //   sinkresearch.net.<token> -> {"compute":n,"capacity":n,"stations":n,"ts":t}
 var SRT_netLine = function (server, pos, dim) {
@@ -213,10 +218,16 @@ var SRT_netLine = function (server, pos, dim) {
             try { info = JSON.parse(state) } catch (e1) { continue }
             if (!info) continue
             bestD = d
-            best = { token: tok, compute: Number(info.compute) || 0, capacity: Number(info.capacity) || 0 }
+            best = {
+                token: tok,
+                compute: Number(info.compute) || 0,
+                capacity: Number(info.capacity) || 0,
+                grade: Number(info.grade) || 0
+            }
         }
         if (!best) return '0'
         var running = 0
+        var reserved = 0
         try {
             var jraw = String(server.persistentData.getString('sinkresearch.jobs.' + best.token) || '')
             if (jraw.length > 0) {
@@ -225,11 +236,13 @@ var SRT_netLine = function (server, pos, dim) {
                 for (var k in jobs) {
                     var entry = jobs[k]
                     var hb = (typeof entry === 'number') ? Number(entry) : Number((entry && entry.ts) || 0)
-                    if (hb && now - hb <= SRT_JOB_TTL_MS) running++
+                    if (!hb || now - hb > SRT_JOB_TTL_MS) continue
+                    running++
+                    reserved += Number(entry && entry.compute) || 1
                 }
             }
         } catch (e2) { }
-        return '1|' + best.compute + '|' + best.capacity + '|' + running
+        return '1|' + best.compute + '|' + best.capacity + '|' + running + '|' + reserved + '|' + best.grade
     } catch (e) {
         return ''
     }
@@ -299,8 +312,12 @@ ServerEvents.commandRegistry(function (event) {
                 src.sendSystemMessage(Text.of('§c[研究网络] §7站在离网络中心 16 格内才能给研究站供网'))
             } else {
                 var nf = netLine.split('|')
-                src.sendSystemMessage(Text.of('§b[研究网络] §7算力 §f' + nf[1] + ' §7· 并发 §f' + nf[3] +
-                    '/' + (Number(nf[2]) > 0 ? nf[2] : 1)))
+                var supply = Number(nf[1]) || 0
+                var reserved = Number(nf[4]) || 0
+                var grade = Number(nf[5]) || 0
+                src.sendSystemMessage(Text.of('§b[研究网络] §7算力 空闲 §f' + (supply - reserved) +
+                    '§7/供给 §f' + supply + ' §7· 等级 §f' + grade +
+                    ' §7· 并发 §f' + nf[3] + '/' + (Number(nf[2]) > 0 ? nf[2] : 1)))
             }
         }
         return 1

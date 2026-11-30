@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/magnesium_ingot"
+  },
+  "material": "tconstruct:magnesium",
+  "needed": 1,
+  "value": 1
+}

@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltenbismuth"
+  ],
+  "resultFluid": "tconstruct:molten_bismuth"
+}

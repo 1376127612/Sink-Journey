@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidobsidian"
+  ],
+  "resultFluid": "tconstruct:molten_obsidian"
+}

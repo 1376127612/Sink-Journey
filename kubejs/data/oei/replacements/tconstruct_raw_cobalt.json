@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "tconstruct:raw_cobalt"
+  ],
+  "resultItems": "industrialupgrade:raw_ingot/raw_ingot_cobalt",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "replace"
+    }
+  }
+}

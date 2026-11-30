@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/niobium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_niobium"
+  },
+  "temperature": 2477,
+  "time": 75
+}

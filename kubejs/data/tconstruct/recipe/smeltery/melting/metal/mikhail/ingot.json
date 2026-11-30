@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/mikhail_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_mikhail"
+  },
+  "temperature": 1800,
+  "time": 75
+}

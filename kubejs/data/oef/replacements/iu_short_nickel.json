@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidnickel"
+  ],
+  "resultFluid": "tconstruct:molten_nickel"
+}

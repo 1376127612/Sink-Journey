@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "成本：create:electron_tube ×8、industrialupgrade:crafting_elements/crafting_494_element ×4、kubejs:research_data ×8、能量 6000 FE、算力 3、时长 45.0 秒$(br2)产出：kubejs:research_data ×12$(br2)解锁：recipe.industrialupgrade:basemachine3/rolling_machine$(br2)研究站必须接入研究网络（16 格内有在线网络中心），并发受数据库限制；前置没完成时研究站会拒绝开工并在聊天栏提示。"
+      "text": "成本：create:electron_tube ×8、industrialupgrade:crafting_elements/crafting_494_element ×4、kubejs:research_data ×8、能量 6000 FE、算力占用 3、研究等级 1、时长 45.0 秒$(br2)产出：kubejs:research_data ×12$(br2)解锁：recipe.industrialupgrade:basemachine3/rolling_machine$(br2)研究站必须接入 16 格内的在线网络中心：前置、空闲算力、研究等级任一项不够都会拒绝开工，提示发到聊天栏；并发受数据库限制，空闲算力越多跑得越快。"
     }
   ]
 }

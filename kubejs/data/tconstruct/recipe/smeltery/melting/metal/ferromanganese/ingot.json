@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:alloyingot/ferromanganese"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_ferromanganese"
+  },
+  "temperature": 1250,
+  "time": 75
+}

@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["industrialupgrade:iufluidmoltenmanganese"],
-  "resultFluid": "industrialupgrade:iufluidmanganese"
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltenmanganese"
+  ],
+  "resultFluid": "tconstruct:molten_manganese"
 }

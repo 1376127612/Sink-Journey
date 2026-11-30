@@ -127,23 +127,23 @@ MMCREvents.startup(event => {
     // 催化剂按现实活性排：镍转化 → 铁铬变换 → 铜锌/钒 → 铁系合成 → 铂铑网
     const LEVELS = {
         catalyst: [
-            ['nickel_alumina', 0, 'industrialupgrade:baseblockalloy/inconel', 1.00, 1.00, 0],
-            ['iron_chromia', 1, 'industrialupgrade:blockresource/steel_block', 1.00, 1.00, 0],
-            ['copper_zinc', 2, 'industrialupgrade:baseblockalloy/stainless_steel', 0.85, 0.85, 2],
-            ['vanadia', 3, 'industrialupgrade:baseblockingot/vanadium', 0.85, 0.85, 2],
-            ['iron_promoted', 4, 'industrialupgrade:baseblockalloy1/cobalt_chrome', 0.72, 0.72, 4],
-            ['platinum_rhodium', 5, 'industrialupgrade:baseblockingot/electrum', 0.72, 0.72, 4]
+            ['nickel_alumina', 0, 'kubejs:catalyst_nickel_alumina', 1.00, 1.00, 0],
+            ['iron_chromia', 1, 'kubejs:catalyst_iron_chromia', 1.00, 1.00, 0],
+            ['copper_zinc', 2, 'kubejs:catalyst_copper_zinc', 0.85, 0.85, 2],
+            ['vanadia', 3, 'kubejs:catalyst_vanadia', 0.85, 0.85, 2],
+            ['iron_promoted', 4, 'kubejs:catalyst_iron_promoted', 0.72, 0.72, 4],
+            ['platinum_rhodium', 5, 'kubejs:catalyst_platinum_rhodium', 0.72, 0.72, 4]
         ],
         // 耐压容器：只做门槛，不改速度——换壁厚不会让反应变快
         pressure_vessel: [
-            ['forged_steel', 0, 'industrialupgrade:blockresource/steel_block', 1.00, 1.00, 0],
-            ['multilayer', 1, 'industrialupgrade:baseblockalloy/stainless_steel', 1.00, 1.00, 0],
-            ['wire_wound', 2, 'industrialupgrade:baseblockingot/titanium', 1.00, 1.00, 0]
+            ['forged_steel', 0, 'kubejs:pressure_vessel_forged_steel', 1.00, 1.00, 0],
+            ['multilayer', 1, 'kubejs:pressure_vessel_multilayer', 1.00, 1.00, 0],
+            ['wire_wound', 2, 'kubejs:pressure_vessel_wire_wound', 1.00, 1.00, 0]
         ],
         // 离子交换树脂：催化精馏用，交联度越高活性越好
         resin: [
-            ['gel', 0, 'industrialupgrade:blockresource/tempered_glass', 1.00, 1.00, 0],
-            ['macroporous', 1, 'industrialupgrade:baseblockalloy/stainless_steel', 0.85, 0.85, 2]
+            ['gel', 0, 'kubejs:resin_gel', 1.00, 1.00, 0],
+            ['macroporous', 1, 'kubejs:resin_macroporous', 0.85, 0.85, 2]
         ]
     }
 

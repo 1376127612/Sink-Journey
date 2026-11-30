@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "mekanism:nugget_steel"
+  },
+  "material": "tconstruct:steel",
+  "needed": 9,
+  "value": 1
+}

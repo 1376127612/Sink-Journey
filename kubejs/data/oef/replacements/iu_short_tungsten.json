@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidtungsten"
+  ],
+  "resultFluid": "tconstruct:molten_tungsten"
+}

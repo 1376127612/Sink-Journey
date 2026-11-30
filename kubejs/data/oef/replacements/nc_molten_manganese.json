@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:manganese"],
+  "matchFluid": [
+    "nuclearcraftneohaul:manganese"
+  ],
   "resultFluid": "industrialupgrade:iufluidmanganese"
 }

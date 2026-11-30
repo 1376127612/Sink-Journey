@@ -37,6 +37,8 @@ ERA_NAMES = {
     'radiance': '星辉',
     'end': '末地',
     'electric': '电力',
+    'improved': '改良电力',
+    'ae': '星网',
 }
 
 
@@ -59,7 +61,9 @@ def cost_lines(node):
     if inputs.get('energy'):
         out.append('能量 %s FE' % inputs['energy'])
     if inputs.get('compute'):
-        out.append('算力 %s' % inputs['compute'])
+        out.append('算力占用 %s' % inputs['compute'])
+    if node.get('tier'):
+        out.append('研究等级 %s' % node['tier'])
     if node.get('duration'):
         out.append('时长 %s 秒' % round(int(node['duration']) / 20.0, 1))
     return out
@@ -120,8 +124,8 @@ def main():
         page2_body += '$(br2)产出：' + out_text
         page2_body += '$(br2)解锁：' + unlock_text
         if node.get('kind') == 'craft':
-            page2_body += '$(br2)研究站必须接入研究网络（16 格内有在线网络中心），并发受数据库限制；'
-            page2_body += '前置没完成时研究站会拒绝开工并在聊天栏提示。'
+            page2_body += '$(br2)研究站必须接入 16 格内的在线网络中心：前置、空闲算力、研究等级任一项不够都会拒绝开工，'
+            page2_body += '提示发到聊天栏；并发受数据库限制，空闲算力越多跑得越快。'
         else:
             page2_body += '$(br2)里程碑不需要投料、也不经过研究站：条件达成的瞬间就解锁；'
             page2_body += '前置没完成时会被跳过，之后每 10 秒补扫一次背包。'

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/hafnium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_hafnium"
+  },
+  "temperature": 2233,
+  "time": 75
+}

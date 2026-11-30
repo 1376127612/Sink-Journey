@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/titanium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_titanium"
+  },
+  "temperature": 1670,
+  "time": 75
+}

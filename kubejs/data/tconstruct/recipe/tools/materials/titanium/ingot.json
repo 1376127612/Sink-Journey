@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/titanium_ingot"
+  },
+  "material": "tconstruct:titanium",
+  "needed": 1,
+  "value": 1
+}

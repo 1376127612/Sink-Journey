@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/magnesium_ingot"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_magnesium"
+  },
+  "temperature": 650,
+  "time": 60
+}

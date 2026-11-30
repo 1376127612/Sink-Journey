@@ -6,23 +6,29 @@
 > 与既有 `research/` 系列脚本**互不修改**，仅通过同一套 JSON 配置交互。
 > 状态不再使用 `global`（KubeJS 2101 禁止 server 脚本写 global）。
 
-## 1. 文件树（修复后的最终结构）
+## 1. 文件树（P7 之后）
 
 ```
 kubejs/config/sinkresearch/
-  version.json            存档数据版本（当前 1）
+  version.json            存档数据版本
   manifest.json           页面清单（新增页面必须登记）
   migrations.json         老存档回填规则
-  nodes/era_steam.json    P1 三个研究节点（2 craft + 1 milestone）
+  nodes/*.json            研究节点（notes / end / era_electric / midgame / ae）
 kubejs/startup_scripts/research_core/
-  station_startup.js      机器注册 + 速率/门槛 behavior（必须在 startup）
+  station_startup.js      研究站机器注册 + 调度 behavior（必须在 startup）
+  computation_startup.js  三档多方块计算中心：机器注册、成型心跳、算力登记、控制器文案
+  network_blocks.js       网络中心 / 计算核心 / 数据库方块
+  terminal_block.js       研究终端方块
 kubejs/server_scripts/research_core/
   core.js                 图加载/校验、解锁表、末影龙里程碑、迁移、配方生成、/research 全部命令
-  station_structure.js    研究站 3x3x3 多方块结构
-  station.js              已废弃占位（可删）
-  tools.js                已废弃占位（可删）
+  station_structure.js    研究站 5x3x5 结构
+  computation_structure.js 计算中心结构与控制器配方
+  network.js              网络聚合（读计算中心登记表）、/research net
+  terminal.js             终端状态包、聊天版 /research tree|need
+  station.js / tools.js   已废弃占位（可删）
 kubejs/client_scripts/research_core/
   hints.js                JEI 池说明（只展示，不判定）
+  terminal_ui.js          研究终端界面
 ```
 
 ## 2. 本轮修复记录（对应日志里的三条报错）
@@ -75,7 +81,7 @@ kubejs/client_scripts/research_core/
 
 新增：
 - `kubejs/startup_scripts/research_core/network_blocks.js` —— 6 个构件方块
-  （网络中心 1、计算机 3 级、数据库 2 级），贴图已生成到
+  （网络中心 1、数据库 2 级；计算机在 P7 改成多方块计算中心，核心方块仍用这批贴图），贴图已生成到
   `kubejs/assets/kubejs/textures/block/*.png`
 - `kubejs/server_scripts/research_core/network.js` —— 聚合逻辑 + `/research net`
 
@@ -83,43 +89,40 @@ kubejs/client_scripts/research_core/
 
 ```
 sinkresearch.net.index        -> "x_y_z;x_y_z;..."
-sinkresearch.net.<x>_<y>_<z>  -> {"compute":n,"capacity":n,"stations":n,"ts":t}
+sinkresearch.net.<x>_<y>_<z>  -> {"compute":n,"capacity":n,"grade":n,"stations":n,"ts":t}
 ```
 
 - 只在**网络中心**的方块实体 tick 里工作，且 `gameTime % 20 == 0` 才扫，扫描盒 13×7×13（约 1183 次方块查询/秒/中心）
-- 算力：中心基线 1（`base_compute`）+ 计算机 基础 1 / 进阶 2 / 精英 4；并发容量：数据库 基础 1 / 进阶 2
+- 算力：中心基线 1（`base_compute`）+ 成型的计算中心（T1 +2 / T2 +5 / T3 +10，见 2.11）；
+  并发容量：数据库 基础 1 / 进阶 2；
+  等级：网内最高档计算中心（T1/T2/T3 = 1/2/3），研究节点的 `tier` 靠它判定（见 2.10）
 - 心跳：每次扫描刷新 `ts`；`/research net` 里超过 45 秒没心跳显示 `[离线]`，
   研究站判定在线用的是 `net_ttl_ms`（默认 15 秒）
 - 研究站查询：`station_startup.js` 读同一份 persistentData，找 **16 格内** 最近的中心，
-  时长 `factor /= (1 + 0.15 × min(算力, 20))`，总下限 0.25（即最快 4 倍速）
+  按"占用 + 空闲加速"算时长（见 2.10）
 
 **验收：**
 
-1. 放一个网络中心 + 2 台基础计算机 + 1 台基础数据库（彼此 6 格内）
-2. 日志：`[SRN] 新网络登记 x_y_z 算力=2 并发=1`
-3. `/research net` → `§a[在线] x_y_z 算力=2 并发=1 研究站=0 心跳=3s`
-4. 在 16 格内放研究站，跑一条研究：日志/时长对比应比无网络时快约 `1/1.3`
-5. 拆掉网络中心 → `/research net` 45 秒后变 `[离线]`，研究站回到 1.0 倍速
+1. 放一个网络中心 + 一台 T1 计算中心 + 1 台基础数据库（彼此 6 格内）
+2. 日志：`[SRC] 计算中心上线 … 算力=2 等级=1`、`[SRN] 新网络登记 x_y_z 算力=3 等级=1 并发=1`
+3. `/research net` → `§a[在线] x_y_z 算力=3（占用 0）等级=1 并发=1 研究站=0 心跳=3s`
+4. 在 16 格内放研究站，跑一条研究：没有空闲算力时按基准时长，加计算机后变快（见 2.10）
+5. 拆掉网络中心 → `/research net` 45 秒后变 `[离线]`，研究站拒绝开工
 
 **本阶段未做（留到 P3.2）：** 数据库容量对**并发研究数**的硬性限制、断电/断网时"暂停并保留进度"的显式状态机
 （目前进度由 MMCR 自己保存，缺料/缺电会停在那一步，不清零）。
 
-## 2.4.1 算力门槛（2026-11 补齐：`inputs.compute` 从"只显示"变成"要判定"）
+## 2.4.1 算力门槛（2026-11）→ 已被 2.10 的"算力占用"取代
 
-节点 JSON 里的 `inputs.compute` 以前只在终端成本行里显示，判定里没有任何读取方，
-所以精英计算机（算力 4）除了提速毫无意义。现在它是一条**硬门槛**：
+曾经的做法是把 `inputs.compute` 当硬门槛：网络总算力 ≥ 节点要的就算通过，同时按总算力提速。
+问题是它只算"够不够"，多条研究并行时谁占多少算力无从体现，堆机器的收益也一刀切。
+现在这部分逻辑换成了**占用 + 空闲加速**，详见 [2.10](#210-p6算力调度研究等级--占用--空闲加速)。
 
-- `beforeStart` 依次过三道关：前置 → 并发位 → **算力**（`node.inputs.compute`）。
-  网络算力不足时 `ctx.cancel()` + 就近玩家提示
-  `研究站拒绝开工：算力不足（需要 4，网络只有 1）——加研究计算机`，日志留一行
-  `[SR] 算力不足 1/4，拒绝开工: <recipe>`。
-- 网络中心自身提供 `base_compute`（默认 1），但研究站现在最低的节点也要 2 点算力
-  （电力：基础笔记），所以**光放中心开不了工**：要加一台基础计算机（+1）；
-  电网调度要 4 点 = 基座 1 + 精英计算机 4，或基座 1 + 三台基础计算机。
-  `base_compute: 0` 可恢复"中心不给算力"。
-- 算力同时仍是速度系数（`/(1 + 0.15 × min(算力, 20))`），门槛与提速共用同一个数。
-- 终端详情页在算力那一行标红 `（不足，网络只有 N）`，悬停提示同样标；`/research tree`
-  末尾多一行当前位置的 `算力 / 并发`（没网时直接说"站在离网络中心 16 格内才能给研究站供网"）。
+保留不变的部分：
+
+- 网络中心自身提供 `base_compute`（默认 1），`base_compute: 0` 可关掉。
+- 终端详情页会把"网络空闲不够"标红；`/research tree` 末尾给当前位置的算力与并发。
+- 没网时提示"站在离网络中心 16 格内才能给研究站供网"。
 
 ## 2.4.2 解锁路线：电力以前靠笔记，电力以后靠研究站（2026-11 改）
 
@@ -142,7 +145,7 @@ sinkresearch.net.<x>_<y>_<z>  -> {"compute":n,"capacity":n,"stations":n,"ts":t}
 | `gate.end` | 亲手杀龙 | — | 玩法（`entity_death`） |
 | `era.electric` | 拿到 | `kubejs:research_notes_electric` | 机械研究台（晶圆元件 ×8 + 数据 ×16 + 纸） |
 
-节点总数 9 个，分三页（`config/sinkresearch/nodes/`）：
+节点总数 14 个，分五页（`config/sinkresearch/nodes/`）：
 
 | 页 | 节点 | 类型 | 前置 | 触发 / 成本 | 算力 | unlock |
 |---|---|---|---|---|---|---|
@@ -155,6 +158,10 @@ sinkresearch.net.<x>_<y>_<z>  -> {"compute":n,"capacity":n,"stations":n,"ts":t}
 | 基础电力 | 电力：基础笔记 | milestone | 龙之证 | 拿到研究笔记·电力 | — | `era.electric` |
 | | 电力：绕组与线圈 | craft | 基础笔记 | 电子管 ×8 + 晶圆元件 ×4 + 数据 ×8 + FE 6000，900 秒 | 3 | `recipe.industrialupgrade:basemachine3/rolling_machine` |
 | | 电力：电网调度 | craft | 绕组与线圈 | 钢板 ×8 + 精密构件 ×2 + 数据 ×12 + FE 12000，1200 秒 | 4 | `recipe.industrialupgrade:basemachine3/generator_iu` |
+| | 电力：改良外壳与钼 | craft | 电网调度 | 不锈钢板 ×4 + 晶圆元件 ×4 + 数据 ×16 + FE 12000，1200 秒，2 级 | 4 | `era.improved` |
+| 中期：铂族 | 中期：铂族 / 稀土 | milestone | 龙之证 | 拿到第一块铂 / 钕 | — | `era.mid` / `era.mid_re` |
+| 星网时代 | 星网：扩展总线 | craft | 电网调度 | 数据 ×16 + 电子管 ×8 + 精密构件 ×2 + FE 12000，1000 秒，2 级 | 4 | `era.ae_dlc` |
+| | 星网：量子上行 | craft | 扩展总线 | 数据 ×24 + 不锈钢板 ×4 + 精密构件 ×4 + FE 20000，1200 秒，3 级 | 8 | `era.ae_wireless` |
 
 三条实现细节：
 
@@ -370,19 +377,142 @@ Patchouli 条目（`kubejs/tools/gen_research_book.py` 生成时读 lang）。�
 时代解锁只从节点的 `unlock` 走：`core.js` 不再监听"物品进背包发时代"，
 想让"拿到笔记才解锁"就加 `kind: milestone` + `trigger: { type: "item_obtain", item: ... }` 的节点。
 
-## 3. 对既有文件的改动（纯追加，共 2 处）
+## 2.10 P6：算力调度（研究等级 + 占用 + 空闲加速）
+
+**动机**：以前研究站是"验一次门槛然后等时间"。网络只给两个数（够不够、多快），计算机的三档
+除了算力大小没有任何差别，堆机器和换档在体感上是一回事。参考外部整合包里"研究等级 + 持续占用算力"
+那类结构（HyperNet），只借结构不借内容：节点文案、配方、终端布局都是原创，也没有新增贴图
+（新机器一个没加，全部沿用 `create:brass_casing` 这类现有外观）。
+
+三件事：
+
+1. **研究等级（`tier`）**：craft 节点新增 `tier: 1..3`。网络等级 = 网内最高档计算中心
+   （T1/T2/T3 = 1/2/3 级，见 2.11），低于节点 `tier` 直接拒绝开工。堆 T1 只解决"数量"，
+   开高等级节点必须换档。
+2. **算力占用**：`inputs.compute` 表示整条研究期间被占住的算力，不是一次性门槛。
+   空闲算力 = 网络供给 − 别的站点已占用；开工写进占位 `{"compute","tier","ticks"}`，
+   完成/中断释放，`job_ttl_ms`（10 秒）兜底崩溃留下的脏占位。
+3. **空闲加速**：`duration` 是"占用刚好够"时的基准时长，开工后剩下的空闲算力越多越快：
+   `factor = 1 / (1 + 0.10 × min(空闲, 20))`，最快 3 倍。并行不是白赚——多开一条会吃掉加速。
+
+拒绝原因直接说给 12 格内的玩家（每 4 秒最多一次），不再只有日志：
+`研究等级不足（需要 3 级计算中心，网络只有 1 级）`、`算力不足（需要 8，空闲 3 / 供给 6）`。
+
+中断：每 2 秒心跳除了刷占位，还重算"网络还供得起吗"。供不起（拆了计算中心、别的站抢算力）就走
+和断网同一套：先尝试暂停控制器，标记作废，完成时丢产出。
+
+### 终端
+
+- 状态行：`算力 空闲2/供给6 · 等级2 · 并发1/2`；每条研究独占一行，带 `[||||....]` 进度条与剩余时间。
+- 节点详情 / 悬停：`算力占用 N` 标出空闲不足，`研究等级 N` 标出网络档位不够。
+- `/research net`：`算力=6（占用 4）等级=2 并发=1 研究站=0 心跳=3s`。
+
+### 数值
+
+| 节点 | tier | 占用算力 | 基准时长 | 所需网络 |
+|---|---|---|---|---|
+| 电力：绕组与线圈 | 1 | 3 | 900 tick | 中心 1 + T1 计算中心（算力 3、等级 1） |
+| 电力：电网调度 | 2 | 4 | 1200 tick | 中心 1 + T2 计算中心（算力 6、等级 2） |
+| 电力：改良外壳与钼 | 2 | 4 | 1200 tick | 同上 |
+| 星网：扩展总线 | 2 | 4 | 1000 tick | 等级 2 起 |
+| 星网：量子上行 | 3 | 8 | 1200 tick | 必须 T3 计算中心（等级 3，算力 11） |
+
+星网两条节点把此前**永久锁死**的 `era.ae_dlc`（24 台 AE 附加机器）拆成两级发出去：
+扩展总线开整套总线，量子上行单独开无线终端（`ae2wtlib:wireless_universal_terminal`
+的 AStages 条目已从 `era.ae_dlc` 移到 `era.ae_wireless`）。
+
+### 验收
+
+1. 中心 + T1 计算中心（算力 3、等级 1）：绕组要 3 点，能开工，空闲 0，时长 = 900 tick。
+2. 再加一台 T1（算力 5）：同一节点空闲 2，时长约 750 tick。
+3. 搭 T2（算力 6、等级 2）：电网调度（tier2/4）开放，绕组空闲 3。
+4. 绕组与电网同时跑：3 + 4 = 7 > 6，后开的被拒，提示空闲不足。
+5. 星网：量子上行要 8 点且 3 级：没有 T3 → `研究等级不足`。
+6. 研究途中拆 T3 核心 → 2 秒内心跳发现供不起，提示"研究中断"，完成时产出丢弃。
+7. `/research net` 的占用数与终端状态行一致。
+
+## 2.11 P7：多方块计算中心 + 研究站重构
+
+之前"计算机"是单方块，研究站也只有 3×3×3，体量和参考整合包里那类多方块算力中心差得远。
+现在计算机变成三档多方块，研究站也放大成 5×3×5。
+
+### 计算中心（三档）
+
+| 机器 | 尺寸 | 核心 | 算力 | 等级 | 机壳 |
+|---|---|---|---|---|---|
+| 研究计算中心·基础 | 3×3×3 | 基础核心 ×1（正中心） | +2 | 1 | 基础机壳 |
+| 研究计算中心·进阶 | 5×3×5 | 进阶核心 ×4（内层四角） | +5 | 2 | 钢板机壳 |
+| 研究计算中心·精英 | 5×5×5 | 精英核心 ×8（上下两层四角） | +10 | 3 | 高级机壳 |
+
+- 计算中心是**带 tick 行为的 MMCR 机器**（没有配方）：每 20 tick 用
+  `countStructureBlocks(核心方块)` 判成型（MMCR 文档明确"未成型返回 0"），
+  成型才把自己写进 `sinkresearch.comp.<dim@x_y_z>` 并挂到 `sinkresearch.comp.index`；
+  散架、拆核心、区块卸载都会在 15 秒内自动掉出网络。
+- 网络中心扫描**不再数方块**，只读登记表里 6 格内、心跳 15 秒内的计算中心：算力相加、等级取最高。
+- 单方块「研究计算核心」只作为结构方块存在，不再直接供算力——旧存档里单独摆着的
+  计算机不会再起作用，要搭进计算中心才算数。
+- 控制器屏幕第一行固定显示 `算力 +N · 等级 N`（`registerControllerScreenText` + 运行时 screenText），
+  不用翻手册。
+
+### 研究站（5×3×5 实验室）
+
+外壳 `mmcr:basic_casing`，正面（控制器的朝向，南墙）中间是控制器、左右开框格玻璃窗；
+背面（北墙）中层一排依次是 `mmcr:item_input_bus_basic`、`mmcr:energy_input_hatch_reinforced`、
+`mmcr:item_output_bus_basic`。按 `docs/PORT_TIERS.md` 的 IU 基础档锁端口，不再用黄铜机壳。
+内部留空，`pattern` 里的空格 = 不检查。
+
+朝向按本整合包既有约定写：**`pattern` 的第一层是背面，控制器放在最后一层**（作者的视角是控制器朝南）。
+以前把控制器写在第一层，玩家照着控制器摆就会摆到机器背面，看起来像"放反了"。
+结构支持 `/reload`，但搭好的旧研究站要拆了重建（端口也要换基础档）。
+
+### 兼容与回滚
+
+- 旧存档：单方块计算机方块与贴图都还在，只是不再供算力；`sinkresearch.comp.*` 是新增键，不需要迁移。
+- 回滚：删掉 `computation_startup.js` / `computation_structure.js`，把 `network.js` 的汇总换回
+  按方块计数的旧表；研究站结构改回 3×3×3。
+
+### 验收
+
+1. 只放 T1 控制器、不搭结构 → 网络算力仍是中心基线 1，终端显示等级 0。
+2. 按 3×3×3 搭好（基础机壳 + 基础核心）→ 日志 `[SRC] 计算中心上线 … 算力=2 等级=1`，
+   `/research net` 变算力=3；控制器屏幕显示 `算力 +2 等级 1`。
+3. 拆掉核心 → 20 tick 内 `[SRC] 计算中心下线`，算力掉回 1。
+4. T2：铜壳 + 4 个进阶核心，成型后等级 2、算力 6；T3：5×5×5 + 8 个精英核心，等级 3、算力 11。
+5. 研究站按 5×3×5 重建：正面（控制器朝南）中间放控制器、左右玻璃窗；背面中层一排是基础物品输入、强化能量输入、基础物品输出。
+
+## 3. 对既有文件的改动
+
+最初的 P1 只动了两个语言文件（纯追加）：
 
 1. `kubejs/assets/kubejs/lang/zh_cn.json` —— 追加 6 个键（机器名 / JEI 说明 / 节点描述）
 2. `config/ftbquests/quests/lang/zh_cn.snbt` —— 追加 1 个章节标题 + 3 个任务标题与描述
 
-两处都是纯追加，没有删改任何原有键。
+P6 之后另外动过的地方，都是研究系统自己的文件：
+
+| 文件 | 改动 |
+|---|---|
+| `nodes/ae_era.json` | 新增（星网两条节点） |
+| `nodes/era_electric.json` | craft 节点补 `tier` |
+| `manifest.json` | 登记 `nodes/ae_era.json` |
+| `network.js` | 扫描记录 `grade`；`/research net` 显示占用与等级 |
+| `station_startup.js` | 算力占用、研究等级、空闲加速、心跳复算 |
+| `terminal.js` | 状态包多带 占用/等级/实际时长 |
+| `terminal_ui.js` | 状态行算力分配、进度条、成果段 |
+| `config/astages/simple/astages/item.json` | 无线终端条目改挂 `era.ae_wireless` |
+| `lang/{zh_cn,en_us}.json` | 星网节点文案 + `research.<节点>.result` 成果段 + 计算中心机器名 |
+| `computation_startup.js` | 新增（P7 三档计算中心） |
+| `computation_structure.js` | 新增（计算中心结构与控制器配方） |
+| `station_structure.js` | 3x3x3 → 5x3x5 |
+| `network_blocks.js` | 计算机改名"计算核心"，不再直接供算力 |
+
+没有新增任何方块、物品或贴图。
 
 ## 4. 验收步骤
 
 1. **重启游戏**（机器注册只在 startup 生效，`/reload` 不够）。
 2. 日志应出现：
-   `[SR] 启动缓存节点 9 个` → `[SR] 已注册研究站 sinkjourney:research_station`
-   → `[SR] 页面 notes 载入 4 个节点` / `end 载入 2 个` / `era_electric 载入 3 个`
+   `[SR] 启动缓存节点 14 个` → `[SR] 已注册研究站 sinkjourney:research_station`
+   → `[SR] 页面 notes 载入 4 个节点` / `end 载入 2 个` / `era_electric 载入 4 个` / `midgame 载入 2 个` / `ae 载入 2 个`
    → `[SR] 研究图校验通过，共 9 个节点` → `[SR] 就绪：节点 9，已解锁 0 项`
    → 3 行 `[SR] 生成研究配方 ...`（只有电力页三个 craft 节点生成配方）。
 3. `/research list` → 只有 `sink:notes_primitive` 是可研究（其余锁定）。
@@ -394,7 +524,7 @@ Patchouli 条目（`kubejs/tools/gen_research_book.py` 生成时读 lang）。�
 7. 进末地 → `gate.enter_end`；**亲手**击杀末影龙 → `gate.end`。
 8. 机械研究台：晶圆元件 ×8 + 演算数据 ×16 + 纸 + 应力 32 → 900 秒出研究笔记·电力 →
    解锁 `era.electric`（通用机械 / AE2 主机同时可用）。
-9. 想用研究站：3×3×3 黄铜壳 + 16 格内网络中心 + 算力 ≥3 → 投料「绕组与线圈」→ 电力数据产线。
+9. 想用研究站：5×3×5 基础机壳 + 16 格内网络中心 + 一台 T1 计算中心 → 投料「绕组与线圈」→ 电力数据产线。
 10. 保存退出重进 → `/research dump` 保持；老存档若原本有 era stage，迁移 v3→v4 不会收回。
 
 ## 5. 已知限制

@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["qmd:tungsten"],
-  "resultFluid": "industrialupgrade:iufluidtungsten"
+  "matchFluid": [
+    "qmd:tungsten"
+  ],
+  "resultFluid": "tconstruct:molten_tungsten"
 }

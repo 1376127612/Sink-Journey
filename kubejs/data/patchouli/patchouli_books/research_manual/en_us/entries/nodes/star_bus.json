@@ -1,0 +1,16 @@
+{
+  "name": "星网：扩展总线",
+  "category": "patchouli:basics",
+  "icon": "kubejs:research_data",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "把研究站的读数接进应用能源的扩展总线：先让附件的信号、能量与存储都挂上同一条线，再去谈无线。此前 24 台 AE 附加机器被锁在这一步后面，现在由这条研究签发。$(br2)节点：sink:star_bus　时代：星网$(br2)前置：sink:electric_grid"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "成本：kubejs:research_data ×16、create:electron_tube ×8、create:precision_mechanism ×2、能量 12000 FE、算力占用 4、研究等级 2、时长 50.0 秒$(br2)产出：kubejs:research_data ×20$(br2)解锁：era.ae_dlc$(br2)研究站必须接入 16 格内的在线网络中心：前置、空闲算力、研究等级任一项不够都会拒绝开工，提示发到聊天栏；并发受数据库限制，空闲算力越多跑得越快。"
+    }
+  ]
+}

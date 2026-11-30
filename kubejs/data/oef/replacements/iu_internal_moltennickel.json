@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["industrialupgrade:iufluidmoltennickel"],
-  "resultFluid": "industrialupgrade:iufluidnickel"
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltennickel"
+  ],
+  "resultFluid": "tconstruct:molten_nickel"
 }

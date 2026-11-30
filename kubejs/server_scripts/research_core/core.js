@@ -609,12 +609,12 @@ ServerEvents.recipes(event => {
     // 注意：控制器物品由 MMCR 在 startup 注册；若机器没注册成功，这里会抛错，包一层防止连累整段配方。
     try {
         event.shaped('mmcr:research_station_controller', [
-            'BSB',
+            'PSP',
             'SCS',
-            'BSB'
+            'PSP'
         ], {
-            B: 'create:brass_sheet',
-            S: 'create:andesite_casing',
+            P: 'industrialupgrade:itemplates/steel_plate',
+            S: 'mmcr:basic_casing',
             C: 'kubejs:blueprint_primitive'
         }).id('kubejs:sink_research/research_station')
     } catch (err) {

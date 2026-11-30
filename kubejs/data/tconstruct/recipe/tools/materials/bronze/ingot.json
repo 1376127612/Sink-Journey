@@ -1,0 +1,15 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "mantle:tag_filled",
+      "tag": "c:ingots/bronze"
+    }
+  ],
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/bronze_ingot"
+  },
+  "material": "tconstruct:bronze",
+  "needed": 1,
+  "value": 1
+}

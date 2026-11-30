@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "tconstruct:steel_ingot"
+  ],
+  "resultItems": "industrialupgrade:itemingots/steel_ingot",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

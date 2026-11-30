@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/mikhail_ingot"
+  },
+  "material": "tconstruct:mikhail",
+  "needed": 1,
+  "value": 1
+}

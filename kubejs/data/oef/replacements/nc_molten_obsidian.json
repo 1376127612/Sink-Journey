@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:obsidian"],
-  "resultFluid": "industrialupgrade:iufluidobsidian"
+  "matchFluid": [
+    "nuclearcraftneohaul:obsidian"
+  ],
+  "resultFluid": "tconstruct:molten_obsidian"
 }

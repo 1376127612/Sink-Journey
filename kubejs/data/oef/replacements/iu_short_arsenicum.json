@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidarsenicum"
+  ],
+  "resultFluid": "tconstruct:molten_arsenic"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:alloyingot/ferromanganese"
+  },
+  "material": "tconstruct:ferromanganese",
+  "needed": 1,
+  "value": 1
+}

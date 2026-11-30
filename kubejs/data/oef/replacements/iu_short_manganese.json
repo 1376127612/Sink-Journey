@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidmanganese"
+  ],
+  "resultFluid": "tconstruct:molten_manganese"
+}

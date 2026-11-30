@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:aluminum"],
-  "resultFluid": "industrialupgrade:iufluidaluminium"
+  "matchFluid": [
+    "nuclearcraftneohaul:aluminum"
+  ],
+  "resultFluid": "tconstruct:molten_aluminum"
 }

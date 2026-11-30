@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/niobium"
+  },
+  "material": "tconstruct:niobium",
+  "needed": 1,
+  "value": 1
+}

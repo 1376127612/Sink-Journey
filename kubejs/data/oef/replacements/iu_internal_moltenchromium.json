@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["industrialupgrade:iufluidmoltenchromium"],
-  "resultFluid": "industrialupgrade:iufluidchromium"
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltenchromium"
+  ],
+  "resultFluid": "tconstruct:molten_chromium"
 }

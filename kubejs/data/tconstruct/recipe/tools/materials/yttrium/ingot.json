@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/yttrium"
+  },
+  "material": "tconstruct:yttrium",
+  "needed": 1,
+  "value": 1
+}

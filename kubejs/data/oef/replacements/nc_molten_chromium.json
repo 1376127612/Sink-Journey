@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:chromium"],
-  "resultFluid": "industrialupgrade:iufluidchromium"
+  "matchFluid": [
+    "nuclearcraftneohaul:chromium"
+  ],
+  "resultFluid": "tconstruct:molten_chromium"
 }

@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["embers:molten_bronze"],
-  "resultFluid": "industrialupgrade:iufluidbronze"
+  "matchFluid": [
+    "embers:molten_bronze"
+  ],
+  "resultFluid": "tconstruct:molten_bronze"
 }

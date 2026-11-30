@@ -140,7 +140,7 @@ IU 机器四档同理，底料换成同尺寸的原版仓，板按 IU 的金属�
 |---|---|---|
 | `hydro_generator` / `tidal_generator`（进水） | 机动 | `power/generators.js` |
 | `geomagnetic_generator`（红石进料） | 机动 | `power/generators.js` |
-| `research_station`（研究站，黄铜壳） | 机动 | `research_core/station_structure.js` |
+| `research_station`（研究站，基础机壳 + 框格玻璃） | 基础 | `research_core/station_structure.js` |
 | `mechanical_lab`（机械研究台，黄铜壳） | 机动 | `research/structures.js` |
 | `trace_nexus`（溯洄研究枢纽） | 根源 | `research/structures.js` |
 | `trace_compute`（演算核心，物品 + 水） | 根源 | `research/structures.js` |
@@ -153,14 +153,16 @@ IU 机器四档同理，底料换成同尺寸的原版仓，板按 IU 的金属�
 | `chemical_reactor_advanced`（IU 高级） | 高级 | `industrial/chemical_reactor.js` |
 | `chemical_reactor_perfect`（IU 完美） | 完美 | `industrial/chemical_reactor.js` |
 
-**注意**：世界里已经搭好的机器要换成本时代的仓才会重新组装。
+**注意**：世界里已经搭好的机器要换成本时代的仓才会重新组装。研究站（`sinkjourney:research_station`）
+现在按 IU 基础档锁了物品输入/输出仓，能量仓锁 `energy_input_hatch_reinforced`；
+计算中心（`computation_center_t1..3`）没有吞吐端口，只吃结构。
 
 化学反应釜那六台是**全锁**的样板：物品 / 流体仓锁档位，能量仓锁 MMCR 原生档位
 （`energy_input_hatch_small` → `energy_input_hatch` → `_reinforced` → `_big` → `_huge` → `_ludicrous`），
 所以一台机器的输入输出仓、能量仓一起构成它的等级。六档的对照表与并行关系见
 `docs/CHEMICAL_REACTOR.md`。
 
-其它机器（发电机、光刻、研究站…）的能量仓仍是原版行为（`api.anyOfEnergyInput/Output()`）：
+其它机器（发电机、光刻…）的能量仓仍是原版行为（`api.anyOfEnergyInput/Output()`）：
 要分级就照化学反应釜的写法，把 `E` 位换成对应的 `mmcr:energy_input_hatch_*`。
 原始 / 根源 / 余烬 / 气动 / 末地 / 星辉这几个时代仓此刻仍没有 MMCR 机器用到，留待对应时代的机器落地。
 

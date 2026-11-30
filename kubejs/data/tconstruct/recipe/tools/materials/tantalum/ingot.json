@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/tantalum"
+  },
+  "material": "tconstruct:tantalum",
+  "needed": 1,
+  "value": 1
+}

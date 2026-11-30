@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "tconstruct:barium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_barium"
+  },
+  "temperature": 727
+}

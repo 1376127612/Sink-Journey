@@ -104,20 +104,24 @@
 
 **回滚**：节点 JSON 改回 craft 版本即可；老存档的 stage 不会因为删节点被收回。
 
-### V6. 算力门槛（2026-11 新增，`inputs.compute` 判定）⚠️高
+### V6. 算力调度（P6/P7：计算中心 + 研究等级 + 占用 + 空闲加速）⚠️高
 
-**步骤**
-1. 只放网络中心（不造计算机）→ 投料 `sink:kinetic_brass`（`compute: 1`）→ 应能开工
-2. 同一网络投料 `sink:steam_precision`（`compute: 2`）→ 应被拒
-3. 加一台研究计算机·基础（+1 算力）→ 同一条应能开工
+**步骤**（先 `/research unlockall` 跳过前置，专测调度）
+1. 只放网络中心：算力 1、等级 0 → 投料「电力：绕组与线圈」（tier1 / 占用 3）
+   → 拒绝：`研究等级不足（需要 1 级计算中心，网络只有 0 级）`
+2. 按 3×3×3 搭一台 T1 计算中心（基础机壳 + 基础核心）→ `/research net` 算力=3、等级=1
+   → 同一条可以开工，空闲 0，时长 = 900 tick
+3. 再搭 T2（钢板机壳 + 4 个进阶核心）→ 算力 6、等级 2：同一节点空闲 3，时长约 692 tick；
+   「电力：电网调度」（tier2 / 占用 4）也能开工
+4. 两条同时跑：3 + 4 > 6，后开的提示 `算力不足（需要 4，空闲 3 / 供给 6）`
+5. 开 tier3 节点（星网：量子上行）但只有 T2 → `研究等级不足（需要 3 级计算中心，网络只有 2 级）`
+6. 研究中途拆掉计算中心核心 → 2 秒内心跳提示 `研究中断`，15 秒内等级/算力掉回基线
 
-**期望**：第 2 步聊天提示 `研究站拒绝开工：算力不足（需要 2，网络只有 1）——加研究计算机`，
-日志 `[SR] 算力不足 1/2，拒绝开工: <recipe>`；终端详情算力行显示 `§c（不足，网络只有 1）`。
-**失败判定**：算力不足仍开工 → `srNet` 读到的 compute 不对，先看 `/research net` 那行的算力值。
-**回滚**：节点 JSON 删掉 `inputs.compute`（缺省 0 = 不设门槛）；或 `network.json` 加 `"base_compute": 99`。
-
-> 前提：`network.json` 的 `base_compute`（默认 1）决定"只放中心"时算力为几；
-> 改成 0 会让 `compute: 1` 的节点在没计算机时也开不了工。
+**期望**：终端状态行 `算力 空闲3/供给6 · 等级2 · 并发1/2`；`/research net` 的「占用」随之变化；
+计算中心控制器屏幕第一行显示 `算力 +N 等级 N`。
+**失败判定**：拒绝原因和终端数字对不上 → 先看 `/research net`；计算中心不供算力就查
+`[SRC] 计算中心上线` 日志与 `sinkresearch.comp.index`，多半是结构没成型或核心方块不对。
+**回滚**：`network.json` 加 `"base_compute": 99` 让门槛恒过；或节点里删 `tier` / `inputs.compute`。
 
 ### V4.5 终端界面（P4）⚠️中
 
@@ -161,8 +165,9 @@ LDLib 方块界面需要验证：
 1. **断网中断不能保证立刻**：MMCR tick 上下文没有 cancel，见 V2。
 2. **并发限制只统计"研究站"**：其他机器不受影响；并发位靠 10 秒心跳维持，
    服务器卡顿时可能出现短暂误判。
-3. **算力是门槛 + 提速**：`node.inputs.compute` 不够直接拒绝开工（见 V6），够用后按
-   `/(1 + 0.15 × min(算力, 20))` 提速；不影响产量，速度收益 20 点封顶。
+3. **算力是占用 + 提速**：`node.inputs.compute` 在整条研究期间被占住，空闲不够直接拒绝开工
+   （见 V6）；剩下的空闲算力按 `1/(1 + 0.10 × min(空闲, 20))` 提速，最快 3 倍。
+   并行会互相吃加速，所以"多开一条"和"开快一点"是同一个取舍。
 4. **网络扫描是 13×7×13 盒**：中心离计算机超过 6 格就统计不到。
 5. **研究节点 JSON 不支持热改**：改 `nodes/*.json` 需 `/reload`（配方会重算）。
 6. **AStages item 限制会拦"使用/放置"**：已放置的旧机器在未解锁时也点不动，
@@ -177,7 +182,7 @@ LDLib 方块界面需要验证：
 | 想关掉什么 | 改哪里 | 值 |
 |---|---|---|
 | 研究网络准入 | `config/sinkresearch/network.json` | `require_network: false` |
-| 算力门槛 | 同上 | `base_compute: 99`（或节点里删 `inputs.compute`） |
+| 算力/等级门槛 | 同上 | `base_compute: 99`（或节点里删 `inputs.compute`、`tier`） |
 | 并发限制 | 同上 | `default_capacity: 99` |
 | 全部 AStages 拦截 | 把 `config/astages/simple/astages/` 下两个 json 改成 `[]` | — |
 | 整个研究系统 | 把 `research_core/` 目录改名为 `research_core.off` | — |
@@ -193,8 +198,9 @@ LDLib 方块界面需要验证：
 | 已解锁列表 | `server.persistentData` → `sinkresearch.unlocks`（逗号分隔） |
 | 数据版本 | `sinkresearch.data_version` |
 | 网络索引 | `sinkresearch.net.index`（`dim@x_y_z` 用 `;` 分隔） |
-| 单网络状态 | `sinkresearch.net.<dim@x_y_z>`（JSON：compute/capacity/stations/ts） |
-| 并发占位 | `sinkresearch.jobs.<网络token>`（JSON：`{"x_y_z": 时间戳}`） |
+| 单网络状态 | `sinkresearch.net.<dim@x_y_z>`（JSON：compute/capacity/grade/stations/ts） |
+| 计算中心登记 | `sinkresearch.comp.index` + `sinkresearch.comp.<dim@x_y_z>`（JSON：compute/grade/tier/ts，20 tick 心跳） |
+| 并发占位 | `sinkresearch.jobs.<网络token>`（JSON：`{"x_y_z": {"ts","start","node","compute","tier","ticks"}}`） |
 | 断网作废标记 | `sinkresearch.abort.<x_y_z>` |
 | AStages 限制 | `config/astages/simple/astages/{item,recipe}.json` |
 | AStages 阶段 | `saves/<world>/astages/server/permanent/server.json` |

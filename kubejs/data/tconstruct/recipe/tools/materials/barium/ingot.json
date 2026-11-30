@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/barium"
+  },
+  "material": "tconstruct:barium",
+  "needed": 1,
+  "value": 1
+}

@@ -1,0 +1,16 @@
+{
+  "name": "中期：稀土",
+  "category": "patchouli:basics",
+  "icon": "industrialupgrade:itemingots/neodymium",
+  "sortnum": 21,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "稀土湿法：4 份纯净碎稀土矿浮选成 1 份精矿，浓碱分解 → 氧化焙烧 → 盐酸优溶先摘掉铈 → P204 分轻/中重 → P507 分镧、镨钕、钆、钇 → 草酸沉淀焙烧成氧化物 → 氟化 → 钙热还原 → 熔铸。拿到第一块钕即记录 era.mid。$(br2)节点：sink:mid_re　时代：末地$(br2)前置：sink:gate_dragon"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "成本：无（里程碑，不需要投料）$(br2)产出：无（拿到 industrialupgrade:itemingots/neodymium 即触发）$(br2)解锁：era.mid_re$(br2)里程碑不需要投料、也不经过研究站：条件达成的瞬间就解锁；前置没完成时会被跳过，之后每 10 秒补扫一次背包。"
+    }
+  ]
+}

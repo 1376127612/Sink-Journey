@@ -124,6 +124,7 @@ var srLoadNodeCache = () => {
                 srNodesById[String(node.id)] = {
                     id: String(node.id),
                     kind: node.kind,
+                    tier: Math.max(1, Number(node.tier) || 1),
                     duration: Number(node.duration) || 200,
                     unlock: node.unlock || [],
                     requires: node.requires || { and: [] },
@@ -236,6 +237,7 @@ var srNet = (server, pos, dim) => {
                 token: token,
                 compute: Number(info.compute) || 0,
                 capacity: Number(info.capacity) || 0,
+                grade: Number(info.grade) || 0,
                 stations: Number(info.stations) || 0
             }
         }
@@ -243,28 +245,24 @@ var srNet = (server, pos, dim) => {
     return best
 }
 
-// 速率：f(已解锁时代数, 并行, 网络算力)。P3.2 再接入供电与等级。
-var srSpeedFactor = (ctx, unlocks) => {
-    var eras = 0
-    for (var key in unlocks) if (key.indexOf('era.') === 0) eras++
-    var factor = 1.0 - 0.10 * Math.min(eras, 5)
+// 速率：研究时长按"占用的算力刚好够"标定，网络里**空闲**的算力才给加速。
+// 一条研究占住 inputs.compute 点，剩下的空闲算力越多跑得越快（10 点空闲约快一倍，
+// 20 点封顶 3 倍）。所以多开一条研究不是白赚：它会吃掉别人的加速。
+var srSpareFactor = (spare) => {
+    var s = Math.max(0, Math.min(Number(spare) || 0, 20))
+    return 1.0 / (1 + 0.10 * s)
+}
 
-    var parallel = 1
-    try { parallel = Number(ctx.parallelism()) || 1 } catch (err) { parallel = 1 }
-    factor = factor * (1 + 0.03 * Math.min(parallel, 8))
-
-    // 网络算力：线性收益 + 20 点封顶（边际递减）
-    var compute = 0
-    try {
-        var mc = ctx.machineContext()
-        var dim = ''
-        try { dim = String(mc.level().dimension) } catch (e) { dim = '' }
-        var net = srNet(srServerOf(ctx), mc.controllerPos(), dim)
-        compute = net ? net.compute : 0
-    } catch (err) { compute = 0 }
-    factor = factor / (1 + 0.15 * Math.min(compute, 20))
-
-    return Math.max(0.25, Math.min(1.0, factor))
+// 把 jobs 表里别的站点已占用的算力加起来（本站自己的旧占位不算，重启时会被覆盖）
+var srReservedByOthers = (jobs, selfKey) => {
+    var sum = 0
+    for (var k in jobs) {
+        if (k === selfKey) continue
+        var e = jobs[k]
+        if (e && typeof e === 'object') sum += Number(e.compute) || 0
+        else sum += 1
+    }
+    return sum
 }
 
 var srNodeByRecipeId = (recipeId) => {
@@ -377,7 +375,7 @@ MMCREvents.startup(event => {
     event.createMachine(SR_STATION_ID)
         .displayNameKey('machine.sinkjourney.research_station')
         .recipePool(SR_STATION_POOL)
-        .appearance('create:brass_casing')
+        .appearance('mmcr:basic_casing')
         .allowParallelism()
         .maxParallelAmount(4)
         .recipeBehavior(behavior => {
@@ -423,8 +421,8 @@ MMCREvents.startup(event => {
                         srNotifyNear(ctx, 'net', '研究站拒绝开工：16 格内没有在线的研究网络中心')
                         return
                     }
-                    // 调试模式：不要求网络，直接按默认时长开工
-                    var dbgTicks = Math.max(40, Math.floor(node.duration * srSpeedFactor(ctx, unlocks)))
+                    // 调试模式：不要求网络，直接按基础时长开工
+                    var dbgTicks = Math.max(40, Math.floor(node.duration))
                     try { ctx.setDuration(dbgTicks) } catch (e) { }
                     return
                 }
@@ -440,25 +438,51 @@ MMCREvents.startup(event => {
                     return
                 }
 
-                // ---- 算力门槛：节点 inputs.compute 是"研究本身要多少算力"，不是速度加成 ----
-                // 以前这个字段只在终端里显示，精英计算机/数据库对能否开工毫无影响。
-                var needCompute = Number((node.inputs || {}).compute) || 0
-                if (needCompute > net.compute) {
+                // ---- 研究等级：节点 tier 是硬门槛，看网络里最高档的计算中心 ----
+                // 计算中心 T1=1 级、T2=2 级、T3=3 级；高等级节点必须有对应档位的计算中心才开得了，
+                // 光堆数量（算力）不够。
+                var needTier = Math.max(1, Number(node.tier) || 1)
+                if ((Number(net.grade) || 0) < needTier) {
                     try { ctx.cancel() } catch (e) { }
-                    console.info('[SR] 算力不足 ' + net.compute + '/' + needCompute + '，拒绝开工: ' + recipeId)
-                    srNotifyNear(ctx, 'compute', '研究站拒绝开工：算力不足（需要 ' + needCompute +
-                        '，网络只有 ' + net.compute + '）——加研究计算机')
+                    console.info('[SR] 研究等级不足 ' + net.grade + '/' + needTier + '，拒绝开工: ' + recipeId)
+                    srNotifyNear(ctx, 'tier', '研究站拒绝开工：研究等级不足（需要 ' + needTier +
+                        ' 级计算中心，网络只有 ' + net.grade + ' 级）——造更高档的计算中心')
                     return
                 }
+
+                // ---- 算力占用：整条研究期间 inputs.compute 点算力被占住 ----
+                // 空闲算力 = 网络供给 - 别的站点已占用的。不够就拒绝，够的话剩下的空闲算力给加速。
+                var needCompute = Math.max(1, Number((node.inputs || {}).compute) || 1)
+                var reserved = srReservedByOthers(jobs, stationKey)
+                var free = net.compute - reserved
+                if (free < needCompute) {
+                    try { ctx.cancel() } catch (e) { }
+                    console.info('[SR] 算力不足 空闲' + free + '/' + needCompute + '（供给 ' + net.compute +
+                        '，占用 ' + reserved + '），拒绝开工: ' + recipeId)
+                    srNotifyNear(ctx, 'compute', '研究站拒绝开工：算力不足（需要 ' + needCompute +
+                        '，空闲 ' + free + ' / 供给 ' + net.compute + '）——加计算中心或等一条跑完')
+                    return
+                }
+
                 // ts 是心跳（每次都刷），start 是这次开工的时间（只写一次），
-                // 终端的"还剩多久"要按 start 算，不能按心跳刷新的 ts 算。
-                var prevJob = jobs[stationKey]
-                var startedAt = (prevJob && prevJob.start) ? Number(prevJob.start) : Date.now()
-                jobs[stationKey] = { ts: Date.now(), start: startedAt, node: recipeId }
+                // 终端的"还剩多久"要按 start 算，不能按心跳刷新的 ts 算；
+                // ticks 是本次实际时长（空闲算力会缩短它），终端进度条按它算百分比。
+                // compute / tier 是这条研究占住的资源，并发与加速都按它算。
+                var spare = free - needCompute
+                var ticks = Math.max(40, Math.floor(node.duration * srSpareFactor(spare)))
+                jobs[stationKey] = {
+                    ts: Date.now(),
+                    start: Date.now(),
+                    node: recipeId,
+                    compute: needCompute,
+                    tier: needTier,
+                    ticks: ticks
+                }
                 srWriteJobs(server, net.token, jobs)
 
-                var ticks = Math.max(40, Math.floor(node.duration * srSpeedFactor(ctx, unlocks)))
                 try { ctx.setDuration(ticks) } catch (err) { console.warn('[SR] 无法改写时长: ' + err) }
+                srLog('开工 ' + node.id + ' 等级 ' + needTier + ' 占用算力 ' + needCompute +
+                    '（空闲 ' + spare + ' / 供给 ' + net.compute + '）时长 ' + ticks + ' tick')
             })
 
             // 心跳：每 40 tick（2 秒）刷一次占位时间，防止崩溃后脏数据永久占用并发。
@@ -483,10 +507,25 @@ MMCREvents.startup(event => {
                     var jobs = srPurgeJobs(srReadJobs(server, net.token), srNetCfg.job_ttl_ms)
                     if (jobs[key]) {
                         var prev = jobs[key]
+                        var ownCompute = Number(prev && prev.compute) || 1
+                        var reservedNow = srReservedByOthers(jobs, key)
+
+                        // 网络缩小（拆了计算中心）或者别的站点抢走了算力：这条研究已经没资源跑了。
+                        // MMCR 没有 cancel，按断网同一套处理：先尝试暂停，再在完成时作废。
+                        if (net.compute - reservedNow < ownCompute) {
+                            try { srTryStop(mc.controller()) } catch (e) { }
+                            try { server.persistentData.putString(srAbortKey(key), '1') } catch (e) { }
+                            srNotifyNear(ctx, 'abort', '研究中断：算力被占用或网络缩小，这条研究作废')
+                            return
+                        }
+
                         jobs[key] = {
                             ts: Date.now(),
                             start: (prev && prev.start) ? Number(prev.start) : Number(srJobsEntryTs(prev)),
-                            node: (prev && prev.node) ? prev.node : ''
+                            node: (prev && prev.node) ? prev.node : '',
+                            compute: ownCompute,
+                            tier: Number(prev && prev.tier) || 1,
+                            ticks: Number(prev && prev.ticks) || 0
                         }
                         srWriteJobs(server, net.token, jobs)
                     }

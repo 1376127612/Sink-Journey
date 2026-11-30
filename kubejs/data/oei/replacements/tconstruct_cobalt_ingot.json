@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "tconstruct:cobalt_ingot"
+  ],
+  "resultItems": "industrialupgrade:itemingots/cobalt_ingot",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

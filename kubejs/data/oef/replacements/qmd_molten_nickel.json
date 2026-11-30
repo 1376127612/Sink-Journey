@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["qmd:nickel"],
-  "resultFluid": "industrialupgrade:iufluidnickel"
+  "matchFluid": [
+    "qmd:nickel"
+  ],
+  "resultFluid": "tconstruct:molten_nickel"
 }

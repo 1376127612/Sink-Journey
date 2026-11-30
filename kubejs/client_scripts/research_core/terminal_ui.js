@@ -146,7 +146,7 @@ var SRTU_ready = function (node, unlocks) {
 }
 
 var SRTU_eraName = function (era) {
-    var map = { kinetic: '机动', steam: '蒸汽', ember: '余烬', radiance: '星辉', electric: '电力', end: '末地' }
+    var map = { kinetic: '机动', steam: '蒸汽', ember: '余烬', radiance: '星辉', electric: '电力', improved: '改良电力', end: '末地', ae: '星网' }
     return map[String(era)] ? map[String(era)] : String(era)
 }
 
@@ -188,12 +188,22 @@ var SRTU_tips = function (node, unlocks) {
     if (inputs.energy) out.push('§7能量 §f' + inputs.energy + ' FE')
     if (inputs.compute) {
         var needC = Number(inputs.compute) || 0
-        var tipLine = '§7算力 §f' + needC
+        var tipLine = '§7算力占用 §f' + needC
         var netNow = SRTU_remote ? (SRTU_remote.net || null) : null
-        if (netNow && netNow.online && (Number(netNow.compute) || 0) < needC) {
-            tipLine += ' §c（网络只有 ' + (Number(netNow.compute) || 0) + '）'
+        if (netNow && netNow.online) {
+            var freeC = (Number(netNow.compute) || 0) - (Number(netNow.reserved) || 0)
+            if (freeC < needC) tipLine += ' §c（网络空闲只有 ' + Math.max(0, freeC) + '）'
         }
         out.push(tipLine)
+    }
+    if (node.tier) {
+        var needT = Number(node.tier) || 1
+        var tipTier = '§7研究等级 §f' + needT
+        var netT = SRTU_remote ? (SRTU_remote.net || null) : null
+        if (netT && netT.online && (Number(netT.grade) || 0) < needT) {
+            tipTier += ' §c（网络只有 ' + (Number(netT.grade) || 0) + ' 级）'
+        }
+        out.push(tipTier)
     }
     if (node.duration) out.push('§7时长 §f' + Math.round(Number(node.duration) / 20) + 's')
     var req = (node.requires || {}).and || (node.requires || {}).or || []
@@ -226,6 +236,19 @@ var SRTU_fmtLeft = function (ms) {
     return '剩 ' + sec + 's'
 }
 
+// 进度条用 ASCII 画（默认字体一定有位），8 格够看清大致进度
+var SRTU_bar = function (left, total) {
+    var totalMs = Number(total) || 0
+    if (!(totalMs > 0) || Number(left) < 0) return '[????????]'
+    var pct = Math.max(0, Math.min(1, 1 - (Number(left) / totalMs)))
+    var cells = 8
+    var filled = Math.round(pct * cells)
+    var s = '['
+    for (var i = 0; i < cells; i++) s += (i < filled ? '|' : '.')
+    s += ']'
+    return s
+}
+
 var SRTU_jobs = function (server) {
     var out = []
     if (!server) return out
@@ -254,12 +277,16 @@ var SRTU_jobs = function (server) {
                 var recipeId = (entry && entry.node) ? String(entry.node) : ''
                 var startedAt = (entry && entry.start) ? Number(entry.start) : ts
                 var node = SRTU_byRecipe(recipeId)
-                var totalMs = node ? Number(node.duration || 0) * 50 : 0
+                var totalMs = 0
+                if (entry && Number(entry.ticks) > 0) totalMs = Number(entry.ticks) * 50
+                else if (node) totalMs = Number(node.duration || 0) * 50
                 out.push({
                     at: startedAt,
                     id: node ? String(node.id) : (recipeId || '未知研究'),
                     left: totalMs > 0 ? Math.max(0, totalMs - (now - startedAt)) : -1,
-                    pos: String(k)
+                    pos: String(k),
+                    total: totalMs,
+                    compute: Number(entry && entry.compute) || 0
                 })
             }
         }
@@ -292,14 +319,21 @@ NetworkEvents.dataReceived('sinkresearch:state', function (ev) {
             for (var k = 0; k < items.length; k++) {
                 var f = String(items[k]).split('|')
                 if (f.length < 3) continue
-                running.push({ at: 0, id: f[0], left: Number(f[2]), pos: f[1] })
+                running.push({
+                    at: 0,
+                    id: f[0],
+                    left: Number(f[2]),
+                    pos: f[1],
+                    total: Number(f[3]) || 0,
+                    compute: Number(f[4]) || 0
+                })
             }
         }
         var net = null
         var netRaw = String(tag.getString('net') || '')
         if (netRaw.length > 0) {
             if (netRaw === '0') {
-                net = { online: false, compute: 0, capacity: 0, running: 0 }
+                net = { online: false, compute: 0, capacity: 0, running: 0, reserved: 0, grade: 0 }
             } else {
                 var nf = netRaw.split('|')
                 if (nf.length >= 4) {
@@ -307,7 +341,9 @@ NetworkEvents.dataReceived('sinkresearch:state', function (ev) {
                         online: true,
                         compute: Number(nf[1]) || 0,
                         capacity: Number(nf[2]) || 0,
-                        running: Number(nf[3]) || 0
+                        running: Number(nf[3]) || 0,
+                        reserved: Number(nf[4]) || 0,
+                        grade: Number(nf[5]) || 0
                     }
                 }
             }
@@ -685,14 +721,21 @@ var SRTU_openStyled = function (ev, model) {
         if (inputs.energy) cost.push('§7· 能量 §f' + inputs.energy + ' FE')
         if (inputs.compute) {
             var needCompute = Number(inputs.compute) || 0
-            var line = '§7· 算力 §f' + needCompute
-            // 算力是硬门槛（不是速度）：网络给不够，研究站会直接拒绝开工，
-            // 所以在详情里就把"你现在的网络够不够"标出来，别让玩家跑过去才被拒。
+            var line = '§7· 算力占用 §f' + needCompute
+            // 算力是占用不是门槛：整条研究期间这几点算力被占住，网络空闲不够就会拒绝开工。
             if (model.net && model.net.online) {
-                var haveCompute = Number(model.net.compute) || 0
-                if (haveCompute < needCompute) line += ' §c（不足，网络只有 ' + haveCompute + '）'
+                var freeCompute = (Number(model.net.compute) || 0) - (Number(model.net.reserved) || 0)
+                if (freeCompute < needCompute) line += ' §c（空闲不足，只有 ' + Math.max(0, freeCompute) + '）'
             }
             cost.push(line)
+        }
+        if (node.tier) {
+            var needTier = Number(node.tier) || 1
+            var tierLine = '§7· 研究等级 §f' + needTier
+            if (model.net && model.net.online && (Number(model.net.grade) || 0) < needTier) {
+                tierLine += ' §c（网络只有 ' + (Number(model.net.grade) || 0) + ' 级，造更高档的计算中心）'
+            }
+            cost.push(tierLine)
         }
         if (node.duration) cost.push('§7· 时长 §f' + Math.round(Number(node.duration) / 20) + ' 秒')
         section('成本', cost)
@@ -718,6 +761,18 @@ var SRTU_openStyled = function (ev, model) {
             var text = []
             for (var i5 = 0; i5 < rows.length; i5++) text.push('§7' + rows[i5])
             section('说明', text)
+        }
+
+        // 研究档案：节点完成后追加一段"成果"（lang: research.<短 id>.result）。
+        // 没写这个词条的节点就不显示，不强制每个节点都编故事。
+        if (hasData && SRTU_stateOf(node, unlocks) === 'done') {
+            var result = SRTU_lang('research.' + String(node.id).split(':').pop() + '.result')
+            if (result.length > 0) {
+                var rrows = SRTU_wrap(result, bodyWrapW, FS_BODY)
+                var rtext = []
+                for (var i5b = 0; i5b < rrows.length; i5b++) rtext.push('§a' + rrows[i5b])
+                section('成果', rtext)
+            }
         }
 
         if (maxLines > 0 && lines.length > maxLines) {
@@ -748,18 +803,19 @@ var SRTU_openStyled = function (ev, model) {
         : ('§7已完成 §f' + model.done + '§7 / §f' + model.total)
     if (model.net) {
         progLine += model.net.online
-            ? ('   §8|   §7网络 §f在线 §8算力§f' + model.net.compute +
-                ' §8并发§f' + model.net.running + '/' + (model.net.capacity > 0 ? model.net.capacity : 1))
+            ? ('   §8|   §7算力 空闲§f' + Math.max(0, (Number(model.net.compute) || 0) - (Number(model.net.reserved) || 0)) +
+                '§8/供给§f' + model.net.compute +
+                ' §8· §7等级§f' + (Number(model.net.grade) || 0) +
+                ' §8· §7并发§f' + model.net.running + '/' + (model.net.capacity > 0 ? model.net.capacity : 1))
             : '   §8|   §8研究网络离线'
     }
     statusLines.push(progLine)
     if (model.running && model.running.length > 0) {
-        var jobs = []
         for (var r0 = 0; r0 < model.running.length; r0++) {
-            jobs.push('§e' + SRTU_nodeName(SRTU_byRecipe(model.running[r0].id) || { id: model.running[r0].id }) +
-                ' §7' + SRTU_fmtLeft(model.running[r0].left))
+            var job = model.running[r0]
+            statusLines.push('§6研究§7 ' + SRTU_nodeName(SRTU_byRecipe(job.id) || { id: job.id }) +
+                ' §8' + SRTU_bar(job.left, job.total) + ' §7' + SRTU_fmtLeft(job.left))
         }
-        statusLines.push('§6进行中 §7' + jobs.join(' §8| §7'))
     }
     var statusH = statusLines.length * LH_META - 1
 
@@ -1209,14 +1265,17 @@ try {
                 plain.push('§b研究树 §7(' + model.done + '/' + model.total + ' 已完成)')
                 if (model.net) {
                     plain.push(model.net.online
-                        ? ('§7网络 在线 · 算力 ' + model.net.compute + ' · 并发 ' + model.net.running + '/' +
+                        ? ('§7网络 在线 · 算力 空闲' + Math.max(0, (Number(model.net.compute) || 0) - (Number(model.net.reserved) || 0)) +
+                            '/供给' + model.net.compute + ' · 等级 ' + (Number(model.net.grade) || 0) +
+                            ' · 并发 ' + model.net.running + '/' +
                             (model.net.capacity > 0 ? model.net.capacity : 1))
                         : '§8研究网络离线')
                 }
                 if (model.running && model.running.length > 0) {
                     plain.push('§6进行中 ' + model.running.length + ' 条')
                     for (var q = 0; q < model.running.length; q++) {
-                        plain.push('§e- §f' + model.running[q].id + ' §7' + SRTU_fmtLeft(model.running[q].left))
+                        plain.push('§e- §f' + model.running[q].id + ' §8' +
+                            SRTU_bar(model.running[q].left, model.running[q].total) + ' §7' + SRTU_fmtLeft(model.running[q].left))
                     }
                 }
                 for (var j = 0; j < model.rows.length; j++) plain.push(model.rows[j].line)

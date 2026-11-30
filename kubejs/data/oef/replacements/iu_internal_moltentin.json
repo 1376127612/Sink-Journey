@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["industrialupgrade:iufluidmoltentin"],
-  "resultFluid": "industrialupgrade:iufluidtin"
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltentin"
+  ],
+  "resultFluid": "tconstruct:molten_tin"
 }

@@ -178,6 +178,7 @@ IU 的电解器（`industrialupgrade:basemachine2/electrolyzer_iu`）init 里写
 | 太空矿（小行星/行星） | IU 自带，固态电解器还能把太空石直接电解成气体。2026-11-26 起出矿表按 `ORE_GENERATION.md §4.7` 分层，单元素铂族 / 稀土矿不再从太空来 | 太空章节的奖励，矿种与维度分层对齐，不改本表 |
 | 蒸汽电解器 | 同一张 `electrolyzer` 配方表，吃蒸汽 | 蒸汽末期就有少量氢，属正常提前，不改本表 |
 | 星辉 / 水晶晶簇 | 魔法与晶簇线 | 不参与金属阶梯，单独记账 |
+| 匠魂冶炼炉 | `era.steam` 起的一条熔体加工通道（`TICON_INTEGRATION.md`） | 不改金属档位：科技金属沿用本表，纯虚构合金挂 `era.radiance` |
 
 ---
 

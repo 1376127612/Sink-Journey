@@ -1,0 +1,170 @@
+{
+  "_comment": "装配线工艺门禁：整机装配 / 机壳批量 / 内件批量三道工序，加三档电压与先进装配线。这些节点不发物品，只发 unlock：装配线的门禁在机器侧读 sinkresearch.unlocks 判定（见 startup_scripts/industrial/assembly_line.js 的 alGate）。",
+  "page": "assembly",
+  "title_key": "research.page.assembly",
+  "nodes": [
+    {
+      "id": "sink:al_assembly",
+      "kind": "craft",
+      "era": "electric",
+      "tier": 1,
+      "rank": 4.2,
+      "requires": { "and": ["sink:electric_grid"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 8 },
+          { "id": "sinkjourneycore:assembly_casing", "count": 4 },
+          { "id": "create:precision_mechanism", "count": 2 }
+        ],
+        "fluids": [],
+        "energy": 8000,
+        "compute": 3
+      },
+      "duration": 900,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 12 }] },
+      "unlock": ["al.assembly"],
+      "ui": { "x": 0, "y": 0, "doc": "research.al_assembly.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_assembly"
+    },
+    {
+      "id": "sink:al_casing",
+      "kind": "craft",
+      "era": "electric",
+      "tier": 1,
+      "rank": 4.35,
+      "requires": { "and": ["sink:al_assembly"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 6 },
+          { "id": "industrialupgrade:itemplates/steel_plate", "count": 8 }
+        ],
+        "fluids": [],
+        "energy": 6000,
+        "compute": 2
+      },
+      "duration": 700,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 10 }] },
+      "unlock": ["al.casing"],
+      "ui": { "x": 1, "y": 0, "doc": "research.al_casing.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_casing"
+    },
+    {
+      "id": "sink:al_parts",
+      "kind": "craft",
+      "era": "electric",
+      "tier": 2,
+      "rank": 4.5,
+      "requires": { "and": ["sink:al_assembly"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 10 },
+          { "id": "industrialupgrade:blockresource/steel_block", "count": 2 }
+        ],
+        "fluids": [],
+        "energy": 9000,
+        "compute": 3
+      },
+      "duration": 900,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 14 }] },
+      "unlock": ["al.parts"],
+      "ui": { "x": 2, "y": 0, "doc": "research.al_parts.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_parts"
+    },
+    {
+      "id": "sink:al_volt_1",
+      "kind": "craft",
+      "era": "electric",
+      "tier": 2,
+      "rank": 4.6,
+      "requires": { "and": ["sink:al_assembly"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 8 },
+          { "id": "create:electron_tube", "count": 8 }
+        ],
+        "fluids": [],
+        "energy": 7000,
+        "compute": 3
+      },
+      "duration": 800,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 12 }] },
+      "unlock": ["al.volt.1"],
+      "ui": { "x": 0, "y": 1, "doc": "research.al_volt_1.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_volt_1"
+    },
+    {
+      "id": "sink:al_volt_2",
+      "kind": "craft",
+      "era": "improved",
+      "tier": 2,
+      "rank": 4.85,
+      "requires": { "and": ["sink:al_volt_1"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 12 },
+          { "id": "industrialupgrade:itemplates/titanium_plate", "count": 8 }
+        ],
+        "fluids": [],
+        "energy": 14000,
+        "compute": 5
+      },
+      "duration": 1000,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 16 }] },
+      "unlock": ["al.volt.2"],
+      "ui": { "x": 1, "y": 1, "doc": "research.al_volt_2.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_volt_2"
+    },
+    {
+      "id": "sink:al_volt_3",
+      "kind": "craft",
+      "era": "improved",
+      "tier": 3,
+      "rank": 5.05,
+      "requires": { "and": ["sink:al_volt_2"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 16 },
+          { "id": "industrialupgrade:baseblockalloy/inconel", "count": 8 }
+        ],
+        "fluids": [],
+        "energy": 20000,
+        "compute": 7
+      },
+      "duration": 1200,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 20 }] },
+      "unlock": ["al.volt.3"],
+      "ui": { "x": 2, "y": 1, "doc": "research.al_volt_3.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_volt_3"
+    },
+    {
+      "id": "sink:al_advanced",
+      "kind": "craft",
+      "era": "improved",
+      "tier": 3,
+      "rank": 5.3,
+      "requires": { "and": ["sink:al_volt_2"] },
+      "inputs": {
+        "items": [
+          { "id": "kubejs:research_data", "count": 20 },
+          { "id": "sinkjourneycore:assembly_casing", "count": 8 },
+          { "id": "kubejs:assembly_cell_auto", "count": 1 }
+        ],
+        "fluids": [],
+        "energy": 24000,
+        "compute": 8
+      },
+      "duration": 1400,
+      "outputs": { "items": [{ "id": "kubejs:research_data", "count": 24 }] },
+      "unlock": ["al.advanced"],
+      "ui": { "x": 0, "y": 2, "doc": "research.al_advanced.desc" },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/al_advanced"
+    }
+  ]
+}

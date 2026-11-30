@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["nuclearcraftneohaul:quartz"],
-  "resultFluid": "industrialupgrade:iufluidquartz"
+  "matchFluid": [
+    "nuclearcraftneohaul:quartz"
+  ],
+  "resultFluid": "tconstruct:molten_quartz"
 }

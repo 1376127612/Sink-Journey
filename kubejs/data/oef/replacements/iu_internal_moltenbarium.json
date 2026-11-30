@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltenbarium"
+  ],
+  "resultFluid": "tconstruct:molten_barium"
+}

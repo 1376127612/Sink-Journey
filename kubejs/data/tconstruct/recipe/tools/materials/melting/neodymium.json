@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "tconstruct:neodymium",
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_neodymium"
+  },
+  "temperature": 1024
+}

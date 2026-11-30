@@ -1,0 +1,13 @@
+{
+  "matchItems": [
+    "tconstruct:cobalt_nugget"
+  ],
+  "resultItems": "industrialupgrade:nugget/cobalt",
+  "rules": {
+    "data": {
+      "recipe": "replace",
+      "advancement": "replace",
+      "loot_table": "retain"
+    }
+  }
+}

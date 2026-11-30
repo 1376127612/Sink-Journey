@@ -1,0 +1,16 @@
+{
+  "name": "中期：铂族",
+  "category": "patchouli:basics",
+  "icon": "industrialupgrade:itemingots/platinum_ingot",
+  "sortnum": 20,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "普通镍不用管这条：只有要铂族时才值得把一整叠镍精矿送上湿法线——加压氧浸出铂族精矿，再王水溶解、沉铂、煅烧。拿到第一块铂即记录 era.mid。$(br2)节点：sink:mid_pgm　时代：末地$(br2)前置：sink:gate_dragon"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "成本：无（里程碑，不需要投料）$(br2)产出：无（拿到 industrialupgrade:itemingots/platinum_ingot 即触发）$(br2)解锁：era.mid$(br2)里程碑不需要投料、也不经过研究站：条件达成的瞬间就解锁；前置没完成时会被跳过，之后每 10 秒补扫一次背包。"
+    }
+  ]
+}

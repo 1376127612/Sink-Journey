@@ -88,14 +88,14 @@ MMCREvents.startup(event => {
     // 搅拌越快传质越好；衬里只决定能不能耐住介质，不改动力学
     const LEVELS = {
         agitator: [
-            ['paddle', 0, 'industrialupgrade:blockresource/steel_block', 1.00, 1.00, 0],
-            ['turbine', 1, 'industrialupgrade:baseblockalloy/stainless_steel', 0.85, 0.85, 2],
-            ['ribbon', 2, 'industrialupgrade:baseblockalloy/inconel', 0.72, 0.72, 4]
+            ['paddle', 0, 'kubejs:agitator_paddle', 1.00, 1.00, 0],
+            ['turbine', 1, 'kubejs:agitator_turbine', 0.85, 0.85, 2],
+            ['ribbon', 2, 'kubejs:agitator_ribbon', 0.72, 0.72, 4]
         ],
         lining: [
-            ['glass', 0, 'industrialupgrade:blockresource/tempered_glass', 1.00, 1.00, 0],
-            ['stainless', 1, 'industrialupgrade:baseblockalloy/stainless_steel', 1.00, 1.00, 0],
-            ['titanium', 2, 'industrialupgrade:baseblockingot/titanium', 1.00, 1.00, 0]
+            ['glass', 0, 'kubejs:lining_glass', 1.00, 1.00, 0],
+            ['stainless', 1, 'kubejs:lining_stainless', 1.00, 1.00, 0],
+            ['titanium', 2, 'kubejs:lining_titanium', 1.00, 1.00, 0]
         ]
     }
 

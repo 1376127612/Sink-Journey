@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/polonium"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_polonium"
+  },
+  "temperature": 254,
+  "time": 60
+}

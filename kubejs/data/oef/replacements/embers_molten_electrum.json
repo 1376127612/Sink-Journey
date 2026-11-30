@@ -1,4 +1,6 @@
 {
-  "matchFluid": ["embers:molten_electrum"],
-  "resultFluid": "industrialupgrade:iufluidelectrum"
+  "matchFluid": [
+    "embers:molten_electrum"
+  ],
+  "resultFluid": "tconstruct:molten_electrum"
 }

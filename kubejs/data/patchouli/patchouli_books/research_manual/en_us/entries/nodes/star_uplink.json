@@ -1,0 +1,16 @@
+{
+  "name": "星网：量子上行",
+  "category": "patchouli:basics",
+  "icon": "kubejs:research_data",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "把无线终端的上行链路调通：数据不再受线缆位置约束。这一步吃满精英计算机的算力，也因此第一次需要 3 级研究网络。$(br2)节点：sink:star_uplink　时代：星网$(br2)前置：sink:star_bus"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "成本：kubejs:research_data ×24、industrialupgrade:alloyplate/stainless_steel ×4、create:precision_mechanism ×4、能量 20000 FE、算力占用 8、研究等级 3、时长 60.0 秒$(br2)产出：kubejs:research_data ×28$(br2)解锁：era.ae_wireless$(br2)研究站必须接入 16 格内的在线网络中心：前置、空闲算力、研究等级任一项不够都会拒绝开工，提示发到聊天栏；并发受数据库限制，空闲算力越多跑得越快。"
+    }
+  ]
+}

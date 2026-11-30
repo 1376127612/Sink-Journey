@@ -1,0 +1,6 @@
+{
+  "matchFluid": [
+    "industrialupgrade:iufluidmoltenlead"
+  ],
+  "resultFluid": "tconstruct:molten_lead"
+}

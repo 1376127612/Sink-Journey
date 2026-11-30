@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "item": "industrialupgrade:itemingots/arsenic"
+  },
+  "result": {
+    "amount": 90,
+    "tag": "c:molten_arsenic"
+  },
+  "temperature": 817,
+  "time": 60
+}
