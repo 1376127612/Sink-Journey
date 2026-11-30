@@ -326,5 +326,57 @@
 			x: 2.0d
 			y: -7.5d
 		}
+		{
+			dependencies: ["0FBCC897FDF2C9DC"]
+			id: "5D512F99C459647C"
+			rewards: [{
+				count: 32
+				id: "4C9ED1516FFC2805"
+				item: {
+					count: 1
+					id: "tconstruct:seared_brick"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "7F8B000AEFCBBBA7"
+				item: { count: 1, id: "tconstruct:seared_melter" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -11.0d
+		}
+		{
+			dependencies: ["5D512F99C459647C"]
+			id: "7772CAF69A1D1121"
+			rewards: [{
+				count: 32
+				id: "6F4D64F1E7FADDA8"
+				item: {
+					count: 1
+					id: "tconstruct:seared_brick"
+				}
+				type: "item"
+			}]
+			tasks: [
+				{
+					id: "29658C8EBA514DED"
+					item: { components: { "minecraft:custom_data": { mantle: { book: { current_page: "melter.melter" } } } }, count: 1, id: "tconstruct:puny_smelting" }
+					type: "item"
+				}
+				{
+					id: "37CE9A55C1312B6F"
+					item: { components: { "minecraft:custom_data": { mantle: { book: { current_page: "" } } } }, count: 1, id: "tconstruct:encyclopedia" }
+					type: "item"
+				}
+				{
+					id: "3BF3E660120F9E3D"
+					item: { components: { "minecraft:custom_data": { mantle: { book: { current_page: "foundry.scorched_tanks" } } } }, count: 1, id: "tconstruct:fantastic_foundry" }
+					type: "item"
+				}
+			]
+			x: -1.5d
+			y: -12.5d
+		}
 	]
 }

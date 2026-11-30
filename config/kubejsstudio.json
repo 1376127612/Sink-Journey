@@ -45,8 +45,8 @@
   "pinnedFiles": [],
   "pinnedFolders": [],
   "favorites": [],
-  "recipesSelected": "roots:grove/bafflecap_fairy_hut",
-  "recipesSearch": "roots:baffle",
+  "recipesSelected": "astral_dimension:dustandsteelrecipe",
+  "recipesSearch": "astral_dimension:dustandsteelrecipe",
   "tagsRegistry": "item",
   "tagsSelected": "c:doubleplate",
   "tagsSearch": "c:doubleplate",
@@ -59,6 +59,7 @@
   "createSearch": "",
   "filesOpen": [],
   "recentPicks": [
+    "item #c:ingots/steel",
     "item minecraft:copper_block",
     "item roots:wildwood_pedestal",
     "item minecraft:furnace",
@@ -69,8 +70,7 @@
     "item embers:copper_cell",
     "item embers:crystal_cell",
     "item embers:dawnstone_ingot",
-    "item embers:glimmer_lamp",
-    "item spectrum:clover"
+    "item embers:glimmer_lamp"
   ],
   "filesActive": -1
 }

@@ -2,6 +2,7 @@
 	chapter.03ACDBAA92810814.title: "远古残响"
 	chapter.040A1DAAABA7E2BD.title: "烂尾工程"
 	chapter.078B49689C174792.title: "机械动力"
+	chapter.093CC119F94B1256.title: "星界漫游"
 	chapter.11BB336EC9B9533E.title: "高温气体"
 	chapter.1615B92EC329CC3D.title: "征战末地"
 	chapter.1B0887C91C13C7D3.title: "时代"
@@ -251,6 +252,9 @@
 	]
 	quest.13B0197D7A36A72F.quest_subtitle: "一炉水，一间屋子"
 	quest.13B0197D7A36A72F.title: "熔炼炉（多方块）"
+	quest.13D835AEC19123AF.quest_desc: ["传送门框架同地狱门。"]
+	quest.13D835AEC19123AF.quest_subtitle: "星界"
+	quest.13D835AEC19123AF.title: "星辉起途"
 	quest.1408793381C97EC0.quest_desc: ["制作坚固外壳！"]
 	quest.147A66BD1949E30A.quest_desc: [
 		"做一台热力发电机！铁锭、锇锭、铜锭加一块熔炉。"
@@ -1292,6 +1296,8 @@
 	]
 	quest.5C741FDE56BF03F6.quest_subtitle: "从原木里挤汁"
 	quest.5C741FDE56BF03F6.title: "流体提取机"
+	quest.5D512F99C459647C.quest_desc: ["开始武装自己吧。"]
+	quest.5D512F99C459647C.quest_subtitle: "另一种熔炉"
 	quest.5E0A0000000000C1.quest_desc: [
 		"铂族在矿石里是硫化物固溶体，品位低到没法单独开矿：它们的工业来源一直是镍铜硫化矿的浸出渣与阳极泥。"
 		"所以这条线不从铂矿开始，从九份镍精矿开始。普通镍走 IU 既有链路完全够用，只有要铂族时才值得把一整叠精矿送上湿法线。"
@@ -2101,6 +2107,8 @@
 	quest.76E6D1E7FEE60B6C.quest_subtitle: "存储元件 4k"
 	quest.76E6D1E7FEE60B6C.title: "三份 1k"
 	quest.77020F764ED60722.quest_desc: ["像是绿色棉花糖一样，可为什么是蛙蛙呢？"]
+	quest.7772CAF69A1D1121.quest_desc: ["通过阅读来了解这个庞大的熔炼炉是如何运作的吧。"]
+	quest.7772CAF69A1D1121.quest_subtitle: "一起来读书吧！"
 	quest.77741AB6F2713F58.quest_desc: [
 		"对着箱子shift右键可以捆绑箱子，使用掠食者的皮毛摩擦防止其遭受掠食者的捕猎。"
 		""
@@ -2369,6 +2377,7 @@
 	quest.E2E0000000000009.title: "燃气发电机"
 	task.0DFBBB1E418A4DB5.title: "不要动"
 	task.10982A0E4B18D039.title: "是"
+	task.2AC49F469C6665ED.title: "不是必需品"
 	task.2BACD5804B80E9B0.title: "我们在末地发现了这些科技"
 	task.31C653416C932CC3.title: "进入末地"
 	task.3A6230E78077EEAC.title: "返回"

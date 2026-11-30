@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "files": {
+    "adastra-1.21.1-1.16.26-neoforge.jar": {
+      "source": "modrinth",
+      "project": "3ufwT9JF",
+      "file": "9pnKHdCG",
+      "sha1": "b6c4560cc625a6847e016af576954ff1f0431d99"
+    },
+    "ad_astra_more_structures-1.21.1-neoforge.jar": {
+      "source": "modrinth",
+      "project": "1Z4JHpyZ",
+      "file": "vlaouoTu",
+      "sha1": "7835ef6225c88a1c7cc025de191103a25d8bd8ad"
+    },
+    "almostunified-neoforge-1.21.1-1.4.2.jar": {
+      "source": "modrinth",
+      "project": "sdaSaQEz",
+      "file": "e8iYxxI3",
+      "sha1": "f9a58fa95780f4b045d30559c1fdaedaa7f0fba3"
+    },
+    "alternate_current-mc1.21-1.9.0.jar": {
+      "source": "modrinth",
+      "project": "r0v8vy1s",
+      "file": "PCNyL6v4",
+      "sha1": "1201c14362f2bad7062d315f8a9b26afbabd2c9c"
+    },
+    "architectury-13.0.11-neoforge.jar": {
+      "source": "modrinth",
+      "project": "lhGA9TYQ",
+      "file": "1IiqEQGl",
+      "sha1": "008656a0702801174b8ec245ed7aad1921d6e9f1"
+    },
+    "astages-2.5.3-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "6wy8fmIk",
+      "file": "ZkTlq92y",
+      "sha1": "ff4db0f6623ecb76175601a87ced18927fce2793"
+    },
+    "astages_curios-2.0.0-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "lBYd97ML",
+      "file": "JQVW5lJH",
+      "sha1": "1ec573dd9b35161f22344ad2cf6a54bddd8d76a1"
+    },
+    "astages_ftbquests-2.1.0-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "WeZ2k3T1",
+      "file": "YMyzHXhN",
+      "sha1": "7e6d73b734cca3a8f27c06d56dc2c3b73439dfc9"
+    },
+    "astral_dimension-neoforge-1.21.1-3.0.jar": {
+      "source": "modrinth",
+      "project": "funkd2Dz",
+      "file": "25HpoFNz",
+      "sha1": "714a40d02f61f4452b7b9801fc79c07c77144239"
+    },
+    "athena-neoforge-1.21.1-4.0.6.jar": {
+      "source": "modrinth",
+      "project": "b1ZV3DIJ",
+      "file": "dJgL278E",
+      "sha1": "4bcbdf388bd5e387beca7c627224aac33584b55b"
+    },
+    "bclib-21.0.29.jar": {
+      "source": "modrinth",
+      "project": "7bdKEtKC",
+      "file": "oXFXNq58",
+      "sha1": "85eeb8379ab6c52384c55e229892a243317cd032"
+    },
+    "better-advanced-tooltips-2101.1.0-build.5.jar": {
+      "source": "modrinth",
+      "project": "iHLDc0eo",
+      "file": "uPFbnD32",
+      "sha1": "5b73537b908764f2d3fd593a0f56a8b1b034bc50"
+    },
+    "BetterEnd-21.0.39.jar": {
+      "source": "modrinth",
+      "project": "IcERKldh",
+      "file": "j1z79Nh7",
+      "sha1": "be8e2a2177db15fc83c96acd7d2be2eb1c62614c"
+    },
+    "CBMultipart-1.21.1-3.5.0.155.jar": {
+      "source": "modrinth",
+      "project": "LmvnWWSV",
+      "file": "mhteXGK9",
+      "sha1": "754cefc13802393862a05142f55d71669e76bc3d"
+    },
+    "chloride-NEOFORGE-mc1.21.1-v1.8.1.jar": {
+      "source": "modrinth",
+      "project": "yD9qW65f",
+      "file": "IgWRdE2d",
+      "sha1": "50454011525e2862678b15d94484fd32a5a54dfb"
+    },
+    "cloth-config-15.0.140-neoforge.jar": {
+      "source": "modrinth",
+      "project": "9s6osm5g",
+      "file": "izKINKFg",
+      "sha1": "c3e5733ba4503b102589a026000fd5ce0212f6f2"
+    },
+    "CodeChickenLib-1.21.1-4.6.1.529.jar": {
+      "source": "modrinth",
+      "project": "2gq0ALnz",
+      "file": "vLDGhjNJ",
+      "sha1": "354d850ca72568b88d67e3c903efced7e62dc90f"
+    },
+    "common-storage-lib-neoforge-1.21.1-0.0.10.jar": {
+      "source": "modrinth",
+      "project": "RgLrNK7l",
+      "file": "SCkdlli6",
+      "sha1": "e0ba85038480d50a3816d5920014bfcccdbe7329"
+    },
+    "CraftTweaker-neoforge-1.21.1-21.0.38.jar": {
+      "source": "modrinth",
+      "project": "Xg35A4rS",
+      "file": "BVOSHJwc",
+      "sha1": "dba530a29e0dd26333c1a1a82ae33942483306df"
+    },
+    "createstockbridge-1.21.1-0.2.0.jar": {
+      "source": "modrinth",
+      "project": "V7mbOBO4",
+      "file": "fLyIEPoj",
+      "sha1": "ff4d5af507ee2275d17dbc1d31b7615ce159c919"
+    },
+    "create_nested_factory-1.21.1-1.5.23.jar": {
+      "source": "modrinth",
+      "project": "JobkkiZl",
+      "file": "OZ4c3gA0",
+      "sha1": "146ef2c19c2cedccd5ff9838618f3ab557c4a67b"
+    },
+    "create_rns-1.3.1-1.21.1-6.jar": {
+      "source": "modrinth",
+      "project": "wy2arhik",
+      "file": "e0ie2eDk",
+      "sha1": "20eabac84670b418b96f357eb202c1ed0cd48546"
+    },
+    "Cucumber-1.21.1-8.0.16.jar": {
+      "source": "modrinth",
+      "project": "Rw1NrDzF",
+      "file": "8421rqFF",
+      "sha1": "0e97553af44d39d1976fe6feb4baf1c30c6b2f06"
+    },
+    "curios-neoforge-9.5.1+1.21.1.jar": {
+      "source": "modrinth",
+      "project": "vvuO3ImH",
+      "file": "yohfFbgD",
+      "sha1": "418fcd42e3a7844c9bdc71c9b6401fdb3894e0c4"
+    },
+    "curios-neoforge-9.6.1-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "vvuO3ImH",
+      "file": "8lywiRts",
+      "sha1": "0655348ff267e114dff016332ea7ed4527b43284"
+    },
+    "dpanvil-6.1.3.jar": {
+      "source": "modrinth",
+      "project": "7zu3jG0v",
+      "file": "ZXqILf7I",
+      "sha1": "89e795bddf3753f5db632a0f3c1cd48b8ee91b05"
+    },
+    "electroenergetics-1.21.1-1.1.4.jar": {
+      "source": "modrinth",
+      "project": "qYJdIoAx",
+      "file": "ZMfRgLy5",
+      "sha1": "e2e7dfa11767d17920571e1c7d2c37211421539c"
+    },
+    "ElysiumAPI-1.21.1-2.0.1.jar": {
+      "source": "modrinth",
+      "project": "6YTvv3aI",
+      "file": "d2JaQ362",
+      "sha1": "01754addbc1d0607d81fcd37e0605138bec4ceaf"
+    },
+    "embers-reignited-1.21.1-1.5.9.jar": {
+      "source": "modrinth",
+      "project": "8znVCTxA",
+      "file": "2r51o0lC",
+      "sha1": "ca93a7caa9a0dae23b2244f76f5d27f7d31b4681"
+    },
+    "emi-1.1.24+1.21.1+neoforge.jar": {
+      "source": "modrinth",
+      "project": "fRiHVvU7",
+      "file": "5sIPA1To",
+      "sha1": "3fd494b37027dfbc7f78414d7cbf251c9eb6738a"
+    },
+    "enchanted-neoforge-1.21.1-4.2.7.jar": {
+      "source": "modrinth",
+      "project": "HsbpdVo9",
+      "file": "HCjdv5KS",
+      "sha1": "2380cb5a49c7eb86afa6f790a920d1872d5cb85e"
+    },
+    "enderio_conduit_opt-1.1.6-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "SgW9mQeM",
+      "file": "ywdy6tkv",
+      "sha1": "8425dc8913599764370e43792482b9ae830f06d7"
+    },
+    "experiencelib-1.21.1-1.2.1.jar": {
+      "source": "modrinth",
+      "project": "SglcIh0L",
+      "file": "xrg5MjEA",
+      "sha1": "82a964a6a68519ade986760e964bb3309933671a"
+    },
+    "extendedae_plus-1.6.4.1.jar": {
+      "source": "modrinth",
+      "project": "xr109llC",
+      "file": "rfBfT1Uq",
+      "sha1": "3785279a93d7cc9dd1ef76ae47bd3d4320e71ca9"
+    },
+    "fusion-1.3.16-neoforge-mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "p19vrgc2",
+      "file": "AYDaLPK8",
+      "sha1": "c3cd7c2718583aa5a12e8502c6b92e050bad0c19"
+    },
+    "fzzy_config-0.7.7+fix1+1.21+neoforge.jar": {
+      "source": "modrinth",
+      "project": "hYykXjDp",
+      "file": "jRuOkBAG",
+      "sha1": "aa04a2ddbce2f50b21d667d2f3e589f9e043e472"
+    },
+    "gbf-1.21.1-1.0.2.jar": {
+      "source": "modrinth",
+      "project": "CZyWdBUo",
+      "file": "cqGqtGak",
+      "sha1": "ba81bef24bce6b0c89e26a35cf62ef6d06aa51b2"
+    },
+    "geckolib-neoforge-1.21.1-4.9.4.jar": {
+      "source": "modrinth",
+      "project": "8BmcQJ2H",
+      "file": "nxAPSFAR",
+      "sha1": "75a73fab57b6bdc667a0d645922c2c5d6b9b77df"
+    },
+    "Glodium-1.21-2.2-neoforge.jar": {
+      "source": "modrinth",
+      "project": "UhW5uCKw",
+      "file": "pfbmdJ3b",
+      "sha1": "9f61a3162665ad0b37f6f268339ac98097af1a87"
+    },
+    "guideme-21.1.22.jar": {
+      "source": "modrinth",
+      "project": "Ck4E7v7R",
+      "file": "QeYKsstN",
+      "sha1": "eb2f531c91566a0f119b4b3a3acd927b48b6b27e"
+    },
+    "hexalia-1.3.8.2-1.21.1-neoforge.jar": {
+      "source": "modrinth",
+      "project": "bkz5C0dQ",
+      "file": "yzAefsls",
+      "sha1": "b4611d12ca776172f3a2b862f5088a8c1a8330eb"
+    },
+    "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar": {
+      "source": "modrinth",
+      "project": "5ZwdcRci",
+      "file": "EJzmEPZV",
+      "sha1": "f991166f7c82b493481c876e3c83c9fac4159671"
+    },
+    "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "YL57xq9U",
+      "file": "KduFYu4t",
+      "sha1": "1bd129cf7bce65d6b1c0543045f0620c98a0f885"
+    },
+    "item_icon_exporter-1.0.3-NeoForge-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "NV1hdnqO",
+      "file": "ej5hraXz",
+      "sha1": "fda7199432d2f303852ec9e30ca789269183bbfd"
+    },
+    "Jadens-Nether-Expansion-2.4.1.jar": {
+      "source": "modrinth",
+      "project": "v3UlehfS",
+      "file": "NactTrv2",
+      "sha1": "ccbf6bce83cb9c73c3160a5395fb898132205117"
+    },
+    "jupiter-2.3.7-1.21.1-neoforge.jar": {
+      "source": "modrinth",
+      "project": "XbiLGMMU",
+      "file": "Jpcw76rq",
+      "sha1": "569fb484ea5c8e8d690945ad4cd132131a719751"
+    },
+    "justenoughbreeding-neoforge-1.21.1-3.3.1.jar": {
+      "source": "modrinth",
+      "project": "9Pk89J3g",
+      "file": "tnIqG3cu",
+      "sha1": "f75b1bc60dcdc6045b01e1f37746320a8c8ade67"
+    },
+    "kilagraph-neoforge-1.21.1-21.1.0.16.jar": {
+      "source": "modrinth",
+      "project": "zZO0N3W6",
+      "file": "KwiKbOzM",
+      "sha1": "6585e0bd09c5936f9e063583ebd2a34522b0acc3"
+    },
+    "kubejsadditions-neoforge-1.21.1-6.0.0.jar": {
+      "source": "modrinth",
+      "project": "BZemjxZb",
+      "file": "EK0wJfqY",
+      "sha1": "a7b90a34b8a56d187fbd957d4353fa80f93a3553"
+    },
+    "kubejsstudio-neoforge-1.21.1-1.3.0.jar": {
+      "source": "modrinth",
+      "project": "Hg4Bm0qD",
+      "file": "LEDg1K1f",
+      "sha1": "d10b4b645fbb7b260de8a898a36637b6a89daa20"
+    },
+    "kubejs_actuallyadditions-neoforge-1.21.1-0.3.0.jar": {
+      "source": "modrinth",
+      "project": "9UjcQ49t",
+      "file": "qzz8Odsy",
+      "sha1": "75dc853d2c2483f8719070904d187864c8c9ed8e"
+    },
+    "kubejs_enderio-neoforge-1.21.1-0.13.0.jar": {
+      "source": "modrinth",
+      "project": "BotkzaBk",
+      "file": "FksQL3Sq",
+      "sha1": "37a773eec0df4e878222fa70e7f277dd733b3211"
+    },
+    "ldlib2-neoforge-1.21.1-2.2.46.a-all.jar": {
+      "source": "modrinth",
+      "project": "B1CBVXHX",
+      "file": "Zrj8M2XK",
+      "sha1": "29c1702f4e63096207aaff2481d8f4ae188c34a0"
+    },
+    "libIPN-neoforge-1.21.1-6.6.3.jar": {
+      "source": "modrinth",
+      "project": "onSQdWhM",
+      "file": "BGe4KMlE",
+      "sha1": "baab9e8cae3d2b77b5e172b5694e465ee9f30d4a"
+    },
+    "LibX-1.21.1-6.0.15.jar": {
+      "source": "modrinth",
+      "project": "qEH6GYul",
+      "file": "ADxNEmse",
+      "sha1": "2361a1abbb4a55dd729fb90c6df41d31864dacc6"
+    },
+    "lightspeed-1.21.1-2.0.5+hotfix.jar": {
+      "source": "modrinth",
+      "project": "niZHUKxZ",
+      "file": "3lDR3Cp2",
+      "sha1": "b3c0db5c6c01a443166d9c69004f650005606c43"
+    },
+    "lithostitched-1.8.1-neoforge-21.1.jar": {
+      "source": "modrinth",
+      "project": "XaDC71GB",
+      "file": "cZu4cHY3",
+      "sha1": "88cdded5b617e19b4d2676948b5550699de23578"
+    },
+    "lodestone-1.21.1-1.8.2.jar": {
+      "source": "modrinth",
+      "project": "bN3xUWdo",
+      "file": "CohX6yP1",
+      "sha1": "d1f7c638fac5192e01b1873f27e694a3c262ad11"
+    },
+    "lootjs-neoforge-1.21.1-3.7.0.jar": {
+      "source": "modrinth",
+      "project": "fJFETWDN",
+      "file": "5AZDyUSn",
+      "sha1": "54ffddd1763ae4af84e9bbcb22e4081a1e7f3556"
+    },
+    "mcjtylib-1.21-9.0.22.jar": {
+      "source": "modrinth",
+      "project": "1Zu0uTEE",
+      "file": "hvOvujxs",
+      "sha1": "d4c3e722916c573eed03dcc9d9dc31c3e23b3037"
+    },
+    "merequester-neoforge-1.21.1-1.5.0.jar": {
+      "source": "modrinth",
+      "project": "E6BFl96N",
+      "file": "hLs5MFnR",
+      "sha1": "4c651fa3934775bb4f3e2e8768d39b543f4a3cae"
+    },
+    "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar": {
+      "source": "modrinth",
+      "project": "7tEfOcA7",
+      "file": "V6oWFnxW",
+      "sha1": "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60"
+    },
+    "modopedia-neoforge-1.21.1-1.1.11.jar": {
+      "source": "modrinth",
+      "project": "SYrakyVL",
+      "file": "VlvXeRGz",
+      "sha1": "086e80d3d763c491576012ff230b45ba6f477e83"
+    },
+    "moonlight-1.21.1-3.8.3-neoforge.jar": {
+      "source": "modrinth",
+      "project": "twkfQtEc",
+      "file": "yBea1yLM",
+      "sha1": "046821d548a1269164c792bab46d55798085c285"
+    },
+    "Multiblocked2-1.21-1.21.1-21.1.3-all.jar": {
+      "source": "modrinth",
+      "project": "R2gjKEpa",
+      "file": "r0fUy9FC",
+      "sha1": "9a78493aca40cc2014ae13c6c73e1fa3bca765d0"
+    },
+    "neoecoae-21.2.15.jar": {
+      "source": "modrinth",
+      "project": "udZtKfzP",
+      "file": "c26NIHTF",
+      "sha1": "5507dd707ad57c7ee15873cb82d2e87ab5a9953b"
+    },
+    "neoecoprototype-1.4.8.jar": {
+      "source": "modrinth",
+      "project": "3HO3APHb",
+      "file": "FQxpQVFi",
+      "sha1": "3c6d375db0c19bc748d7f6f725b3bd0cb3296f87"
+    },
+    "neovitae-1.21.1-1.1.54.jar": {
+      "source": "modrinth",
+      "project": "rvaW4C93",
+      "file": "AMCHcyqH",
+      "sha1": "36fd63e70a3a0b93b901668dd472406ce1942894"
+    },
+    "neo_language_reload-1.0.0.jar": {
+      "source": "modrinth",
+      "project": "QdvyilOW",
+      "file": "5xtkKZiA",
+      "sha1": "6e98066515853318d1b760bed021045884d5c9ca"
+    },
+    "notreepunchingremastered-1.1.jar": {
+      "source": "modrinth",
+      "project": "KlhMLU2O",
+      "file": "iblEwsh6",
+      "sha1": "faa7636a6b7b812d0984ef1c95dd645da4c9ab42"
+    },
+    "nuclearcraftneohaul-1.21.1-0.10.10.jar": {
+      "source": "modrinth",
+      "project": "7hvoLzay",
+      "file": "TBpRjpDn",
+      "sha1": "686071e278f35fabe0071dc71e1b54b1afd9c18e"
+    },
+    "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar": {
+      "source": "modrinth",
+      "project": "c7m1mi73",
+      "file": "2C41Q8WX",
+      "sha1": "a8bb6e25807682e72c23bf4065f3cd5f6373ece3"
+    },
+    "Paxi-1.21.1-NeoForge-5.1.3.jar": {
+      "source": "modrinth",
+      "project": "CU0PAyzb",
+      "file": "CLZfFbCx",
+      "sha1": "7140974a26a2cd79cdc7b85ab4e834916eacc7f1"
+    },
+    "pipez-neoforge-1.21.1-1.2.31.jar": {
+      "source": "modrinth",
+      "project": "iRmWy6ga",
+      "file": "BPGKb8pi",
+      "sha1": "a5671f7e8d38dfc092ace4091250e8f9e1245e1e"
+    },
+    "pipez_optimizer-1.0.16-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "HVAFkCTk",
+      "file": "BtK1QUpN",
+      "sha1": "2c46933b32eb2719e6d29df0f0eae3a3bb12f403"
+    },
+    "Placebo-1.21.1-9.9.4.jar": {
+      "source": "modrinth",
+      "project": "tCkE8p2N",
+      "file": "B5zbSVlT",
+      "sha1": "007d52a42020a331d5272495f6d676e0ad1a2c13"
+    },
+    "polyeng-0.4.1.jar": {
+      "source": "modrinth",
+      "project": "VS1a14jA",
+      "file": "oxmWQs9t",
+      "sha1": "4add4d9e854807ed2b10c0cabf972244f862b21f"
+    },
+    "ProbeJS-8.0.3.jar": {
+      "source": "modrinth",
+      "project": "JJNYRb4B",
+      "file": "xC9KUA7R",
+      "sha1": "f0529482eff9596fa01de8a34abdce50529bdf55"
+    },
+    "Psi-neoforge-1.21.1-110.jar": {
+      "source": "modrinth",
+      "project": "pOeA0exL",
+      "file": "j9TFdTKC",
+      "sha1": "f4be150631efd276e780b7cc693a71d565ce3e21"
+    },
+    "rechiseled-1.2.6-neoforge-mc1.21.jar": {
+      "source": "modrinth",
+      "project": "B0g2vT6l",
+      "file": "6muGRqvu",
+      "sha1": "a7ca83d2f99520233bfa9ce769a157fe05201639"
+    },
+    "rechiseledae2-neoforge-1.21-1.21.1-1.1.0.jar": {
+      "source": "modrinth",
+      "project": "sDBUwZVY",
+      "file": "VjScksgi",
+      "sha1": "5142f5b9be2ebfcf8f1938331d879b30ecdf0312"
+    },
+    "RecurrentComplexVolts-1.21.1-0.7.3.0.jar": {
+      "source": "modrinth",
+      "project": "J8SYWt2i",
+      "file": "wuQ1vWhy",
+      "sha1": "a31c4db0a9f181cef1381bfde01825c593869240"
+    },
+    "resourcefulconfig-neoforge-1.21-3.0.11.jar": {
+      "source": "modrinth",
+      "project": "M1953qlQ",
+      "file": "lSbyRD6v",
+      "sha1": "6bf2b6ea9c071c00a2abcdc552667fb6f7d21031"
+    },
+    "resourcefullib-neoforge-1.21-3.0.12.jar": {
+      "source": "modrinth",
+      "project": "G1hIVOrD",
+      "file": "x99nCLTm",
+      "sha1": "24389c8e48ff0e8594e4686b750c494c66a5f8df"
+    },
+    "revelationary-neoforge-1.5.2+1.21.1.jar": {
+      "source": "modrinth",
+      "project": "eXrl5E3G",
+      "file": "775bsBpl",
+      "sha1": "b4a77518afdb87106b435c0a8c80874f7db60f95"
+    },
+    "scalingdifficulty-1.1.0+1.21.1.jar": {
+      "source": "modrinth",
+      "project": "Aht35CBK",
+      "file": "tgftzsM0",
+      "sha1": "2c90077ba7c6973669463008f0d40e4225dbf2ad"
+    },
+    "Searchables-neoforge-1.21.1-1.0.2.jar": {
+      "source": "modrinth",
+      "project": "fuuu3xnx",
+      "file": "iEE85X0w",
+      "sha1": "5b8a0b43a474c066371b2e16f9bfb88622552a74"
+    },
+    "stateobserver-neoforge-1.21.1-1.6.4.jar": {
+      "source": "modrinth",
+      "project": "D1lhcTKz",
+      "file": "UBLIkKTR",
+      "sha1": "97223bb9d8099e513b7bc8212b23cfdcce1b4059"
+    },
+    "structure_shield-1.2.0.jar": {
+      "source": "modrinth",
+      "project": "ttpLLnhT",
+      "file": "YwibUCzH",
+      "sha1": "f53cfc64fb8efbe0800422c6d1d13f68803d6b2d"
+    },
+    "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar": {
+      "source": "modrinth",
+      "project": "LN9BxssP",
+      "file": "qKL9jM75",
+      "sha1": "07452242e389975e8a88b97066f4bae6a4ebe574"
+    },
+    "supermartijn642corelib-1.1.26a-neoforge-mc1.21.jar": {
+      "source": "modrinth",
+      "project": "rOUBggPv",
+      "file": "sLRKmslC",
+      "sha1": "519506ced4c9126e1fbb2c7999636eec7d417e39"
+    },
+    "TerraBlender-neoforge-1.21.1-4.1.0.8.jar": {
+      "source": "modrinth",
+      "project": "kkmrDlKT",
+      "file": "6e8GCrLb",
+      "sha1": "744394d979b422be560babf9df7a6800ede9ac5b"
+    },
+    "thunderbolt-2.0.3.jar": {
+      "source": "modrinth",
+      "project": "M5jhzZXH",
+      "file": "i3H7uX2O",
+      "sha1": "e608b3096572f50ba416a6266965061ac853d891"
+    },
+    "worldweaver-21.0.31.jar": {
+      "source": "modrinth",
+      "project": "R8uGDQpB",
+      "file": "KxUUeX9u",
+      "sha1": "6cc9559a6efcad4c13e6b74115019a522954fb0e"
+    },
+    "wunderlib-21.0.11.jar": {
+      "source": "modrinth",
+      "project": "HZmhgdJk",
+      "file": "OMcJPqz0",
+      "sha1": "58a8354e9ecb70a04b51f080ce3c2864a1cf3700"
+    },
+    "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar": {
+      "source": "modrinth",
+      "project": "1eAoo2KR",
+      "file": "7TVdVtxF",
+      "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb"
+    },
+    "YungsApi-1.21.1-NeoForge-5.1.9.jar": {
+      "source": "modrinth",
+      "project": "Ua7DFN59",
+      "file": "2prKITKh",
+      "sha1": "2c4b740c8ad27bbcb2a21b85b64f011b809aed91"
+    },
+    "ZeroCore2-1.21.1-2.4.9.jar": {
+      "source": "modrinth",
+      "project": "rHpb85Mf",
+      "file": "6AlNHOWo",
+      "sha1": "c7e7f135039df964a704245d05ca41ff2df2f496"
+    },
+    "[AE2 闪电科技] ae2lt-2.1.4-beta3.jar": {
+      "source": "modrinth",
+      "project": "ArHeh5Fz",
+      "file": "OkvUBTmh",
+      "sha1": "e1188c9a84fb422c0f1dd936c122177ac10151e7"
+    },
+    "[AE2扩展] ExtendedAE-1.21-2.2.35-neoforge.jar": {
+      "source": "modrinth",
+      "project": "JiOqfoFM",
+      "file": "bC302UUP",
+      "sha1": "e3521ca2567fabe0f0131cc923ec94dd99d6fa7b"
+    },
+    "[AE2无线终端] ae2wtlib-19.5.1.jar": {
+      "source": "modrinth",
+      "project": "pNabrMMw",
+      "file": "CxSEpEnO",
+      "sha1": "b1bee01393b15f1eb0f46d58862ef99234e1d337"
+    },
+    "[AE2输入输出卡] ae2importexportcard-1.21.1-1.9.1.jar": {
+      "source": "modrinth",
+      "project": "qelfSMnn",
+      "file": "CuP91rXX",
+      "sha1": "1b4fdfe01206524912fea28b7dea9e9449673018"
+    },
+    "[AI改进] AI-Improvements-1.21-0.5.3.jar": {
+      "source": "modrinth",
+      "project": "DSVgwcji",
+      "file": "dGNP90t0",
+      "sha1": "b4a8e11384454bcc341043b251db7fb5afdfdf45"
+    },
+    "[CC：Tweaked] cc-tweaked-1.21.1-forge-1.121.0.jar": {
+      "source": "modrinth",
+      "project": "gu7yAYhd",
+      "file": "KNdTEfUA",
+      "sha1": "946c83390aadfe0d8077198fcf22804cee206637"
+    },
+    "[JEI物品管理器] jei-1.21.1-neoforge-19.70.0.469.jar": {
+      "source": "modrinth",
+      "project": "u6dRKJwZ",
+      "file": "1vC6z8wV",
+      "sha1": "363f10ce1d8918381a125cc1e8d800caf1bcb40e"
+    },
+    "[Reese的钠视频界面] reeses-sodium-options-neoforge-2.2.4+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "Bh37bMuy",
+      "file": "XjF2IkL8",
+      "sha1": "e9e6d101b31acb51539141937ad5b069ff2ccc4d"
+    },
+    "[RF工具：基础] rftoolsbase-1.21-6.0.11.jar": {
+      "source": "modrinth",
+      "project": "hIO8IsD8",
+      "file": "f8Tk2cfj",
+      "sha1": "9614bdc12d6c633801b254a983d30dd4cbeb5aee"
+    },
+    "[RF工具：实用设备] rftoolsutility-1.21-7.0.12.jar": {
+      "source": "modrinth",
+      "project": "7n3HbHSE",
+      "file": "xOoMr4zS",
+      "sha1": "d82b4c55d7754176a59003098a0fe90667f0e52a"
+    },
+    "[RF工具：能量] rftoolspower-1.21-7.0.6.jar": {
+      "source": "modrinth",
+      "project": "YWbLuPa1",
+      "file": "Ujyiiyqz",
+      "sha1": "d32e54b4ee0e3fe176dd720772a8a5e20036147e"
+    },
+    "[Xaero的世界地图] xaeroworldmap-neoforge-1.21.1-1.47.0.jar": {
+      "source": "modrinth",
+      "project": "NcUtCpym",
+      "file": "SnQ4SoDe",
+      "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f"
+    },
+    "[Xaero的小地图] xaerominimap-neoforge-1.21.1-26.6.0.jar": {
+      "source": "modrinth",
+      "project": "1bokaNcj",
+      "file": "irjR7dHk",
+      "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00"
+    },
+    "[YUNG 的末地岛屿优化] YungsBetterEndIsland-1.21.1-NeoForge-3.1.2.jar": {
+      "source": "modrinth",
+      "project": "2BwBOmBQ",
+      "file": "I52NZ1qK",
+      "sha1": "832f2c17425debe74a9f267f4136f1a0f0221d19"
+    },
+    "[一键背包整理Next] InventoryProfilesNext-neoforge-1.21.1-2.2.5.jar": {
+      "source": "modrinth",
+      "project": "O7RBXm3n",
+      "file": "vjuNnHLv",
+      "sha1": "b09d7c0820c233ea34af54d0a3ab7ed510b32dcc"
+    },
+    "[元素工艺] elementalcraft-7.1.3.jar": {
+      "source": "modrinth",
+      "project": "o51LXm0t",
+      "file": "BzlZ6dZq",
+      "sha1": "ed164ebadb686625a8a23660dc5a07c0bcc2cef0"
+    },
+    "[光谱世界] spectrum-1.12.9-1.21.1-neo.jar": {
+      "source": "modrinth",
+      "project": "3rc31Hgo",
+      "file": "ODbJTcVf",
+      "sha1": "9f93a810e822a725d25ef526e9c0a10b6444fbe1"
+    },
+    "[合成拓展] ExtendedCrafting-1.21.1-7.0.9.jar": {
+      "source": "modrinth",
+      "project": "5JMG1gql",
+      "file": "Oxp773uX",
+      "sha1": "afdcb086bb3c7b45286c05701bc217c3dd3e4bab"
+    },
+    "[多态合成] polymorph-neoforge-1.2.0+1.21.1.jar": {
+      "source": "modrinth",
+      "project": "tagwiZkJ",
+      "file": "9yWvrF5o",
+      "sha1": "fa6c5fa8a21229c85d564b47c73df7160b3bd4df"
+    },
+    "[大型矿床] AdLods-1.21.1-9.1.7.0-NeoForge-build.1080.jar": {
+      "source": "modrinth",
+      "project": "Y3a9lWnU",
+      "file": "GivDumYJ",
+      "sha1": "f23829f81589a13d66c12a0fa03f377d62733d41"
+    },
+    "[实体渲染机制优化] entityculling-neoforge-1.11.3-mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "NNAgCjsB",
+      "file": "eieYbWYb",
+      "sha1": "f122f84f329793675b2625d51b77f990d7de3579"
+    },
+    "[实用拓展] actuallyadditions-1.3.26+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "4K7Q3nqd",
+      "file": "iNeJmgFj",
+      "sha1": "bd1826f117065dc3d73f0a7197091a4c37829a06"
+    },
+    "[工业先锋] industrialforegoing-1.21-3.6.39.jar": {
+      "source": "modrinth",
+      "project": "lWxpUd04",
+      "file": "7otXKx1D",
+      "sha1": "a653f5c2b56f51c82d008b473f2b89aeff5747fd"
+    },
+    "[工业升级] IndustrialUpgrade-1.21.1-3.4.0.11.jar": {
+      "source": "modrinth",
+      "project": "uWvWTs7C",
+      "file": "IcE7WpYl",
+      "sha1": "6bcb277b67c642dd138acf86a14bdd94d396b61e"
+    },
+    "[帕秋莉手册] Patchouli-1.21.1-93-NEOFORGE.jar": {
+      "source": "modrinth",
+      "project": "nU0bVIaL",
+      "file": "BIogJv2D",
+      "sha1": "5413bb9b8fc35ebe46b06b48bf9afafbd8471140"
+    },
+    "[应用机动] appliedcreate-1.21.1-1.1.8.jar": {
+      "source": "modrinth",
+      "project": "XmZgyZzj",
+      "file": "rqrW3P8C",
+      "sha1": "0c2ba09e5828c6389ce1634d8e48313891a45015"
+    },
+    "[应用能源2] appliedenergistics2-19.2.19.jar": {
+      "source": "modrinth",
+      "project": "XxWD5pD3",
+      "file": "DxZ2waV0",
+      "sha1": "aa28d9d98d400fa9a191456bb14a433a3a2f6bfc"
+    },
+    "[应用能源：水晶科技] ae2cs-1.21.1-1.2.1.jar": {
+      "source": "modrinth",
+      "project": "uJ9afomy",
+      "file": "taIhgdOA",
+      "sha1": "affe0184797cb4dc18eb31ef68ace9a98bfebb06"
+    },
+    "[应用能源：通用机械附属] Applied-Mekanistics-1.6.3.jar": {
+      "source": "modrinth",
+      "project": "IiATswDj",
+      "file": "TpUCzFaW",
+      "sha1": "bec4a47269ec23bca2329742e13409bfde69c5c3"
+    },
+    "[探险者指南针] ExplorersCompass-1.21.1-3.4.0-neoforge.jar": {
+      "source": "modrinth",
+      "project": "RV1qfVQ8",
+      "file": "hIJ2Ev1Q",
+      "sha1": "9f62af344988a6e2d855b113e61cf0e1611c7e0f"
+    },
+    "[末影接口] enderio-8.2.12-beta.jar": {
+      "source": "modrinth",
+      "project": "49ZofO4f",
+      "file": "2bHl1dCW",
+      "sha1": "4e1d16a227eb36a6ac16d9f615765480027b8e82"
+    },
+    "[末影接口：进化] enderio_evolution-3.1.5-NeoForge-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "hNO5fwqf",
+      "file": "nnShL6rj",
+      "sha1": "e30b6401a73e2f174618dc79dc6379d99d72e019"
+    },
+    "[机械动力] create-1.21.1-6.0.10.jar": {
+      "source": "modrinth",
+      "project": "LNytGWDc",
+      "file": "UjX6dr61",
+      "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353"
+    },
+    "[机械动力：创意传动] create_connected-1.3.3-mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "Vg5TIO6d",
+      "file": "Xe7EqzfQ",
+      "sha1": "96ae45fa44cd7028a31b9613cb672009e811b145"
+    },
+    "[机械动力：液体燃料] createliquidfuel-3.0.0-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "sH9tXU9f",
+      "file": "rLn2bDVE",
+      "sha1": "c061215a48f76d909675894aab165f1261267ab2"
+    },
+    "[机械动力：附魔工业] create-enchantment-industry-2.5.4b.jar": {
+      "source": "modrinth",
+      "project": "JWGBpFUP",
+      "file": "L6VSDdC4",
+      "sha1": "48be078caf6be2b3e43787418625618dc39b7ae1"
+    },
+    "[机械动力：龙+] CreateDragonsPlus-1.11.9.jar": {
+      "source": "modrinth",
+      "project": "dzb1a5WV",
+      "file": "b0u9vk8C",
+      "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb"
+    },
+    "[模组秘典] modonomicon-1.21.1-neoforge-1.123.1.jar": {
+      "source": "modrinth",
+      "project": "692GClaE",
+      "file": "B0Pncoub",
+      "sha1": "ae7b0b434318302d5479a9e9f9fff80477287a25"
+    },
+    "[气动工艺] pneumaticcraft-repressurized-8.2.24-mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "ncAcdgk7",
+      "file": "C6xCLJPt",
+      "sha1": "bced402c1224d948554b1e8fcca2aa002c00864f"
+    },
+    "[犀牛] rhino-2101.2.8-build.91.jar": {
+      "source": "modrinth",
+      "project": "sk9knFPE",
+      "file": "SqkDvOLG",
+      "sha1": "56eab1d464ed0811c64040c64bd047df5cbc3aad"
+    },
+    "[玉 🔍] Jade-1.21.1-NeoForge-15.10.6.jar": {
+      "source": "modrinth",
+      "project": "nvQzSEkH",
+      "file": "eYz2YBGT",
+      "sha1": "88ee316e68900080b017f60c12162e2731924cf8"
+    },
+    "[现代化 UI] ModernUI-NeoForge-1.21.1-3.13.0.1-universal.jar": {
+      "source": "modrinth",
+      "project": "3sjzyvGR",
+      "file": "eMf1VSQd",
+      "sha1": "d6dc4131595f6b38274e5c16ef13895ab2125010"
+    },
+    "[现代化修复] modernfix-neoforge-5.27.27+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "nmDcB62a",
+      "file": "ZDZENbHH",
+      "sha1": "52c008540c7dc2cc451f7e939a885d7462c9ae72"
+    },
+    "[禁用聊天举报] NoChatReports-NEOFORGE-1.21.1-v2.9.1.jar": {
+      "source": "modrinth",
+      "project": "qQyHxfxd",
+      "file": "ZV8eL55E",
+      "sha1": "9edfc7861277ff661141304dc8216f83eacdd9af"
+    },
+    "[简单的语音聊天] voicechat-neoforge-1.21.1-2.6.27.jar": {
+      "source": "modrinth",
+      "project": "9eGKb6K1",
+      "file": "iR08ksVF",
+      "sha1": "8aded3a22614a8e1641973623e7817dccea513fa"
+    },
+    "[精妙存储] sophisticatedstorage-1.21.1-1.6.22.2244.jar": {
+      "source": "modrinth",
+      "project": "hMlaZH8f",
+      "file": "LpU1yDLJ",
+      "sha1": "10684011407cc1c2b459ec90f2932c8c6f3e2366"
+    },
+    "[红石计划] ProjectRed-1.21.1-4.23.0-beta+8-core.jar": {
+      "source": "modrinth",
+      "project": "zIlxygxr",
+      "file": "QIBQU8te",
+      "sha1": "eb8e62b7a3065c0a90a64d3804e1f2d48c2cd64f"
+    },
+    "[红石计划：传导] ProjectRed-1.21.1-4.23.0-beta+8-transmission.jar": {
+      "source": "modrinth",
+      "project": "dXmH4rEw",
+      "file": "sqZnrwcr",
+      "sha1": "a334e74daa15db8f66e5d251a2cb46fea2d87271"
+    },
+    "[红石计划：集成] ProjectRed-1.21.1-4.23.0-beta+8-integration.jar": {
+      "source": "modrinth",
+      "project": "3JruZJb0",
+      "file": "XHMzddRo",
+      "sha1": "123aab43f96738dcfda562c3f910d897008d150a"
+    },
+    "[聊天头像] chat_heads-0.15.7-neoforge-1.21.jar": {
+      "source": "modrinth",
+      "project": "Wb5oqrBJ",
+      "file": "ZPylso9i",
+      "sha1": "536b2af675229d2a33eb4cf5afbe7148a62d5f3f"
+    },
+    "[自动汉化更新] I18nUpdateMod-3.7.0-all.jar": {
+      "source": "modrinth",
+      "project": "PWERr14M",
+      "file": "4ihDUjWs",
+      "sha1": "d9c217b569345ae30a5271baa5e9482080c2e41d"
+    },
+    "[苹果皮] appleskin-neoforge-mc1.21-3.0.9.jar": {
+      "source": "modrinth",
+      "project": "EsAfCjCV",
+      "file": "uAKA6Laj",
+      "sha1": "81cf0e668f991f83ac8820c386fbd6c9c3602246"
+    },
+    "[试验假人] dummmmmmy-1.21-2.1.2-neoforge.jar": {
+      "source": "modrinth",
+      "project": "Adega8YN",
+      "file": "DldwQTMc",
+      "sha1": "87fb529cbb220a33fedf45a4a6f2269b8e00fffe"
+    },
+    "[超级工厂管理器] Super Factory Manager (SFM)-MC1.21.1-4.34.0.jar": {
+      "source": "modrinth",
+      "project": "aecUorJQ",
+      "file": "HWz24fIm",
+      "sha1": "1c170062c486bd25a1161571b6c3cf9e6371611b"
+    },
+    "[通用拼音搜索] jecharacters-1.21.1-neoforge-4.5.30.jar": {
+      "source": "modrinth",
+      "project": "I7k4B65h",
+      "file": "iNnJuUnx",
+      "sha1": "1fcdebfe66b3477c1826948b7458a01bcf3d8930"
+    },
+    "[通用机械] Mekanism-1.21.1-10.7.19.85.jar": {
+      "source": "modrinth",
+      "project": "Ce6I4WUE",
+      "file": "5KzzycBT",
+      "sha1": "b78945c40cfe7640408f3fd1e44da385a8c8b805"
+    },
+    "[通用机械发电机] MekanismGenerators-1.21.1-10.7.19.85.jar": {
+      "source": "modrinth",
+      "project": "OFVYKsAk",
+      "file": "a6gl7srE",
+      "sha1": "44c4d8006597580ff7e4101b5a22f7b426cdcaf6"
+    },
+    "[通用机械工具] MekanismTools-1.21.1-10.7.19.85.jar": {
+      "source": "modrinth",
+      "project": "tqQpq1lt",
+      "file": "v5zlSE9s",
+      "sha1": "4433b3eec0a5a0bf415d873e710a1cecea5850bc"
+    },
+    "[通用机械：更多机器] mekmm-1.21.1-1.4.2.jar": {
+      "source": "modrinth",
+      "project": "qDJXZJTz",
+      "file": "l1cANyIJ",
+      "sha1": "7f5ad79707022186dfc5ffd0120150cabd3d333e"
+    },
+    "[钛] titanium-1.21-4.0.43.jar": {
+      "source": "modrinth",
+      "project": "1Ro7m06l",
+      "file": "ENONQ5aP",
+      "sha1": "e2f62d1bcdd38dd91679a2114e9946d9415746ee"
+    },
+    "[钠 · 扩展] sodium-extra-neoforge-0.9.5+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "PtjYWJkn",
+      "file": "T819dLGI",
+      "sha1": "6ca433df0ad08ce8413582e75dcae7619414a068"
+    },
+    "[钠] sodium-neoforge-0.8.13+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "AANobbMI",
+      "file": "uMOpc5uV",
+      "sha1": "1757289be21ed18db5b0d90703fa3db1b2de5693"
+    },
+    "[铁氧体磁芯] ferritecore-7.0.3-neoforge.jar": {
+      "source": "modrinth",
+      "project": "uXXizFIs",
+      "file": "x7kQWVju",
+      "sha1": "9563692efb708b6b568df27a01ec52f6311928ef"
+    },
+    "[锂] lithium-neoforge-0.15.4+mc1.21.1.jar": {
+      "source": "modrinth",
+      "project": "gvQqBUqZ",
+      "file": "DDUrRVCA",
+      "sha1": "97212e45c963730bbfc7c44780df99317814c21b"
+    },
+    "[键位冲突显示] Controlling-neoforge-1.21.1-19.0.5.jar": {
+      "source": "modrinth",
+      "project": "xv94TkTM",
+      "file": "FaNppCJJ",
+      "sha1": "8a34424fc1428778be2fdbfa4da67b21b70bcbfe"
+    },
+    "[高级AE] AdvancedAE-1.6.12-1.21.1.jar": {
+      "source": "modrinth",
+      "project": "rxYaglEe",
+      "file": "ablTMAjP",
+      "sha1": "9358ccfa5477c7ab1c5ffab6c831e105fe46ecc3"
+    },
+    "AkashicTome-1.8-30.jar": {
+      "source": "modrinth",
+      "project": "JBthPdnp",
+      "file": "MRro5nPG",
+      "sha1": "6493e575f295e18fac1f7c5399c05c53caa1f7ce"
+    },
+    "accelerated-decay-neoforge-21.0.0.jar": {
+      "source": "modrinth",
+      "project": "laX5CckD",
+      "file": "rtgQ5T5Q",
+      "sha1": "b023fe4daf1379f0f4233bea02ba112f3854db3e"
+    },
+    "enchdesc-neoforge-1.21.1-21.1.11.jar": {
+      "source": "modrinth",
+      "project": "UVtY3ZAC",
+      "file": "IktklYWh",
+      "sha1": "4d453df785ac21e0e7389cba949f4fa460c3e267"
+    },
+    "prickle-neoforge-1.21.1-21.1.11.jar": {
+      "source": "modrinth",
+      "project": "aaRl8GiW",
+      "file": "EE1FHDyD",
+      "sha1": "5174059ecf97340a0de5ef211b938de26c4eaa36"
+    },
+    "bookshelf-neoforge-1.21.1-21.1.81.jar": {
+      "source": "modrinth",
+      "project": "uy4Cnpcm",
+      "file": "1sdJl7J1",
+      "sha1": "efc4cda6da4dd879f24d057ed0a6413764c9ba40"
+    }
+  }
+}

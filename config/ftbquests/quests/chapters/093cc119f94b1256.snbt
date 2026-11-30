@@ -1,0 +1,31 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "093cc119f94b1256"
+	group: "705D4C8363D05D0F"
+	icon: {
+		id: "astral_dimension:astral_eye"
+	}
+	id: "093CC119F94B1256"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [{
+		id: "13D835AEC19123AF"
+		tasks: [
+			{
+				id: "2868DF8EA6BFBA3B"
+				item: { count: 1, id: "astral_dimension:astral_dimension" }
+				type: "item"
+			}
+			{
+				count: 10L
+				id: "58F57A9B8F2161B8"
+				item: { count: 1, id: "astral_dimension:glowing_obsidian" }
+				type: "item"
+			}
+		]
+		x: -3.0d
+		y: 0.0d
+	}]
+}

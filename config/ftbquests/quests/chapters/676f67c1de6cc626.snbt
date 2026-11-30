@@ -53,11 +53,19 @@
 		{
 			dependencies: ["730DB8459C4DC0F4"]
 			id: "2EC7210E5C7222BA"
-			tasks: [{
-				id: "380B08EF9EB6BB05"
-				item: { count: 1, id: "embers:ancient_codex" }
-				type: "item"
-			}]
+			tasks: [
+				{
+					id: "380B08EF9EB6BB05"
+					item: { count: 1, id: "embers:ancient_codex" }
+					optional_task: true
+					type: "item"
+				}
+				{
+					id: "2AC49F469C6665ED"
+					optional_task: true
+					type: "checkmark"
+				}
+			]
 			x: -2.5d
 			y: -2.5d
 		}

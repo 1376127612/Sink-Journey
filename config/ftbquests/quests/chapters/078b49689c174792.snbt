@@ -72,8 +72,8 @@
 			dependencies: [
 				"2723FD4DEFF29767"
 				"585589616E4ADF3F"
-				"7A52841255FD1EFA"
 				"4A1B91231661F70F"
+				"5CFE73BA06F4F3D6"
 			]
 			id: "7C5D2124B8AE69A6"
 			tasks: [{
@@ -605,6 +605,17 @@
 			}]
 			x: 10.5d
 			y: 5.0d
+		}
+		{
+			dependencies: ["7A52841255FD1EFA"]
+			id: "5CFE73BA06F4F3D6"
+			tasks: [{
+				id: "19EACCEC823044B3"
+				item: { count: 1, id: "embers:ember_kinetic_generator" }
+				type: "item"
+			}]
+			x: -12.0d
+			y: -2.5d
 		}
 	]
 }

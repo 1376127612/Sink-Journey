@@ -57,7 +57,7 @@
 			id: "39F9A7586935F24F"
 			rewards: [{
 				auto: "enabled"
-				command: "/stage_say stone"
+				command: "/stage_say stage1_stone"
 				id: "6406318AA7A40DBE"
 				type: "command"
 			}]
