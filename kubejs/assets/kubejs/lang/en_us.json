@@ -581,5 +581,17 @@
   "recipe_pool.sinkjourney.water_softener": "Water Softener",
   "recipe_pool.sinkjourney.wwt_reclaim": "Wastewater Reclaim Unit",
   "recipe_pool.sinkjourney.zone_refiner": "Zone Refiner",
-  "jei.kubejs.wafer_dicer.info": "Wafer dicer: an exposed wafer plus one test spec sheet, and the output is IU chip parts directly. QFP (circuit/*_part3) is the high-grade package used by the twelve circuits, the process templates and high-performance processors; SOIC (circuit/*_part2) is the standard package used by standard processors, RAM and storage. Counts are dies times a ratio: i9 yields 55% QFP, i7 35% QFP plus 35% SOIC, i5 20% plus 55%, and i3 only 95% SOIC. A looser spec passes more dies but ships fewer QFP."
+  "jei.kubejs.wafer_dicer.info": "Wafer dicer: an exposed wafer plus one test spec sheet, and the output is IU chip parts directly. QFP (circuit/*_part3) is the high-grade package used by the twelve circuits, the process templates and high-performance processors; SOIC (circuit/*_part2) is the standard package used by standard processors, RAM and storage. Counts are dies times a ratio: i9 yields 55% QFP, i7 35% QFP plus 35% SOIC, i5 20% plus 55%, and i3 only 95% SOIC. A looser spec passes more dies but ships fewer QFP.",
+  "research.node.advanced_notes.name": "Advanced Electric: 316L and Titanium",
+  "research.advanced_notes.desc": "The shell sets the ceiling: 316L for chlorides and dilute sulphuric acid, titanium for wet chlorine and seawater. Record both duty envelopes to make the advanced machines placeable.",
+  "research.advanced_notes.result": "316L and titanium duty envelopes settled. From here advanced machinery is not merely faster, it is what survives hotter and dirtier service.",
+  "level.sinkjourney.heat_source": "Heat Source",
+  "block.kubejs.heat_source_insulation": "Insulation Lining (0 °C)",
+  "block.kubejs.heat_source_ceramic": "Ceramic Heating Element (1500 °C)",
+  "block.kubejs.heat_source_graphite": "Graphite Heating Element (2000 °C)",
+  "block.kubejs.heat_source_molybdenum": "Molybdenum Heating Element (3000 °C)",
+  "block.kubejs.heat_source_tungsten": "Tungsten Heating Element (4000 °C)",
+  "block.kubejs.heat_source_plasma": "Plasma Torch (6000 °C)",
+  "jei.kubejs.universal_reactor.heat": "The heat slot takes a heat source part: insulation 0 °C / ceramic 1500 / graphite 2000 / molybdenum 3000 / tungsten 4000 / plasma 6000. Reforming, cracking, hydrotreating and ammonia synthesis list their required temperature; too cold a source reports a level failure, so swap in a hotter one. Absorption, distillation and disproportionation run on insulation alone.",
+  "jei.kubejs.column_reactor.heat": "The heat slot at the top takes a heat source part: absorption is cold service (insulation is enough), reactive distillation asks for the temperature its recipe lists."
 }

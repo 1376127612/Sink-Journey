@@ -658,5 +658,17 @@
   "recipe_pool.sinkjourney.water_softener": "钠离子软化器",
   "recipe_pool.sinkjourney.wwt_reclaim": "废水回收站",
   "recipe_pool.sinkjourney.zone_refiner": "区域熔炼炉",
-  "jei.kubejs.wafer_dicer.info": "切割分选机：曝光晶圆 + 一张测试规格单，切出来直接是 IU 的芯片件。QFP（circuit/*_part3）是高配封装，12 条电路、制程模板与高性能处理器吃它；SOIC（circuit/*_part2）是标准封装，处理器标准版、内存与存储吃它。件数 = 裸片数 × 比例：i9 出 55% QFP，i7 出 35% QFP + 35% SOIC，i5 出 20% + 55%，i3 只出 95% SOIC。规格越松出片越多，但能封 QFP 的越少。"
+  "jei.kubejs.wafer_dicer.info": "切割分选机：曝光晶圆 + 一张测试规格单，切出来直接是 IU 的芯片件。QFP（circuit/*_part3）是高配封装，12 条电路、制程模板与高性能处理器吃它；SOIC（circuit/*_part2）是标准封装，处理器标准版、内存与存储吃它。件数 = 裸片数 × 比例：i9 出 55% QFP，i7 出 35% QFP + 35% SOIC，i5 出 20% + 55%，i3 只出 95% SOIC。规格越松出片越多，但能封 QFP 的越少。",
+  "research.node.advanced_notes.name": "高级电力：316L 与钛",
+  "research.advanced_notes.desc": "壳体的工作温度决定上限：316L 走氯离子与稀硫酸，钛走湿氯与海水。把两种料的服役条件写进笔记，高级机台才允许落地。",
+  "research.advanced_notes.result": "316L 与钛的服役条件写定。高级机台从此不只是“更快的机器”，而是“能待在更高温度与更脏介质里的机器”。",
+  "level.sinkjourney.heat_source": "热源",
+  "block.kubejs.heat_source_insulation": "保温层（0 ℃）",
+  "block.kubejs.heat_source_ceramic": "陶瓷发热体（1500 ℃）",
+  "block.kubejs.heat_source_graphite": "石墨发热体（2000 ℃）",
+  "block.kubejs.heat_source_molybdenum": "钼发热体（3000 ℃）",
+  "block.kubejs.heat_source_tungsten": "钨发热体（4000 ℃）",
+  "block.kubejs.heat_source_plasma": "等离子炬（6000 ℃）",
+  "jei.kubejs.universal_reactor.heat": "炉膛（热量仓）放热源内件：保温层 0 ℃ / 陶瓷 1500 / 石墨 2000 / 钼 3000 / 钨 4000 / 等离子 6000。重整、裂解、加氢、氨合成这些配方写明了所需温度，热源不够就显示\"等级不足\"，换一块更热的即可；吸收、精馏、歧化这类冷工艺放保温层就够。",
+  "jei.kubejs.column_reactor.heat": "塔顶热量仓放热源内件：吸收是冷工艺（保温层即可），反应精馏按配方温度要求选档。"
 }

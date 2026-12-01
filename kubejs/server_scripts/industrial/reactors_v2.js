@@ -25,7 +25,7 @@
 //       XXX      R = 催化剂等级槽（北）  G/K = 流体输出（北/东）
 //       XXX      O = 物品输出（西）      P = 耐压容器槽（北）
 //   y4  XPX      E = 能量输入（南）      T = 炉管等级槽（南）
-//       X X      H = 热量仓（北，可选）  C = 控制器（北墙底层）
+//       X X      H = 热源内件槽（北）    C = 控制器（北墙底层）
 //       XEX
 //   y3  XGX
 //       O K
@@ -42,7 +42,7 @@
 //
 // 塔器：
 //
-//   y7  XEX      C = 控制器（北墙底层）  E = 能量输入（北）  H = 热量仓（南，可选）
+//   y7  XEX      C = 控制器（北墙底层）  E = 能量输入（北）  H = 热源内件槽（南）
 //       XXX      F = 气体输入（北，塔底进气）  O = 液体输出（南，塔底釜液）
 //       XHX      A = 液体输入（北，塔顶回流/吸收剂）  K = 气体输出（南，尾气）
 //   y6  XAX      T = 塔板等级槽（北）    R = 树脂等级槽（北，反应精馏用）
@@ -67,8 +67,10 @@
 //       XXX
 //       XXX
 //
-// 温度门槛（mmcr:heat_input_hatch + mekanism:temperature）先不写进配方：
-// 本包还没有热输入来源，热源链条要在中期验证后再收紧。热量仓位置已经留出来了。
+// 温度门槛：热量仓（H，大型机型另有 W 位）是热源内件槽，槽里的热源决定这台机器能到多少度
+// （保温层 0 / 陶瓷 1500 / 石墨 2000 / 钼 3000 / 钨 4000 / 等离子 6000 ℃）。
+// 配方用 heat(℃) 写现实温度，换算成所需的最低热源档；300 ℃ 以下的冷工艺不加这条。
+// 不用 Mekanism 的热：本包没有稳定的热源链条，接了会把温度做成"拉热管"问题。
 //
 // 设计文档：kubejs/docs/REACTOR_TYPES_PLAN.md
 // ============================================================
@@ -152,7 +154,8 @@ MMCREvents.server(event => {
             T: api.levelSlot('sinkjourney:furnace_tube'),
             P: api.levelSlot('sinkjourney:pressure_vessel'),
             E: energy,
-            H: api.anyOf(api.block(casing), api.anyOfHeatPorts())
+            // 热量仓位换成热源内件槽：这台反应器最高能到多少度由槽里那块热源决定
+            H: api.levelSlot('sinkjourney:heat_source')
         })
 
         registerStructure('sinkjourney:column_reactor_' + grade, COLUMN_LEVELS, casing, {
@@ -163,7 +166,8 @@ MMCREvents.server(event => {
             T: api.levelSlot('sinkjourney:tray'),
             R: api.levelSlot('sinkjourney:resin'),
             E: energy,
-            H: api.anyOf(api.block(casing), api.anyOfHeatPorts())
+            // 塔器的热量仓同理：吸收与精馏多半是冷工艺，放保温层就能组成
+            H: api.levelSlot('sinkjourney:heat_source')
         })
     }
 
@@ -199,7 +203,8 @@ MMCREvents.server(event => {
             S: 'mmcr:fluid_output_hatch_' + era,
             O: 'mmcr:item_output_bus_' + era,
             E: energy,
-            H: api.anyOf(api.block(casing), api.anyOfHeatPorts()),
+            // 大型机型的热量进出口：H 换成热源内件槽，W 仍是热量出口（可留机壳）
+            H: api.levelSlot('sinkjourney:heat_source'),
             W: api.anyOf(api.block(casing), api.anyOfHeatPorts())
         })
     }
@@ -233,7 +238,8 @@ MMCREvents.server(event => {
             A: 'mmcr:fluid_input_hatch_' + era,
             Q: 'mmcr:fluid_output_hatch_' + era,
             E: energy,
-            W: api.anyOf(api.block(casing), api.anyOfHeatPorts())
+            // 塔顶的热量仓：塔器同样由热源内件决定上限（反应精馏要用到）
+            W: api.levelSlot('sinkjourney:heat_source')
         })
     }
 
@@ -276,6 +282,34 @@ ServerEvents.recipes(event => {
     const SO3 = 'industrialupgrade:iufluidsulfurtrioxide'
     const SULFURIC = 'industrialupgrade:iufluidsulfuricacid'
 
+    // ---- 温度门槛（℃ → 热源档）----
+    // 配方写现实温度，机器能到多少度由炉膛里的热源内件决定（T0 保温层 … T5 等离子炬）。
+    // 这张表与 heat/HeatTiers.java、startup_scripts/industrial/heat_sources.js 是同一条线，
+    // 调档要三处一起改，kubejs/tools/lint_temperature.py 会核对。
+    const HEAT_SOURCES = [
+        ['insulation', 0],
+        ['ceramic', 1500],
+        ['graphite', 2000],
+        ['molybdenum', 3000],
+        ['tungsten', 4000],
+        ['plasma', 6000]
+    ]
+
+    // 能跑到这个温度的最低热源档：写进配方就是"炉膛里至少要有这块热源"。
+    // 300 ℃ 以下的工序（吸收、精馏、歧化、甲醇合成）不加这条，保温层就够。
+    const heat = celsius => {
+        for (var hi = 0; hi < HEAT_SOURCES.length; hi++) {
+            if (HEAT_SOURCES[hi][1] >= celsius) {
+                return {
+                    type: 'mmcr:level', io: 'input',
+                    level_type: 'sinkjourney:heat_source',
+                    level: 'sinkjourney:heat_source_' + HEAT_SOURCES[hi][0]
+                }
+            }
+        }
+        throw new Error('配方温度 ' + celsius + ' ℃ 超过全包上限 6000 ℃')
+    }
+
     // ---- 机壳 ----
     // 配方在 industrial/casings.js（六档，反应器与釜共用）；本文件的配方只用本档板。
 
@@ -301,6 +335,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_gas_solid',
         tick_time: 200,
         requirements: [
+            heat(900),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -321,6 +356,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_gas_solid',
         tick_time: 120,
         requirements: [
+            heat(450),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -340,6 +376,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_gas_solid',
         tick_time: 150,
         requirements: [
+            heat(450),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -358,6 +395,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_gas_solid',
         tick_time: 120,
         requirements: [
+            heat(850),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -381,6 +419,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_fluidized',
         tick_time: 120,
         requirements: [
+            heat(300),
             { type: 'minecraft:item', io: 'input', item: { item: SILICON }, count: 1 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: HCL_GAS }, amount: 1000 },
             { type: 'pneumaticcraft:air', io: 'input', air_per_tick: 20, min_pressure: 3.0 },
@@ -397,6 +436,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_fluidized',
         tick_time: 240,
         requirements: [
+            heat(500),
             { type: 'minecraft:item', io: 'input', item: { item: SILICON }, count: 1 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: STC }, amount: 3000 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: HYDROGEN }, amount: 2000 },
@@ -465,6 +505,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_high_pressure',
         tick_time: 200,
         requirements: [
+            heat(450),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -577,6 +618,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_gas_solid',
         tick_time: 300,
         requirements: [
+            heat(350),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -596,6 +638,7 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:reactor_gas_solid',
         tick_time: 360,
         requirements: [
+            heat(360),
             {
                 type: 'mmcr:level', io: 'input',
                 level_type: 'sinkjourney:catalyst',
@@ -629,6 +672,7 @@ ServerEvents.recipes(event => {
             recipe_pool: 'sinkjourney:reactor_cracking',
             tick_time: 400,
             requirements: [
+            heat(850),
                 {
                     type: 'mmcr:level', io: 'input',
                     level_type: 'sinkjourney:furnace_tube',

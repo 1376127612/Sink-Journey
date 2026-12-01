@@ -1,0 +1,227 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "5f2a0000000000a1"
+	group: "1D6589548F232270"
+	icon: {
+		id: "actuallyadditions:empowerer"
+	}
+	id: "5F2A0000000000A1"
+	images: [ ]
+	order_index: 6
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5F1E0000000000C7"]
+			icon: {
+				id: "actuallyadditions:black_quartz"
+			}
+			id: "5F2A0000000000C1"
+			shape: "hexagon"
+			tasks: [{
+				id: "5F2A1C00000000C1"
+				item: { count: 1, id: "actuallyadditions:black_quartz" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F2A0000000000C1"]
+			icon: {
+				id: "actuallyadditions:iron_casing"
+			}
+			id: "5F2A0000000000C2"
+			tasks: [{
+				id: "5F2A1C00000000C2"
+				item: { count: 1, id: "actuallyadditions:iron_casing" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F2A0000000000C2"]
+			icon: {
+				id: "actuallyadditions:coal_generator"
+			}
+			id: "5F2A0000000000C3"
+			tasks: [{
+				id: "5F2A1C00000000C3"
+				item: { count: 1, id: "actuallyadditions:coal_generator" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F2A0000000000C3"]
+			icon: {
+				id: "actuallyadditions:atomic_reconstructor"
+			}
+			id: "5F2A0000000000C4"
+			tasks: [{
+				id: "5F2A1C00000000C4"
+				item: { count: 1, id: "actuallyadditions:atomic_reconstructor" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F2A0000000000C4"]
+			icon: {
+				id: "actuallyadditions:restonia_crystal"
+			}
+			id: "5F2A0000000000C5"
+			tasks: [{
+				id: "5F2A1C00000000C5"
+				item: { count: 1, id: "actuallyadditions:restonia_crystal" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F2A0000000000C5"]
+			icon: {
+				id: "actuallyadditions:basic_coil"
+			}
+			id: "5F2A0000000000C6"
+			tasks: [{
+				id: "5F2A1C00000000C6"
+				item: { count: 1, id: "actuallyadditions:basic_coil" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F2A0000000000C6"]
+			icon: {
+				id: "actuallyadditions:canola_press"
+			}
+			id: "5F2A0000000000C7"
+			tasks: [{
+				id: "5F2A1C00000000C7"
+				item: { count: 1, id: "actuallyadditions:canola_press" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F2A0000000000C7"]
+			icon: {
+				id: "actuallyadditions:fermenting_barrel"
+			}
+			id: "5F2A0000000000C8"
+			tasks: [{
+				id: "5F2A1C00000000C8"
+				item: { count: 1, id: "actuallyadditions:fermenting_barrel" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F2A0000000000C8"]
+			icon: {
+				id: "actuallyadditions:oil_generator"
+			}
+			id: "5F2A0000000000C9"
+			tasks: [{
+				id: "5F2A1C00000000C9"
+				item: { count: 1, id: "actuallyadditions:oil_generator" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F2A0000000000C9"]
+			icon: {
+				id: "actuallyadditions:energizer"
+			}
+			id: "5F2A0000000000D1"
+			tasks: [{
+				id: "5F2A1C00000000D1"
+				item: { count: 1, id: "actuallyadditions:energizer" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F2A0000000000D1"]
+			icon: {
+				id: "actuallyadditions:empowerer"
+			}
+			id: "5F2A0000000000D2"
+			tasks: [{
+				id: "5F2A1C00000000D2"
+				item: { count: 1, id: "actuallyadditions:empowerer" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F2A0000000000D2"]
+			icon: {
+				id: "actuallyadditions:empowered_restonia_crystal"
+			}
+			id: "5F2A0000000000D3"
+			shape: "hexagon"
+			tasks: [{
+				id: "5F2A1C00000000D3"
+				item: { count: 1, id: "actuallyadditions:empowered_restonia_crystal" }
+				type: "item"
+			}]
+			x: 16.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F2A0000000000C6"]
+			icon: {
+				id: "actuallyadditions:laser_relay"
+			}
+			id: "5F2A0000000000D4"
+			tasks: [{
+				id: "5F2A1C00000000D4"
+				item: { count: 1, id: "actuallyadditions:laser_relay" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F2A0000000000D4"]
+			icon: {
+				id: "actuallyadditions:laser_relay_advanced"
+			}
+			id: "5F2A0000000000D5"
+			tasks: [{
+				id: "5F2A1C00000000D5"
+				item: { count: 1, id: "actuallyadditions:laser_relay_advanced" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F2A0000000000D3"]
+			icon: {
+				id: "actuallyadditions:phantom_itemface"
+			}
+			id: "5F2A0000000000D6"
+			tasks: [{
+				id: "5F2A1C00000000D6"
+				item: { count: 1, id: "actuallyadditions:phantom_itemface" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 0.0d
+		}
+	]
+}

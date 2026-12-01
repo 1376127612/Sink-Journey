@@ -27,7 +27,8 @@ MMCREvents.server(event => {
         .set('I', 'mmcr:item_input_bus_steam')
         .set('F', 'mmcr:fluid_input_hatch_steam')
         .set('O', api.anyOfItemOutput())
-        .set('R', api.air())
+        // 生长腔换成热源内件槽：熔硅 1414 ℃，磁控直拉同样要陶瓷发热体打底
+        .set('R', api.levelSlot('sinkjourney:heat_source'))
         .controller('C')
         .build()
 })
@@ -67,6 +68,8 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:mcz_puller',
         tick_time: 1800,
         requirements: [
+            // 1414 ℃ 熔硅 → 陶瓷发热体（1500 ℃）
+            { type: 'mmcr:level', io: 'input', level_type: 'sinkjourney:heat_source', level: 'sinkjourney:heat_source_ceramic' },
             { type: 'minecraft:item', io: 'input', item: { item: POLY_11N }, count: 2 },
             { type: 'minecraft:item', io: 'input', item: { item: COIL }, count: 1, consume_chance: 0.08 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: HELIUM }, amount: 2000 },

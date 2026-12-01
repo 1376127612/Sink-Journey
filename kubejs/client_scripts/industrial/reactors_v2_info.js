@@ -20,18 +20,22 @@ RecipeViewerEvents.addInformation('item', event => {
         pages['mmcr:universal_reactor_' + grades[i] + '_controller'] = [
             'jei.kubejs.universal_reactor.info',
             'jei.kubejs.universal_reactor.pools',
-            'jei.kubejs.universal_reactor.catalyst'
+            'jei.kubejs.universal_reactor.catalyst',
+            'jei.kubejs.universal_reactor.heat'
         ]
         pages['mmcr:large_reactor_' + grades[i] + '_controller'] = [
             'jei.kubejs.large_reactor.info',
-            'jei.kubejs.large_reactor.ports'
+            'jei.kubejs.large_reactor.ports',
+            'jei.kubejs.universal_reactor.heat'
         ]
         pages['mmcr:column_reactor_' + grades[i] + '_controller'] = [
             'jei.kubejs.column_reactor.info',
-            'jei.kubejs.column_reactor.pools'
+            'jei.kubejs.column_reactor.pools',
+            'jei.kubejs.column_reactor.heat'
         ]
         pages['mmcr:large_column_' + grades[i] + '_controller'] = [
-            'jei.kubejs.large_column.info'
+            'jei.kubejs.large_column.info',
+            'jei.kubejs.column_reactor.heat'
         ]
     }
 

@@ -2513,4 +2513,608 @@
 	task.3A6230E78077EEAC.title: "返回"
 	task.70A21E1FCEB06479.title: "探索"
 	task.730D9A7451CA739E.title: "深渊之井"
+	quest.25AC0000000000F1.quest_desc: [
+		"月球前哨离主基地一趟火箭。"
+		"扩展样板供应器把配方送过去。"
+		"月球那台机器照单跑，人不用来回飞。"
+		"先刻出星网总线，摆上去才认。"
+	]
+	quest.25AC0000000000F1.quest_subtitle: "把配方送到月球"
+	quest.25AC0000000000F1.title: "星网总线"
+	quest.25AC0000000000F2.quest_desc: [
+		"扩展网络要自己的电路板。"
+		"切割机把基板切成走线。"
+		"没有它，后面两件都造不出来。"
+	]
+	quest.25AC0000000000F2.quest_subtitle: "板上见真章"
+	quest.25AC0000000000F2.title: "电路切割"
+	quest.25AC0000000000F3.quest_desc: [
+		"红石与荧石在装配器里长成晶体。"
+		"月球没有主基地的库存。"
+		"这一步让前哨自己补料。"
+	]
+	quest.25AC0000000000F3.quest_subtitle: "月面上长晶体"
+	quest.25AC0000000000F3.title: "晶体装配器"
+	quest.25AC0000000000F4.quest_desc: [
+		"矩阵把单件装配扩成批量。"
+		"框架先立起来，格子再往里填。"
+		"前哨的产能从这里翻一倍。"
+	]
+	quest.25AC0000000000F4.quest_subtitle: "一次装一整批"
+	quest.25AC0000000000F4.title: "组装矩阵"
+	quest.25AC0000000000F5.quest_desc: [
+		"终端要一次 316L 的上行研究。"
+		"研究节点叫星网上行。"
+		"刻完拿到终端，星网才算接通。"
+	]
+	quest.25AC0000000000F5.quest_subtitle: "端着面板在哪都能开"
+	quest.25AC0000000000F5.title: "星网上行",
+	chapter.5F0E0000000000A1.title: "高级电力"
+	quest.5F0E0000000000C1.quest_desc: [
+		"138 机壳当底，外面裹 316L。"
+		"氯离子与稀硫酸里，304 会点蚀。"
+		"这一格开了，高级档的机台才有壳。"
+	]
+	quest.5F0E0000000000C1.quest_subtitle: "138 套在里面，外面换 316L"
+	quest.5F0E0000000000C1.title: "高级机壳 139"
+	quest.5F0E0000000000C2.quest_desc: [
+		"上限 3000 ℃，锇铱与碳化钨进得来。"
+		"温度不是数字，是这台炉子的能力。"
+		"配方超温就静默拒绝。"
+	]
+	quest.5F0E0000000000C2.quest_subtitle: "3000 ℃ 档"
+	quest.5F0E0000000000C2.title: "高级合金炉"
+	quest.5F0E0000000000C3.quest_desc: [
+		"高级档的机器吃电更狠。"
+		"发电机跟着升一档，不然整条网掉压。"
+	]
+	quest.5F0E0000000000C3.quest_subtitle: "电从这一格开始按档算"
+	quest.5F0E0000000000C3.title: "高级发电机"
+	quest.5F0E0000000000C4.quest_desc: [
+		"储能把白天的电存到夜里。"
+		"高级档的缓冲是一夜的量。"
+	]
+	quest.5F0E0000000000C4.quest_subtitle: "一夜的存量"
+	quest.5F0E0000000000C4.title: "高级 MFSU"
+	quest.5F0E0000000000C5.quest_desc: [
+		"三阶吃上一阶的航天器件。"
+		"再要 139 机壳与钨。"
+		"喷管是钨，壳体是 316L。"
+	]
+	quest.5F0E0000000000C5.quest_subtitle: "水星与金星的门"
+	quest.5F0E0000000000C5.title: "三阶火箭"
+	quest.5F0E0000000000C6.quest_desc: [
+		"水星没有大气，昼夜温差四百开。"
+		"落地先取水星石。"
+	]
+	quest.5F0E0000000000C6.quest_subtitle: "向阳面与背阴面"
+	quest.5F0E0000000000C6.title: "着陆水星"
+	quest.5F0E0000000000C7.quest_desc: [
+		"钨是水星层的头号金属。"
+		"氢还原后垂熔，才有致密钨锭。"
+	]
+	quest.5F0E0000000000C7.quest_subtitle: "熔点 3422 ℃"
+	quest.5F0E0000000000C7.title: "水星：钨"
+	quest.5F0E0000000000C8.quest_desc: [
+		"钼进 316L，也进钼钢炉管。"
+		"压强与氯离子都靠它撑。"
+	]
+	quest.5F0E0000000000C8.quest_subtitle: "316L 的那 2%"
+	quest.5F0E0000000000C8.title: "水星：钼"
+	quest.5F0E0000000000C9.quest_desc: [
+		"钽做电容，耐蚀衬里也用它。"
+		"铌进铌钛超导，加速器腔体要它。"
+		"两样都在水星层，一起收。"
+	]
+	quest.5F0E0000000000C9.quest_subtitle: "电容与超导"
+	quest.5F0E0000000000C9.title: "水星：钽与铌"
+	quest.5F0E0000000000D1.quest_desc: [
+		"粉碎是整条加工网的入口。"
+		"高级档一次吃更多，速度也更快。"
+	]
+	quest.5F0E0000000000D1.quest_subtitle: "一台顶两台的量"
+	quest.5F0E0000000000D1.title: "高级粉碎"
+	quest.5F0E0000000000D2.quest_desc: [
+		"粉直接进电炉，出锭。"
+		"高级档的电炉省一半时间。"
+	]
+	quest.5F0E0000000000D2.quest_subtitle: "烧得更快"
+	quest.5F0E0000000000D2.title: "高级电炉"
+	quest.5F0E0000000000D3.quest_desc: [
+		"提取机把副产抓回来。"
+		"稀有金属的收率靠它。"
+	]
+	quest.5F0E0000000000D3.quest_subtitle: "副产不丢"
+	quest.5F0E0000000000D3.title: "高级提取"
+	quest.5F0E0000000000D4.quest_desc: [
+		"压缩把粉压成板坯。"
+		"后面轧制与挤出的料从这里来。"
+	]
+	quest.5F0E0000000000D4.quest_subtitle: "板与块的第一道"
+	quest.5F0E0000000000D4.title: "高级压缩"
+	quest.5F0E0000000000D5.quest_desc: [
+		"挤出做型材与管。"
+		"反应器与换热器的管子都在这里。"
+	]
+	quest.5F0E0000000000D5.quest_subtitle: "型材"
+	quest.5F0E0000000000D5.title: "高级挤出"
+	quest.5F0E0000000000D6.quest_desc: [
+		"轧制出薄板，双板也从这里。"
+		"高级档的轧辊能压难熔金属。"
+	]
+	quest.5F0E0000000000D6.quest_subtitle: "薄板"
+	quest.5F0E0000000000D6.title: "高级轧制"
+	quest.5F0E0000000000D7.quest_desc: [
+		"裁切把板切成件。"
+		"板宽不对，装配线上就会卡住。"
+	]
+	quest.5F0E0000000000D7.quest_subtitle: "切成自己要的尺寸"
+	quest.5F0E0000000000D7.title: "高级裁切"
+	quest.5F0E0000000000D8.quest_desc: [
+		"洗矿把脉石冲走。"
+		"洗过的矿进离心，收率才高。"
+	]
+	quest.5F0E0000000000D8.quest_subtitle: "矿泥先洗掉"
+	quest.5F0E0000000000D8.title: "高级洗矿"
+	quest.5F0E0000000000D9.quest_desc: [
+		"分选把混在一起的矿分开。"
+		"水星四种金属，从这里分流。"
+	]
+	quest.5F0E0000000000D9.quest_subtitle: "一条线分三种矿"
+	quest.5F0E0000000000D9.title: "矿分选"
+	quest.5F0E0000000000E1.quest_desc: [
+		"水力是稳定的底电。"
+		"高级档一台顶好几台改良。"
+	]
+	quest.5F0E0000000000E1.quest_subtitle: "水一直流，电一直有"
+	quest.5F0E0000000000E1.title: "高级水力"
+	quest.5F0E0000000000E2.quest_desc: [
+		"风力的峰值高，低谷也低。"
+		"配储能才敢带大机器。"
+	]
+	quest.5F0E0000000000E2.quest_subtitle: "看天吃饭"
+	quest.5F0E0000000000E2.title: "高级风力"
+	quest.5F0E0000000000E3.quest_desc: [
+		"地热在岩浆边上跑，昼夜不停。"
+		"月球没有水，地热在水星不合适。"
+	]
+	quest.5F0E0000000000E3.quest_subtitle: "不看天气"
+	quest.5F0E0000000000E3.title: "高级地热"
+	quest.5F0E0000000000E4.quest_desc: [
+		"蒸馏器出电也出纯水。"
+		"晶圆线与锅炉都要纯水。"
+	]
+	quest.5F0E0000000000E4.quest_subtitle: "顺带出蒸馏水"
+	quest.5F0E0000000000E4.title: "高级太阳能蒸馏",
+	quest.345D1000000000C1.quest_desc: [
+		"源点散落在世界各处。"
+		"提取器放在元素容器上。"
+		"把源点的元素抽成能用的量。"
+	]
+	quest.345D1000000000C1.quest_subtitle: "源点下面那台机器"
+	quest.345D1000000000C1.title: "元素提取器"
+	quest.345D1000000000C2.quest_desc: [
+		"原始碎片是生物沾到元素后结的晶。"
+		"四种元素，四种碎片。"
+		"碎片要蒸馏之后才好用。"
+	]
+	quest.345D1000000000C2.quest_subtitle: "元素与生物的结晶"
+	quest.345D1000000000C2.title: "原始碎片"
+	quest.345D1000000000C3.quest_desc: [
+		"灌注器把元素压进物品。"
+		"石头灌地元素，就成了白石。"
+		"这一台决定了后面所有器械。"
+	]
+	quest.345D1000000000C3.quest_subtitle: "把元素灌进料里"
+	quest.345D1000000000C3.title: "元素灌注器"
+	quest.345D1000000000C4.quest_desc: [
+		"火元素熔炉烧东西不吃燃料。"
+		"它吃的是火元素的供给。"
+	]
+	quest.345D1000000000C4.quest_subtitle: "不用煤的炉子"
+	quest.345D1000000000C4.title: "火元素熔炉"
+	quest.345D1000000000C5.quest_desc: [
+		"纯化器把矿石拆成纯净矿簇。"
+		"这一步和晶簇线接得上。"
+	]
+	quest.345D1000000000C5.quest_subtitle: "矿进，纯净矿簇出"
+	quest.345D1000000000C5.title: "矿石纯化器"
+	quest.345D1000000000C6.quest_desc: [
+		"聚合器把几种元素合在一起。"
+		"春涌水晶就是从这里来的。"
+	]
+	quest.345D1000000000C6.quest_subtitle: "两种元素合一"
+	quest.345D1000000000C6.title: "元素聚合器"
+	quest.345D1000000000C7.quest_desc: [
+		"至纯灌注器要四个台座围着。"
+		"每个台座接一种元素。"
+		"到这里，四种元素才第一次同框。"
+	]
+	quest.345D1000000000C7.quest_subtitle: "四种元素一起灌"
+	quest.345D1000000000C7.title: "至纯能量灌注器"
+	quest.345D1000000000D1.quest_desc: [
+		"八份粗铜加一个地元素碎片。"
+		"地元素管的是土里长出来的东西。"
+		"母岩只在通电时才会长芽。"
+	]
+	quest.345D1000000000D1.quest_subtitle: "地元素先喂它"
+	quest.345D1000000000D1.title: "铜母岩"
+	quest.345D1000000000D2.quest_desc: [
+		"母岩四周长出晶簇。"
+		"采下来是原矿，收率不如浮选。"
+		"它只把重复远征换成电费。"
+	]
+	quest.345D1000000000D2.quest_subtitle: "长满就能采"
+	quest.345D1000000000D2.title: "铜晶簇"
+	quest.345D1000000000D3.quest_desc: [
+		"石英母岩要一块铜母岩当模板。"
+		"模板会被吃掉，所以跳不了档。"
+		"再喂一个火元素碎片。"
+	]
+	quest.345D1000000000D3.quest_subtitle: "火元素烧出来的"
+	quest.345D1000000000D3.title: "石英母岩"
+	quest.345D1000000000D4.quest_desc: [
+		"石英是硅线的第一道料。"
+		"能长出来，硅线就不用一直挖。"
+	]
+	quest.345D1000000000D4.quest_subtitle: "硅线的第一道料"
+	quest.345D1000000000D4.title: "石英晶簇"
+	quest.345D1000000000D5.quest_desc: [
+		"绿宝石母岩吃气元素碎片。"
+		"模板换成石英母岩。"
+	]
+	quest.345D1000000000D5.quest_subtitle: "气元素那一档"
+	quest.345D1000000000D5.title: "绿宝石母岩"
+	quest.345D1000000000D6.quest_desc: [
+		"到这一档，工具料能自给了。"
+	]
+	quest.345D1000000000D6.quest_subtitle: "工具料自给"
+	quest.345D1000000000D6.title: "绿宝石晶簇"
+	quest.345D1000000000D7.quest_desc: [
+		"fluix 是 AE 网络的晶体。"
+		"它要水元素碎片，也要一块绿宝石母岩。"
+	]
+	quest.345D1000000000D7.quest_subtitle: "水元素与星网"
+	quest.345D1000000000D7.title: "fluix 母岩"
+	quest.345D1000000000D8.quest_desc: [
+		"fluix 能长，就不必打陨石。"
+	]
+	quest.345D1000000000D8.quest_subtitle: "星网自己的料"
+	quest.345D1000000000D8.title: "fluix 晶簇"
+	quest.345D1000000000D9.quest_desc: [
+		"远古残骸要至纯元素球。"
+		"四种元素缺一种都做不出来。"
+		"模板是 fluix 母岩。"
+	]
+	quest.345D1000000000D9.quest_subtitle: "四元素一起灌"
+	quest.345D1000000000D9.title: "远古残骸母岩"
+	quest.345D1000000000DA.quest_desc: [
+		"这一档能长，下界就不用再跑。"
+	]
+	quest.345D1000000000DA.quest_subtitle: "最难的那一档"
+	quest.345D1000000000DA.title: "远古残骸晶簇"
+	quest.345D1000000000DB.quest_desc: [
+		"晶簇收的时候有讲究。"
+		"钻头能切精准采集，芽才留得下。"
+		"物质基础到这里收口。"
+	]
+	quest.345D1000000000DB.quest_subtitle: "采的时候别把芽打掉"
+	quest.345D1000000000DB.title: "智能钻头"
+
+	quest.5F1E0000000000C1.quest_desc: [
+		"基础框架裹一层 304 板与电解铜。"
+		"熔炉发电机、分拣机、电动熔炉都要它。"
+		"攒一批，后面几格全靠它起。"
+	]
+	quest.5F1E0000000000C1.quest_subtitle: "这一章每台机器的底子"
+	quest.5F1E0000000000C1.title: "机器方块"
+	quest.5F1E0000000000C2.quest_desc: [
+		"烧煤或木炭，把 FE 发出来。"
+		"机器方块加熔炉，再配铁与红石。"
+		"别的发电机都拿它当底子。"
+	]
+	quest.5F1E0000000000C2.quest_subtitle: "烧煤换第一度电"
+	quest.5F1E0000000000C2.title: "熔炉发电机"
+	quest.5F1E0000000000C3.quest_desc: [
+		"末影碎片加红石，压成一颗。"
+		"碎片要末影珍珠，配玻璃切割器。"
+		"分拣、挖矿、无线都要它。"
+	]
+	quest.5F1E0000000000C3.quest_subtitle: "这一章的通用零件"
+	quest.5F1E0000000000C3.title: "红色晶体"
+	quest.5F1E0000000000C4.quest_desc: [
+		"箱子进去，按物品分到不同出口。"
+		"一个出口一条线，矿不再混堆。"
+		"下一格采石场的货靠它分流。"
+	]
+	quest.5F1E0000000000C4.quest_subtitle: "把产物分到各条线"
+	quest.5F1E0000000000C4.title: "分拣机"
+	quest.5F1E0000000000C5.quest_desc: [
+		"塞一把镐，通电就自己挖。"
+		"一次一格，顺着墙往下推。"
+		"采石场造出来之前先用它顶。"
+	]
+	quest.5F1E0000000000C5.quest_subtitle: "不用人挖"
+	quest.5F1E0000000000C5.title: "机械矿工"
+	quest.5F1E0000000000C6.quest_desc: [
+		"末影灌注黑曜石裹住魔力木。"
+		"中间放一颗末影之眼。"
+		"末影采石场就差这一件。"
+	]
+	quest.5F1E0000000000C6.quest_subtitle: "采石场的心脏"
+	quest.5F1E0000000000C6.title: "末影核心"
+	quest.5F1E0000000000C7.quest_desc: [
+		"圈一块地，它把里面的方块挖空。"
+		"矿石、土、石头全进输出口。"
+		"采集工业化从这一格开始。"
+	]
+	quest.5F1E0000000000C7.quest_subtitle: "一整片矿自己进箱子"
+	quest.5F1E0000000000C7.title: "末影采石场"
+	quest.5F1E0000000000C8.quest_desc: [
+		"两块电池对好频，电就过去了。"
+		"要红色晶体，还要石烧。"
+		"跨厂房送电先靠它。"
+	]
+	quest.5F1E0000000000C8.quest_subtitle: "电不用拉线"
+	quest.5F1E0000000000C8.title: "无线 FE 电池"
+	quest.5F1E0000000000C9.quest_desc: [
+		"十六桶，随手摆在产线边上。"
+		"油、水、酸都先装它。"
+		"下一格换铁桶扩容。"
+	]
+	quest.5F1E0000000000C9.quest_subtitle: "十六桶流体"
+	quest.5F1E0000000000C9.title: "石桶"
+	quest.5F1E0000000000D1.quest_desc: [
+		"容量翻十六倍，一排当罐区用。"
+		"精制菜籽油这类要攒的存它。"
+	]
+	quest.5F1E0000000000D1.quest_subtitle: "二百五十六桶"
+	quest.5F1E0000000000D1.title: "铁桶"
+	quest.5F1E0000000000D2.quest_desc: [
+		"一格顶一条小产线。"
+		"到这一档，桶就够用了。"
+	]
+	quest.5F1E0000000000D2.quest_subtitle: "一千零二十四桶"
+	quest.5F1E0000000000D2.title: "强化桶"
+	quest.5F1E0000000000D3.quest_desc: [
+		"铺在地上，怪在上面刷不停。"
+		"骨、腐肉、末影珍珠都有去处。"
+		"产线缺的耗材从这里补。"
+	]
+	quest.5F1E0000000000D3.quest_subtitle: "怪自己刷"
+	quest.5F1E0000000000D3.title: "诅咒之地"
+	quest.5F1E0000000000D4.quest_desc: [
+		"怪踩上去掉血，掉落物归你。"
+		"尖刺越高，伤害越狠。"
+		"配诅咒之地就是一座刷怪房。"
+	]
+	quest.5F1E0000000000D4.quest_subtitle: "刷怪房的刀"
+	quest.5F1E0000000000D4.title: "钻石尖刺"
+	quest.5F1E0000000000D5.quest_desc: [
+		"通电就烧，一格一格往下走。"
+		"比熔炉快，也不占燃料。"
+		"粉料从这一格进电炉线。"
+	]
+	quest.5F1E0000000000D5.quest_subtitle: "用电烧，不烧煤"
+	quest.5F1E0000000000D5.title: "电动熔炉"
+	quest.5F2A0000000000C1.quest_desc: [
+		"焦黑石英长在地下深处。"
+		"先挖一批，粉和块都要。"
+		"铁制外壳与透镜都吃它。"
+	]
+	quest.5F2A0000000000C1.quest_subtitle: "这一章的料从它起"
+	quest.5F2A0000000000C1.title: "焦黑石英"
+	quest.5F2A0000000000C2.quest_desc: [
+		"基础框架外面裹 304 板与焦黑石英。"
+		"这一章的机器全用它当外壳。"
+		"下一格先装一台煤炭发电机。"
+	]
+	quest.5F2A0000000000C2.quest_subtitle: "机器的壳"
+	quest.5F2A0000000000C2.title: "铁制外壳"
+	quest.5F2A0000000000C3.quest_desc: [
+		"烧煤出 CF，水晶通量从这起步。"
+		"CF 和 FE 是同一套电，机器直接接。"
+		"原子再构机等着它喂电。"
+	]
+	quest.5F2A0000000000C3.quest_subtitle: "CF 第一度电"
+	quest.5F2A0000000000C3.title: "煤炭发电机"
+	quest.5F2A0000000000C4.quest_desc: [
+		"发一道激光，把方块换个样子。"
+		"红石、铁、青金石都能照。"
+		"激光要电，也要一张透镜。"
+	]
+	quest.5F2A0000000000C4.quest_subtitle: "一道激光改物质"
+	quest.5F2A0000000000C4.title: "原子再构机"
+	quest.5F2A0000000000C5.quest_desc: [
+		"四十 CF 一发，红石粉变水晶。"
+		"铁变灰水晶，钻石变蓝水晶。"
+		"基础线圈全靠它。"
+	]
+	quest.5F2A0000000000C5.quest_subtitle: "红石照成水晶"
+	quest.5F2A0000000000C5.title: "红石水晶"
+	quest.5F2A0000000000C6.quest_desc: [
+		"焦黑石英围一圈红石水晶。"
+		"机器都要一圈线圈当心脏。"
+		"下面的支线都从这里分。"
+	]
+	quest.5F2A0000000000C6.quest_subtitle: "这一章的电路"
+	quest.5F2A0000000000C6.title: "基础线圈"
+	quest.5F2A0000000000C7.quest_desc: [
+		"油菜籽丢进去，压出菜籽油。"
+		"这台机器自己吃 CF。"
+		"油要发酵过才够纯。"
+	]
+	quest.5F2A0000000000C7.quest_subtitle: "菜籽出油"
+	quest.5F2A0000000000C7.title: "油菜压榨机"
+	quest.5F2A0000000000C8.quest_desc: [
+		"菜籽油倒进去，等它发起来。"
+		"出来是精制菜籽油。"
+		"精制油烧起来更耐。"
+	]
+	quest.5F2A0000000000C8.quest_subtitle: "油放一放就纯了"
+	quest.5F2A0000000000C8.title: "发酵桶"
+	quest.5F2A0000000000C9.quest_desc: [
+		"精制菜籽油进，CF 出。"
+		"比烧煤省心，一桶顶很久。"
+		"农业线一条，电就跟着一条。"
+	]
+	quest.5F2A0000000000C9.quest_subtitle: "油换电"
+	quest.5F2A0000000000C9.title: "原油发电机"
+	quest.5F2A0000000000D1.quest_desc: [
+		"充能站慢慢把物品充上电。"
+		"电能从 CF 来，放入等一会就行。"
+		"反着装一台，能把充能放掉。"
+	]
+	quest.5F2A0000000000D1.quest_subtitle: "给东西充电"
+	quest.5F2A0000000000D1.title: "充能站"
+	quest.5F2A0000000000D2.quest_desc: [
+		"中间放水晶，四角放改料。"
+		"通电之后水晶变成充能水晶。"
+		"要两台电池撑住功率。"
+	]
+	quest.5F2A0000000000D2.quest_subtitle: "四角一个中心"
+	quest.5F2A0000000000D2.title: "充能台"
+	quest.5F2A0000000000D3.quest_desc: [
+		"充能红石水晶，是高级件的底。"
+		"激光继电器与幻灵接口都要它。"
+		"水星那一章的门从这里开。"
+	]
+	quest.5F2A0000000000D3.quest_subtitle: "下一档的料"
+	quest.5F2A0000000000D3.title: "充能红石水晶"
+	quest.5F2A0000000000D4.quest_desc: [
+		"两头一对，中间放继电器。"
+		"能量、物品、流体各有各的。"
+		"跨厂房不用再拉线。"
+	]
+	quest.5F2A0000000000D4.quest_subtitle: "电与物品走激光"
+	quest.5F2A0000000000D4.title: "能量激光中继器"
+	quest.5F2A0000000000D5.quest_desc: [
+		"高级继电器把距离拉长。"
+		"一排接一排，能串整座基地。"
+	]
+	quest.5F2A0000000000D5.quest_subtitle: "射得更远"
+	quest.5F2A0000000000D5.title: "高级激光中继器"
+	quest.5F2A0000000000D6.quest_desc: [
+		"两个幻灵连接器对好，两边就通了。"
+		"物品、流体、能量各有接口。"
+		"要幻影膜，得先打幻翼。"
+	]
+	quest.5F2A0000000000D6.quest_subtitle: "方块之间开门"
+	quest.5F2A0000000000D6.title: "幻灵接口"
+	quest.5F3A0000000000C1.quest_desc: [
+		"熟肉、面包、胡萝卜都能烧。"
+		"底子是一台熔炉发电机。"
+		"农业线的余料有去处了。"
+	]
+	quest.5F3A0000000000C1.quest_subtitle: "喂它吃饭"
+	quest.5F3A0000000000C1.title: "食物发电机"
+	quest.5F3A0000000000C2.quest_desc: [
+		"骨、腐肉、蜘蛛眼都能烧。"
+		"刷怪房的产出正好喂它。"
+	]
+	quest.5F3A0000000000C2.quest_subtitle: "骨与腐肉换电"
+	quest.5F3A0000000000C2.title: "死亡发电机"
+	quest.5F3A0000000000C3.quest_desc: [
+		"附魔书进去，附魔被抽走。"
+		"抽出来的附魔换成电。"
+		"附魔线用不上的书有去处。"
+	]
+	quest.5F3A0000000000C3.quest_subtitle: "烧附魔书"
+	quest.5F3A0000000000C3.title: "解除附魔发电机"
+	quest.5F3A0000000000C4.quest_desc: [
+		"珍珠和末影之眼都能烧。"
+		"末影珍珠从刷怪与末地来。"
+	]
+	quest.5F3A0000000000C4.quest_subtitle: "末影珍珠当燃料"
+	quest.5F3A0000000000C4.title: "末影发电机"
+	quest.5F3A0000000000C5.quest_desc: [
+		"TNT 丢进去，炸成电。"
+		"火药线多出来的存这里。"
+	]
+	quest.5F3A0000000000C5.quest_subtitle: "火药与 TNT"
+	quest.5F3A0000000000C5.title: "TNT 发电机"
+	quest.5F3A0000000000C6.quest_desc: [
+		"冰、雪球、雪块全吃。"
+		"冰星与雪原的货能换电。"
+	]
+	quest.5F3A0000000000C6.quest_subtitle: "冰与雪"
+	quest.5F3A0000000000C6.title: "冰冻发电机"
+	quest.5F3A0000000000C7.quest_desc: [
+		"龙息当燃料，一发很猛。"
+		"末地再打一次龙才够用。"
+	]
+	quest.5F3A0000000000C7.quest_subtitle: "最贵的一口燃料"
+	quest.5F3A0000000000C7.title: "龙息发电机"
+	quest.5F3A0000000000C8.quest_desc: [
+		"九台照图摆，熔炉发电机也在里面。"
+		"中心一格是红色晶体。"
+		"上半拼好，下半还差八台。"
+	]
+	quest.5F3A0000000000C8.quest_subtitle: "中心是红色晶体"
+	quest.5F3A0000000000C8.title: "上半：九台拼一块"
+	quest.5F3A0000000000C9.quest_desc: [
+		"下界之星当燃料，一次很猛。"
+		"凋灵打一次，够烧一阵。"
+	]
+	quest.5F3A0000000000C9.quest_subtitle: "一颗星换电"
+	quest.5F3A0000000000C9.title: "下界之星发电机"
+	quest.5F3A0000000000D1.quest_desc: [
+		"燃料进去，超频烧得更快。"
+		"油线的燃油与柴油都能喂。"
+	]
+	quest.5F3A0000000000D1.quest_subtitle: "烧油"
+	quest.5F3A0000000000D1.title: "超频发电机"
+	quest.5F3A0000000000D2.quest_desc: [
+		"粉色染料、粉色羊毛都吃。"
+		"花田与染料线顺手就喂了。"
+	]
+	quest.5F3A0000000000D2.quest_subtitle: "粉色就是燃料"
+	quest.5F3A0000000000D2.title: "粉色发电机"
+	quest.5F3A0000000000D3.quest_desc: [
+		"一瓶药水进去，出来的是电。"
+		"酿造线剩下的边角料有去处。"
+	]
+	quest.5F3A0000000000D3.quest_subtitle: "药水换电"
+	quest.5F3A0000000000D3.title: "药水发电机"
+	quest.5F3A0000000000D4.quest_desc: [
+		"黏液球与黏液块都能烧。"
+		"史莱姆农场顺手供它。"
+	]
+	quest.5F3A0000000000D4.quest_subtitle: "黏液球换电"
+	quest.5F3A0000000000D4.title: "黏液发电机"
+	quest.5F3A0000000000D5.quest_desc: [
+		"一块煤一滴电，几乎白送。"
+		"电断了先拿它顶着。"
+	]
+	quest.5F3A0000000000D5.quest_subtitle: "最穷的一台"
+	quest.5F3A0000000000D5.title: "生存发电机"
+	quest.5F3A0000000000D6.quest_desc: [
+		"红石粉直接烧。"
+		"红石线多出来的全倒这里。"
+	]
+	quest.5F3A0000000000D6.quest_subtitle: "红石就是燃料"
+	quest.5F3A0000000000D6.title: "红石发电机"
+	quest.5F3A0000000000D7.quest_desc: [
+		"岩浆桶进去，电出来。"
+		"熔岩工厂能一直供。"
+	]
+	quest.5F3A0000000000D7.quest_subtitle: "一桶岩浆"
+	quest.5F3A0000000000D7.title: "岩浆发电机"
+	quest.5F3A0000000000D8.quest_desc: [
+		"下半要八台，摆法与上半一样。"
+		"中心一格也是红色晶体。"
+		"别把上下半摆反。"
+	]
+	quest.5F3A0000000000D8.quest_subtitle: "中心还是红色晶体"
+	quest.5F3A0000000000D8.title: "下半：八台拼一块"
+	quest.5F3A0000000000D9.quest_desc: [
+		"上下半合成一台彩虹发电机。"
+		"周围接十六台发电机，全部绑上。"
+		"十六口燃料同时喂，它才转。"
+	]
+	quest.5F3A0000000000D9.quest_subtitle: "毕业支线"
+	quest.5F3A0000000000D9.title: "彩虹发电机"
+	chapter.5F1E0000000000A1.title: "实用设备"
+	chapter.5F2A0000000000A1.title: "实用拓展"
+	chapter.5F3A0000000000A1.title: "彩虹发电"
 }

@@ -1,0 +1,271 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "5f3a0000000000a1"
+	group: "1D6589548F232270"
+	icon: {
+		id: "extrautilitiesreborn:rainbow_generator"
+	}
+	id: "5F3A0000000000A1"
+	images: [ ]
+	order_index: 11
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5F1E0000000000C2"]
+			icon: {
+				id: "extrautilitiesreborn:culinary_generator"
+			}
+			id: "5F3A0000000000C1"
+			tasks: [{
+				id: "5F3A1C00000000C1"
+				item: { count: 1, id: "extrautilitiesreborn:culinary_generator" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.8d
+		}
+		{
+			dependencies: ["5F3A0000000000C1"]
+			icon: {
+				id: "extrautilitiesreborn:death_generator"
+			}
+			id: "5F3A0000000000C2"
+			tasks: [{
+				id: "5F3A1C00000000C2"
+				item: { count: 1, id: "extrautilitiesreborn:death_generator" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C2"]
+			icon: {
+				id: "extrautilitiesreborn:disenchantment_generator"
+			}
+			id: "5F3A0000000000C3"
+			tasks: [{
+				id: "5F3A1C00000000C3"
+				item: { count: 1, id: "extrautilitiesreborn:disenchantment_generator" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C3"]
+			icon: {
+				id: "extrautilitiesreborn:ender_generator"
+			}
+			id: "5F3A0000000000C4"
+			tasks: [{
+				id: "5F3A1C00000000C4"
+				item: { count: 1, id: "extrautilitiesreborn:ender_generator" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C4"]
+			icon: {
+				id: "extrautilitiesreborn:tnt_generator"
+			}
+			id: "5F3A0000000000C5"
+			tasks: [{
+				id: "5F3A1C00000000C5"
+				item: { count: 1, id: "extrautilitiesreborn:tnt_generator" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C5"]
+			icon: {
+				id: "extrautilitiesreborn:frosty_generator"
+			}
+			id: "5F3A0000000000C6"
+			tasks: [{
+				id: "5F3A1C00000000C6"
+				item: { count: 1, id: "extrautilitiesreborn:frosty_generator" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C6"]
+			icon: {
+				id: "extrautilitiesreborn:halitosis_generator"
+			}
+			id: "5F3A0000000000C7"
+			tasks: [{
+				id: "5F3A1C00000000C7"
+				item: { count: 1, id: "extrautilitiesreborn:halitosis_generator" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C7"]
+			icon: {
+				id: "extrautilitiesreborn:rainbow_generator_top"
+			}
+			id: "5F3A0000000000C8"
+			tasks: [{
+				id: "5F3A1C00000000C8"
+				item: { count: 1, id: "extrautilitiesreborn:rainbow_generator_top" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F3A0000000000C1"]
+			icon: {
+				id: "extrautilitiesreborn:netherstar_generator"
+			}
+			id: "5F3A0000000000C9"
+			tasks: [{
+				id: "5F3A1C00000000C9"
+				item: { count: 1, id: "extrautilitiesreborn:netherstar_generator" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000C9"]
+			icon: {
+				id: "extrautilitiesreborn:overclocked_generator"
+			}
+			id: "5F3A0000000000D1"
+			tasks: [{
+				id: "5F3A1C00000000D1"
+				item: { count: 1, id: "extrautilitiesreborn:overclocked_generator" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D1"]
+			icon: {
+				id: "extrautilitiesreborn:pink_generator"
+			}
+			id: "5F3A0000000000D2"
+			tasks: [{
+				id: "5F3A1C00000000D2"
+				item: { count: 1, id: "extrautilitiesreborn:pink_generator" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D2"]
+			icon: {
+				id: "extrautilitiesreborn:potion_generator"
+			}
+			id: "5F3A0000000000D3"
+			tasks: [{
+				id: "5F3A1C00000000D3"
+				item: { count: 1, id: "extrautilitiesreborn:potion_generator" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D3"]
+			icon: {
+				id: "extrautilitiesreborn:slimey_generator"
+			}
+			id: "5F3A0000000000D4"
+			tasks: [{
+				id: "5F3A1C00000000D4"
+				item: { count: 1, id: "extrautilitiesreborn:slimey_generator" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D4"]
+			icon: {
+				id: "extrautilitiesreborn:survival_generator"
+			}
+			id: "5F3A0000000000D5"
+			tasks: [{
+				id: "5F3A1C00000000D5"
+				item: { count: 1, id: "extrautilitiesreborn:survival_generator" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D5"]
+			icon: {
+				id: "extrautilitiesreborn:redstone_generator"
+			}
+			id: "5F3A0000000000D6"
+			tasks: [{
+				id: "5F3A1C00000000D6"
+				item: { count: 1, id: "extrautilitiesreborn:redstone_generator" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D6"]
+			icon: {
+				id: "extrautilitiesreborn:magma_generator"
+			}
+			id: "5F3A0000000000D7"
+			tasks: [{
+				id: "5F3A1C00000000D7"
+				item: { count: 1, id: "extrautilitiesreborn:magma_generator" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F3A0000000000D7"]
+			icon: {
+				id: "extrautilitiesreborn:rainbow_generator_bottom"
+			}
+			id: "5F3A0000000000D8"
+			tasks: [{
+				id: "5F3A1C00000000D8"
+				item: { count: 1, id: "extrautilitiesreborn:rainbow_generator_bottom" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"5F3A0000000000C8"
+				"5F3A0000000000D8"
+			]
+			icon: {
+				id: "extrautilitiesreborn:rainbow_generator"
+			}
+			id: "5F3A0000000000D9"
+			shape: "hexagon"
+			tasks: [{
+				id: "5F3A1C00000000D9"
+				item: { count: 1, id: "extrautilitiesreborn:rainbow_generator" }
+				type: "item"
+			}]
+			x: 15.0d
+			y: 0.0d
+		}
+	]
+}

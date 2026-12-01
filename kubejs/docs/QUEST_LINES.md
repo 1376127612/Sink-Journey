@@ -100,8 +100,16 @@ cp build/libs/sinkjourneycore-0.1.0.jar ../mods/
 细节在 [`IU_L2_IMPROVED_ELECTRIC.md`](IU_L2_IMPROVED_ELECTRIC.md) §7（含 FTB 重写 id 的自愈流程与 DJ2 对照）。
 
 L2 之后**不直接进 L3**：先走星际探索。星际这一段现在到二阶为止（月球 → 火星），
-二阶收口就是 L3 的门：独居石要分离出钕，铪在这里，两样凑齐才做得出 `元件：航天器`；
-L3（139/140 一族、`era.advanced`）跟着稀土分离那一章开。水星（三阶）与冰星（四阶）留到 L3 之后。
+二阶收口原本就是 L3 的门；**2026-12-01 之后中间再插两章**（见 [`MID_FLOW_EXU_AA.md`](MID_FLOW_EXU_AA.md)）：
+
+```
+第一小步（二阶收口）→ 实用设备（ExU，末影采石场）→ 实用拓展（AA，充能红石水晶）→ 高级电力（L3）
+```
+
+理由是 L3 缺的不是材料，是机台之外的三样能力：矿自己回来、电与物品不拉线、发电多一路烧油的。
+两章出口依次作为下一章入口，`高级机壳 139` 的依赖已从二阶收口改指 AA 的充能红石水晶。
+L4（140 一族、`era.advanced` 之后、`PERFECT_AGE.md`）仍排在 L3 之后。水星（三阶）与冰星（四阶）跟着 L3、L4 走。
+彩虹发电机做成毕业支线（章「彩虹发电」，order 11），主线不依赖它。
 
 ---
 
@@ -135,6 +143,9 @@ L3（139/140 一族、`era.advanced`）跟着稀土分离那一章开。水星�
 | 科技先锋（L2 机台网） | 41 | 高级机壳 139 | [`IU_L2_IMPROVED_ELECTRIC.md`](IU_L2_IMPROVED_ELECTRIC.md) |
 | 第一小步（月球 · 铂族 · 二阶 · IU） | 29（太空 16 + 铂族 6 + IU 无人线 7） | 铂锭 / 二阶收口：航天器的料 | [`IU_L2_IMPROVED_ELECTRIC.md`](IU_L2_IMPROVED_ELECTRIC.md) §7.4 |
 | 外星科技 | 45（入口 3 + 主线 25 + 支线 17） | 电解分离机 | [`AE_MEK_LINES.md`](AE_MEK_LINES.md)、[`OSMIUM_LUMEN_ALLOY.md`](OSMIUM_LUMEN_ALLOY.md) |
+| 实用设备（ExU） | 14（主线 7 + 支线 7） | 末影采石场 | [`MID_FLOW_EXU_AA.md`](MID_FLOW_EXU_AA.md) §1 |
+| 实用拓展（AA） | 15（主线 12 + 支线 3） | 充能红石水晶 | [`MID_FLOW_EXU_AA.md`](MID_FLOW_EXU_AA.md) §2 |
+| 彩虹发电（毕业支线） | 18（上半 8 + 下半 9 + 彩虹 1） | 彩虹发电机 | [`MID_FLOW_EXU_AA.md`](MID_FLOW_EXU_AA.md) §3 |
 
 「外星科技」章 2026-11-27 补到 45 格并重排：入口摆在两条主线正中间，往上一斜给 AE、往下一斜给通用机械；
 通用机械十三格连成一条主线（三段相接，第一格是灌注红石），AE 十二格占上面一条（第一格是灌注赛特斯石英），

@@ -1,0 +1,213 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "5f1e0000000000a1"
+	group: "1D6589548F232270"
+	icon: {
+		id: "extrautilitiesreborn:ender_quarry"
+	}
+	id: "5F1E0000000000A1"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["25AC0000000000E6"]
+			icon: {
+				id: "extrautilitiesreborn:machine_block"
+			}
+			id: "5F1E0000000000C1"
+			shape: "hexagon"
+			tasks: [{
+				id: "5F1E1C00000000C1"
+				item: { count: 1, id: "extrautilitiesreborn:machine_block" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 4.5d
+		}
+		{
+			dependencies: ["5F1E0000000000C1"]
+			icon: {
+				id: "extrautilitiesreborn:furnace_generator"
+			}
+			id: "5F1E0000000000C2"
+			tasks: [{
+				id: "5F1E1C00000000C2"
+				item: { count: 1, id: "extrautilitiesreborn:furnace_generator" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C2"]
+			icon: {
+				id: "extrautilitiesreborn:redstone_crystal"
+			}
+			id: "5F1E0000000000C3"
+			tasks: [{
+				id: "5F1E1C00000000C3"
+				item: { count: 1, id: "extrautilitiesreborn:redstone_crystal" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F1E0000000000C3"]
+			icon: {
+				id: "extrautilitiesreborn:sorting_machine"
+			}
+			id: "5F1E0000000000C4"
+			tasks: [{
+				id: "5F1E1C00000000C4"
+				item: { count: 1, id: "extrautilitiesreborn:sorting_machine" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C4"]
+			icon: {
+				id: "extrautilitiesreborn:mechanical_miner"
+			}
+			id: "5F1E0000000000C5"
+			tasks: [{
+				id: "5F1E1C00000000C5"
+				item: { count: 1, id: "extrautilitiesreborn:mechanical_miner" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C5"]
+			icon: {
+				id: "extrautilitiesreborn:ender_core"
+			}
+			id: "5F1E0000000000C6"
+			tasks: [{
+				id: "5F1E1C00000000C6"
+				item: { count: 1, id: "extrautilitiesreborn:ender_core" }
+				type: "item"
+			}]
+			x: 7.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C6"]
+			icon: {
+				id: "extrautilitiesreborn:ender_quarry"
+			}
+			id: "5F1E0000000000C7"
+			shape: "hexagon"
+			tasks: [{
+				id: "5F1E1C00000000C7"
+				item: { count: 1, id: "extrautilitiesreborn:ender_quarry" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C3"]
+			icon: {
+				id: "extrautilitiesreborn:wireless_fe_battery"
+			}
+			id: "5F1E0000000000C8"
+			tasks: [{
+				id: "5F1E1C00000000C8"
+				item: { count: 1, id: "extrautilitiesreborn:wireless_fe_battery" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 1.5d
+		}
+		{
+			dependencies: ["5F1E0000000000C1"]
+			icon: {
+				id: "extrautilitiesreborn:stone_drum"
+			}
+			id: "5F1E0000000000C9"
+			tasks: [{
+				id: "5F1E1C00000000C9"
+				item: { count: 1, id: "extrautilitiesreborn:stone_drum" }
+				type: "item"
+			}]
+			x: 1.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C9"]
+			icon: {
+				id: "extrautilitiesreborn:iron_drum"
+			}
+			id: "5F1E0000000000D1"
+			tasks: [{
+				id: "5F1E1C00000000D1"
+				item: { count: 1, id: "extrautilitiesreborn:iron_drum" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5F1E0000000000D1"]
+			icon: {
+				id: "extrautilitiesreborn:reinforced_drum"
+			}
+			id: "5F1E0000000000D2"
+			tasks: [{
+				id: "5F1E1C00000000D2"
+				item: { count: 1, id: "extrautilitiesreborn:reinforced_drum" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 6.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C3"]
+			icon: {
+				id: "extrautilitiesreborn:cursed_earth"
+			}
+			id: "5F1E0000000000D3"
+			tasks: [{
+				id: "5F1E1C00000000D3"
+				item: { count: 1, id: "extrautilitiesreborn:cursed_earth" }
+				type: "item"
+			}]
+			x: 4.5d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5F1E0000000000D3"]
+			icon: {
+				id: "extrautilitiesreborn:diamond_spikes"
+			}
+			id: "5F1E0000000000D4"
+			tasks: [{
+				id: "5F1E1C00000000D4"
+				item: { count: 1, id: "extrautilitiesreborn:diamond_spikes" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 3.0d
+		}
+		{
+			dependencies: ["5F1E0000000000C2"]
+			icon: {
+				id: "extrautilitiesreborn:electrical_furnace"
+			}
+			id: "5F1E0000000000D5"
+			tasks: [{
+				id: "5F1E1C00000000D5"
+				item: { count: 1, id: "extrautilitiesreborn:electrical_furnace" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 4.5d
+		}
+	]
+}

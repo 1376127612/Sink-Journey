@@ -26,7 +26,8 @@ MMCREvents.server(event => {
         .set('E', api.anyOfEnergyInput())
         .set('I', 'mmcr:item_input_bus_steam')
         .set('O', api.anyOfItemOutput())
-        .set('R', api.air())
+        // 炉膛换成热源内件槽：硅熔点 1414 ℃，至少要一块陶瓷发热体（1500 ℃）才能拉晶
+        .set('R', api.levelSlot('sinkjourney:heat_source'))
         .controller('C')
         .build()
 })
@@ -54,6 +55,8 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:cz_reactor',
         tick_time: 1200,
         requirements: [
+            // 1414 ℃ 熔硅 → 陶瓷发热体（1500 ℃）
+            { type: 'mmcr:level', io: 'input', level_type: 'sinkjourney:heat_source', level: 'sinkjourney:heat_source_ceramic' },
             { type: 'minecraft:item', io: 'input', item: { item: SIEMENS }, count: 1 },
             { type: 'neoforge:energy', io: 'input', fe_per_tick: 256 },
             { type: 'minecraft:item', io: 'output', stack: { id: MONO_9N, count: 1 } }
@@ -66,6 +69,8 @@ ServerEvents.recipes(event => {
         recipe_pool: 'sinkjourney:cz_reactor',
         tick_time: 1200,
         requirements: [
+            // 1414 ℃ 熔硅 → 陶瓷发热体（1500 ℃）
+            { type: 'mmcr:level', io: 'input', level_type: 'sinkjourney:heat_source', level: 'sinkjourney:heat_source_ceramic' },
             { type: 'minecraft:item', io: 'input', item: { item: POLY_11N }, count: 1 },
             { type: 'neoforge:energy', io: 'input', fe_per_tick: 256 },
             { type: 'minecraft:item', io: 'output', stack: { id: MONO_11N, count: 1 } }

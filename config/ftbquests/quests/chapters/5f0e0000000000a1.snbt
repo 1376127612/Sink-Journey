@@ -1,0 +1,323 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "5f0e0000000000a1"
+	group: "1D6589548F232270"
+	icon: {
+		id: "industrialupgrade:crafting_elements/crafting_139_element"
+	}
+	id: "5F0E0000000000A1"
+	images: [ ]
+	order_index: 7
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["5F2A0000000000D3"]
+			icon: {
+				id: "industrialupgrade:crafting_elements/crafting_139_element"
+			}
+			id: "5F0E0000000000C1"
+			tasks: [{
+				id: "5F0E1C00000000C1"
+				item: { count: 1, id: "industrialupgrade:crafting_elements/crafting_139_element" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C1"]
+			icon: {
+				id: "industrialupgrade:basemachine3/imp_alloy_smelter"
+			}
+			id: "5F0E0000000000C2"
+			tasks: [{
+				id: "5F0E1C00000000C2"
+				item: { count: 1, id: "industrialupgrade:basemachine3/imp_alloy_smelter" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C2"]
+			icon: {
+				id: "industrialupgrade:basemachine/imp_gen"
+			}
+			id: "5F0E0000000000C3"
+			tasks: [{
+				id: "5F0E1C00000000C3"
+				item: { count: 1, id: "industrialupgrade:basemachine/imp_gen" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C3"]
+			icon: {
+				id: "industrialupgrade:wiring_storage/ult_mfsu"
+			}
+			id: "5F0E0000000000C4"
+			tasks: [{
+				id: "5F0E1C00000000C4"
+				item: { count: 1, id: "industrialupgrade:wiring_storage/ult_mfsu" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C4"]
+			icon: {
+				id: "ad_astra:tier_3_rocket"
+			}
+			id: "5F0E0000000000C5"
+			tasks: [{
+				id: "5F0E1C00000000C5"
+				item: { count: 1, id: "ad_astra:tier_3_rocket" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C5"]
+			icon: {
+				id: "ad_astra:mercury_stone"
+			}
+			id: "5F0E0000000000C6"
+			tasks: [{
+				id: "5F0E1C00000000C6"
+				item: { count: 1, id: "ad_astra:mercury_stone" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C6"]
+			icon: {
+				id: "industrialupgrade:itemingots/tungsten_ingot"
+			}
+			id: "5F0E0000000000C7"
+			tasks: [{
+				id: "5F0E1C00000000C7"
+				item: { count: 1, id: "industrialupgrade:itemingots/tungsten_ingot" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C7"]
+			icon: {
+				id: "industrialupgrade:itemingots/molybdenum"
+			}
+			id: "5F0E0000000000C8"
+			tasks: [{
+				id: "5F0E1C00000000C8"
+				item: { count: 1, id: "industrialupgrade:itemingots/molybdenum" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C8"]
+			icon: {
+				id: "industrialupgrade:itemingots/tantalum"
+			}
+			id: "5F0E0000000000C9"
+			tasks: [{
+				id: "5F0E1C00000000C9"
+				item: { count: 1, id: "industrialupgrade:itemingots/tantalum" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C1"]
+			icon: {
+				id: "industrialupgrade:moremachine/triple_macerator"
+			}
+			id: "5F0E0000000000D1"
+			tasks: [{
+				id: "5F0E1C00000000D1"
+				item: { count: 1, id: "industrialupgrade:moremachine/triple_macerator" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D1"]
+			icon: {
+				id: "industrialupgrade:moremachine/triple_furnace"
+			}
+			id: "5F0E0000000000D2"
+			tasks: [{
+				id: "5F0E1C00000000D2"
+				item: { count: 1, id: "industrialupgrade:moremachine/triple_furnace" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D2"]
+			icon: {
+				id: "industrialupgrade:moremachine/triple_extractor"
+			}
+			id: "5F0E0000000000D3"
+			tasks: [{
+				id: "5F0E1C00000000D3"
+				item: { count: 1, id: "industrialupgrade:moremachine/triple_extractor" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D3"]
+			icon: {
+				id: "industrialupgrade:moremachine/triple_commpressor"
+			}
+			id: "5F0E0000000000D4"
+			tasks: [{
+				id: "5F0E1C00000000D4"
+				item: { count: 1, id: "industrialupgrade:moremachine/triple_commpressor" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D4"]
+			icon: {
+				id: "industrialupgrade:moremachine2/triple_extruder"
+			}
+			id: "5F0E0000000000D5"
+			tasks: [{
+				id: "5F0E1C00000000D5"
+				item: { count: 1, id: "industrialupgrade:moremachine2/triple_extruder" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D5"]
+			icon: {
+				id: "industrialupgrade:moremachine2/triple_rolling"
+			}
+			id: "5F0E0000000000D6"
+			tasks: [{
+				id: "5F0E1C00000000D6"
+				item: { count: 1, id: "industrialupgrade:moremachine2/triple_rolling" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D6"]
+			icon: {
+				id: "industrialupgrade:moremachine2/triple_cutting"
+			}
+			id: "5F0E0000000000D7"
+			tasks: [{
+				id: "5F0E1C00000000D7"
+				item: { count: 1, id: "industrialupgrade:moremachine2/triple_cutting" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D7"]
+			icon: {
+				id: "industrialupgrade:moremachine3/tripleorewashing"
+			}
+			id: "5F0E0000000000D8"
+			tasks: [{
+				id: "5F0E1C00000000D8"
+				item: { count: 1, id: "industrialupgrade:moremachine3/tripleorewashing" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000D8"]
+			icon: {
+				id: "industrialupgrade:basemachine3/triple_handlerho"
+			}
+			id: "5F0E0000000000D9"
+			tasks: [{
+				id: "5F0E1C00000000D9"
+				item: { count: 1, id: "industrialupgrade:basemachine3/triple_handlerho" }
+				type: "item"
+			}]
+			x: 18.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000C3"]
+			icon: {
+				id: "industrialupgrade:basemachine3/imp_water_generator"
+			}
+			id: "5F0E0000000000E1"
+			tasks: [{
+				id: "5F0E1C00000000E1"
+				item: { count: 1, id: "industrialupgrade:basemachine3/imp_water_generator" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000E1"]
+			icon: {
+				id: "industrialupgrade:basemachine3/imp_wind_generator"
+			}
+			id: "5F0E0000000000E2"
+			tasks: [{
+				id: "5F0E1C00000000E2"
+				item: { count: 1, id: "industrialupgrade:basemachine3/imp_wind_generator" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000E2"]
+			icon: {
+				id: "industrialupgrade:basemachine1/imp_geo"
+			}
+			id: "5F0E0000000000E3"
+			tasks: [{
+				id: "5F0E1C00000000E3"
+				item: { count: 1, id: "industrialupgrade:basemachine1/imp_geo" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["5F0E0000000000E3"]
+			icon: {
+				id: "industrialupgrade:basemachine3/imp_solar_destiller"
+			}
+			id: "5F0E0000000000E4"
+			tasks: [{
+				id: "5F0E1C00000000E4"
+				item: { count: 1, id: "industrialupgrade:basemachine3/imp_solar_destiller" }
+				type: "item"
+			}]
+			x: 10.0d
+			y: -4.0d
+		}
+	]
+}

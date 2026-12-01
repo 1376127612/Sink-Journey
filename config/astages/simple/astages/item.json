@@ -723,5 +723,90 @@
     "id": "nuclear_beam_qmd_liquefier",
     "stage": "era.nuclear.beam",
     "object": "qmd:liquefier_controller"
+  },
+  {
+    "id": "advanced_moremachine_triple_commpressor",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine/triple_commpressor"
+  },
+  {
+    "id": "advanced_moremachine_triple_extractor",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine/triple_extractor"
+  },
+  {
+    "id": "advanced_moremachine_triple_furnace",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine/triple_furnace"
+  },
+  {
+    "id": "advanced_moremachine_triple_macerator",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine/triple_macerator"
+  },
+  {
+    "id": "advanced_moremachine_triple_metalformer",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine/triple_metalformer"
+  },
+  {
+    "id": "advanced_moremachine1_triple_comb_macerator",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine1/triple_comb_macerator"
+  },
+  {
+    "id": "advanced_moremachine1_triple_comb_recycler",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine1/triple_comb_recycler"
+  },
+  {
+    "id": "advanced_moremachine1_triple_recycler",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine1/triple_recycler"
+  },
+  {
+    "id": "advanced_moremachine2_triple_cutting",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine2/triple_cutting"
+  },
+  {
+    "id": "advanced_moremachine2_triple_extruder",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine2/triple_extruder"
+  },
+  {
+    "id": "advanced_moremachine2_triple_rolling",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine2/triple_rolling"
+  },
+  {
+    "id": "advanced_moremachine3_triple_assamplerscrap",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine3/triple_assamplerscrap"
+  },
+  {
+    "id": "advanced_moremachine3_triple_farmer",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:moremachine3/triple_farmer"
+  },
+  {
+    "id": "advanced_basemachine3_triple_handlerho",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:basemachine3/triple_handlerho"
+  },
+  {
+    "id": "advanced_basemachine3_triple_multi_crop",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:basemachine3/triple_multi_crop"
+  },
+  {
+    "id": "advanced_basemachine3_triple_solid_mixer",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:basemachine3/triple_solid_mixer"
+  },
+  {
+    "id": "advanced_crafting_elements_crafting_139_element",
+    "stage": "era.advanced",
+    "object": "industrialupgrade:crafting_elements/crafting_139_element"
   }
 ]

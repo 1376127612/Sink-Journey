@@ -101,8 +101,9 @@ def check_text(where, text, limit, problems):
 
 def main():
     from gen_alien_quests import TEXT
+    from mid_design import CHAPTER_CELLS
     problems = []
-    for cells in (MAIN_CELLS, SPACE_CELLS):
+    for cells in list(CHAPTER_CELLS.values()) + [MAIN_CELLS, SPACE_CELLS]:
         for c in cells:
             key, title, sub, desc = c[0], c[9], c[10], c[11]
             check_text("%s 标题" % key, title, INSTR_MAX, problems)

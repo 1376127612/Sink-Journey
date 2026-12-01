@@ -448,5 +448,75 @@
 			x: 18.0d
 			y: 6.0d
 		}
+		{
+			dependencies: ["25AC0000000000C2"]
+			icon: {
+				id: "extendedae:ex_pattern_provider"
+			}
+			id: "25AC0000000000F1"
+			tasks: [{
+				id: "25AC1C00000000F1"
+				item: { count: 1, id: "extendedae:ex_pattern_provider" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 1.8d
+		}
+		{
+			dependencies: ["25AC0000000000F1"]
+			icon: {
+				id: "extendedae:circuit_cutter"
+			}
+			id: "25AC0000000000F2"
+			tasks: [{
+				id: "25AC1C00000000F2"
+				item: { count: 1, id: "extendedae:circuit_cutter" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.4d
+		}
+		{
+			dependencies: ["25AC0000000000F2"]
+			icon: {
+				id: "extendedae:crystal_assembler"
+			}
+			id: "25AC0000000000F3"
+			tasks: [{
+				id: "25AC1C00000000F3"
+				item: { count: 1, id: "extendedae:crystal_assembler" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["25AC0000000000F3"]
+			icon: {
+				id: "extendedae:assembler_matrix_frame"
+			}
+			id: "25AC0000000000F4"
+			tasks: [{
+				id: "25AC1C00000000F4"
+				item: { count: 1, id: "extendedae:assembler_matrix_frame" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["25AC0000000000F4"]
+			icon: {
+				id: "ae2wtlib:wireless_universal_terminal"
+			}
+			id: "25AC0000000000F5"
+			tasks: [{
+				id: "25AC1C00000000F5"
+				item: { count: 1, id: "ae2wtlib:wireless_universal_terminal" }
+				type: "item"
+			}]
+			x: 13.5d
+			y: -1.0d
+		}
 	]
 }
