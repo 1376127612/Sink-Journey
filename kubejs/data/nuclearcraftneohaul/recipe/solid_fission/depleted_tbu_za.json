@@ -1,0 +1,22 @@
+{
+  "criticality": 199,
+  "decayFactor": 0.04,
+  "efficiency": 1.25,
+  "heat": 50,
+  "itemIngredient": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:tbu_za"
+    }
+  },
+  "itemProduct": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:depleted_tbu_za"
+    }
+  },
+  "radiation": 0.000544950384952691,
+  "selfPriming": false,
+  "time": 192000,
+  "type": "nuclearcraftneohaul:solid_fission_recipe"
+}

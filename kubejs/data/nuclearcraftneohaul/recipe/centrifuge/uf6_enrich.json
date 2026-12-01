@@ -1,0 +1,22 @@
+{
+  "type": "nuclearcraftneohaul:centrifuge_recipe",
+  "fluidIngredients": [
+    {
+      "amount": 1000,
+      "ingredient": { "fluid": "kubejs:uf6" }
+    }
+  ],
+  "fluidProducts": [
+    {
+      "amount": 120,
+      "ingredient": { "fluid": "kubejs:uf6_le" }
+    },
+    {
+      "amount": 800,
+      "ingredient": { "fluid": "kubejs:uf6_du" }
+    }
+  ],
+  "powerModifier": 2.0,
+  "radiation": 0.0002,
+  "timeModifier": 1.0
+}

@@ -1,0 +1,22 @@
+{
+  "criticality": 51,
+  "decayFactor": 0.065,
+  "efficiency": 1.05,
+  "heat": 360,
+  "itemIngredient": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:heu_235_ox"
+    }
+  },
+  "itemProduct": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:depleted_heu_235_ox"
+    }
+  },
+  "radiation": 4.3232476345486116e-05,
+  "selfPriming": false,
+  "time": 95238,
+  "type": "nuclearcraftneohaul:solid_fission_recipe"
+}

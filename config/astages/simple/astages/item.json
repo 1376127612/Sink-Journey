@@ -633,5 +633,95 @@
     "id": "ticon_gate_f8",
     "stage": "era.steam",
     "object": "tconstruct:scorched_anvil"
+  },
+  {
+    "id": "nuclear_fuel_enrichment",
+    "stage": "era.nuclear.fuel",
+    "object": "industrialupgrade:basemachine1/enrichment"
+  },
+  {
+    "id": "nuclear_fuel_radio_handler",
+    "stage": "era.nuclear.fuel",
+    "object": "industrialupgrade:basemachine3/radioactive_handler_ore"
+  },
+  {
+    "id": "nuclear_fuel_ore_purifier",
+    "stage": "era.nuclear.fuel",
+    "object": "industrialupgrade:basemachine3/industrial_ore_purifier"
+  },
+  {
+    "id": "nuclear_thermal_nc_controller",
+    "stage": "era.nuclear.thermal",
+    "object": "nuclearcraftneohaul:solid_fuel_fission_controller"
+  },
+  {
+    "id": "nuclear_thermal_nc_pebble",
+    "stage": "era.nuclear.thermal",
+    "object": "nuclearcraftneohaul:pebble_bed_fission_controller"
+  },
+  {
+    "id": "nuclear_thermal_nc_salt",
+    "stage": "era.nuclear.thermal",
+    "object": "nuclearcraftneohaul:molten_salt_fission_controller"
+  },
+  {
+    "id": "nuclear_thermal_nc_turbine",
+    "stage": "era.nuclear.thermal",
+    "object": "nuclearcraftneohaul:turbine_controller"
+  },
+  {
+    "id": "nuclear_thermal_nc_hx",
+    "stage": "era.nuclear.thermal",
+    "object": "nuclearcraftneohaul:heat_exchanger_controller"
+  },
+  {
+    "id": "nuclear_thermal_nc_irradiator",
+    "stage": "era.nuclear.thermal",
+    "object": "nuclearcraftneohaul:fission_irradiator"
+  },
+  {
+    "id": "nuclear_reprocess_nc_reprocessor",
+    "stage": "era.nuclear.reprocess",
+    "object": "nuclearcraftneohaul:fuel_reprocessor"
+  },
+  {
+    "id": "nuclear_reprocess_nc_decay",
+    "stage": "era.nuclear.reprocess",
+    "object": "nuclearcraftneohaul:decay_generator"
+  },
+  {
+    "id": "nuclear_reprocess_iu_recycler",
+    "stage": "era.nuclear.reprocess",
+    "object": "industrialupgrade:basemachine3/nuclear_waste_recycler"
+  },
+  {
+    "id": "nuclear_reprocess_qmd_rtg",
+    "stage": "era.nuclear.reprocess",
+    "object": "qmd:rtg_strontium"
+  },
+  {
+    "id": "nuclear_beam_qmd_linear",
+    "stage": "era.nuclear.beam",
+    "object": "qmd:linear_accelerator_controller"
+  },
+  {
+    "id": "nuclear_beam_qmd_ring",
+    "stage": "era.nuclear.beam",
+    "object": "qmd:ring_accelerator_controller"
+  },
+  {
+    "id": "nuclear_beam_qmd_target",
+    "stage": "era.nuclear.beam",
+    "object": "qmd:target_chamber_controller"
+  },
+  {
+    "id": "nuclear_beam_qmd_nucleo",
+    "stage": "era.nuclear.beam",
+    "object": "qmd:nucleosynthesis_chamber_controller"
+  },
+  {
+    "id": "nuclear_beam_qmd_liquefier",
+    "stage": "era.nuclear.beam",
+    "object": "qmd:liquefier_controller"
   }
 ]

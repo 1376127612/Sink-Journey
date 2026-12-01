@@ -35,6 +35,23 @@ StartupEvents.registry('item', event => {
         .displayName('研究笔记·电力')
         .tooltip('§7记录电磁感应与硅器件的笔记，拿到即解锁基础电力时代')
 
+    // 核电线拆成四段，每段一张笔记：燃料 → 热工 → 后处理 → 束流
+    event.create('research_notes_nuclear')
+        .displayName('研究笔记·核燃料')
+        .tooltip('§7铀的浸出、氟化与浓缩；拿到即解锁核燃料段')
+
+    event.create('research_notes_nuclear_thermal')
+        .displayName('研究笔记·裂变热工')
+        .tooltip('§7链式反应、慢化与热交换；拿到即解锁第一代裂变堆')
+
+    event.create('research_notes_nuclear_reprocess')
+        .displayName('研究笔记·乏燃料')
+        .tooltip('§7溶解、萃取与钚的回收；拿到即解锁后处理与 MOX')
+
+    event.create('research_notes_nuclear_beam')
+        .displayName('研究笔记·束流')
+        .tooltip('§7加速器、靶室与同位素嬗变；拿到即解锁 QMD 束流段')
+
     event.create('blank_blueprint')
         .displayName('空白蓝图')
         .tooltip('§7放入研究枢纽，配合演算数据刻录蓝图')

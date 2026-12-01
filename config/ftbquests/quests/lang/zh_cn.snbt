@@ -2383,4 +2383,102 @@
 	task.3A6230E78077EEAC.title: "返回"
 	task.70A21E1FCEB06479.title: "探索"
 	task.730D9A7451CA739E.title: "深渊之井"
+	quest.7C4E0000000000D1.title: "研究笔记·核燃料"
+	quest.7C4E0000000000D1.quest_subtitle: "先拿执照，再碰铀"
+	quest.7C4E0000000000D1.quest_desc: [
+		"研究站第四页，核燃料段第一张。"
+		"材料：粗铀 4、锆粉 4、铅板 8、演算数据 16。"
+		"刻完授予 era.nuclear.fuel。三台铀线机器一起开。"
+	]
+	quest.7C4E0000000000D2.title: "黄饼"
+	quest.7C4E0000000000D2.quest_subtitle: "铀进液相的第一步"
+	quest.7C4E0000000000D2.quest_desc: [
+		"六档釜的浸出池，240 tick、96 FE/t。"
+		"碎铀 2 加硫酸 1000、水 500，出黄饼 2。"
+		"副产尾矿浆 500，接选矿的尾矿池。"
+	]
+	quest.7C4E0000000000D3.title: "氢氟酸"
+	quest.7C4E0000000000D3.quest_subtitle: "萤石换氟"
+	quest.7C4E0000000000D3.quest_desc: [
+		"通用反应器的流化床池。"
+		"萤石粉 1 加硫酸 1000，出氢氟酸 2000。"
+		"萤石粉认 c:dusts/fluorite 标签。机械动力的也算。"
+	]
+	quest.7C4E0000000000D4.title: "六氟化铀"
+	quest.7C4E0000000000D4.quest_subtitle: "气体离心才带得动"
+	quest.7C4E0000000000D4.quest_desc: [
+		"还是流化床池，300 tick、192 FE/t。"
+		"黄饼 1 加氢氟酸 1000、氟 500，出 UF6 1000。"
+		"氟从电解来，矿石里没有副产。"
+	]
+	quest.7C4E0000000000D5.title: "低浓铀"
+	quest.7C4E0000000000D5.quest_subtitle: "3.5% 的铀-235"
+	quest.7C4E0000000000D5.quest_desc: [
+		"NC 离心机的气体离心。"
+		"UF6 1000 进，出低浓 120、贫铀 800。"
+		"低浓加氢还原成铀金属，顺带回氢氟酸。"
+	]
+	quest.7C4E0000000000D6.title: "精密加工件"
+	quest.7C4E0000000000D6.quest_subtitle: "控制器都吃它"
+	quest.7C4E0000000000D6.quest_desc: [
+		"加工中心 5×5×5 出的件。"
+		"反应堆、热交换器、涡轮机的控制器各要一个。"
+		"研究笔记·热工也要一个。"
+	]
+	quest.7C4E0000000000D7.title: "烧结芯块"
+	quest.7C4E0000000000D7.quest_subtitle: "氧化、氮化、锆合金"
+	quest.7C4E0000000000D7.quest_desc: [
+		"热处理炉的烧结池。"
+		"低浓铀 2 加氧 500，出氧化芯块 4。"
+		"换氨出氮化芯块，换锆粉出锆合金。"
+	]
+	quest.7C4E0000000000D8.title: "包壳管"
+	quest.7C4E0000000000D8.quest_subtitle: "Φ8×0.6 的薄壁"
+	quest.7C4E0000000000D8.quest_desc: [
+		"车床，硬质合金刀具池。"
+		"锆锭 1 加冷却液 500，出包壳管 4。"
+		"一根管配八块芯块。"
+	]
+	quest.7C4E0000000000D9.title: "装棒"
+	quest.7C4E0000000000D9.quest_subtitle: "片 1 芯块，片 2 包壳"
+	quest.7C4E0000000000D9.quest_desc: [
+		"装配线的燃料棒池。"
+		"片 1 放芯块 8，片 2 放包壳管 1。"
+		"出燃料棒 1，等于一件 NC 燃料。"
+	]
+	quest.7C4E0000000000DA.title: "研究笔记·热工"
+	quest.7C4E0000000000DA.quest_subtitle: "从燃料走到热量"
+	quest.7C4E0000000000DA.quest_desc: [
+		"材料：精密加工件 1、320 号元件 8。"
+		"另加因科镍块 2、演算数据 24。"
+		"刻完授予 era.nuclear.thermal。热工三台一起开。"
+	]
+	quest.7C4E0000000000DB.title: "固体燃料反应堆"
+	quest.7C4E0000000000DB.quest_subtitle: "一格烧一件燃料"
+	quest.7C4E0000000000DB.quest_desc: [
+		"控制器摆在 3×3×4 的壳上。"
+		"燃料件就是燃料棒，一格烧一件。"
+		"热量走热交换器，蒸汽进涡轮机。"
+	]
+	quest.7C4E0000000000DC.title: "研究笔记·后处理"
+	quest.7C4E0000000000DC.quest_subtitle: "把烧过的拆开"
+	quest.7C4E0000000000DC.quest_desc: [
+		"材料：铅板 12、不锈钢块 4。"
+		"另加精密组件组 2、演算数据 24。"
+		"刻完授予 era.nuclear.reprocess。废料线一起开。"
+	]
+	quest.7C4E0000000000DD.title: "钚与 MOX"
+	quest.7C4E0000000000DD.quest_subtitle: "第二代燃料的起点"
+	quest.7C4E0000000000DD.quest_desc: [
+		"乏低浓燃料 2 加硝酸 1000，出钚 1。"
+		"钚芯块 2 配铀芯块 2，烧出 MOX 4。"
+		"高浓铀走二级级联，八族燃料都回到棒上。"
+	]
+	quest.7C4E0000000000DE.title: "研究笔记·束流"
+	quest.7C4E0000000000DE.quest_subtitle: "原子核的最后一扇门"
+	quest.7C4E0000000000DE.quest_desc: [
+		"材料：铌钛合金 4、钛板 8。"
+		"另加精密加工件 2、演算数据 32。"
+		"刻完授予 era.nuclear.beam。QMD 三台一起开。"
+	]
 }

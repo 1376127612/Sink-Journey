@@ -1,0 +1,22 @@
+{
+  "criticality": 65,
+  "decayFactor": 0.08,
+  "efficiency": 1.35,
+  "heat": 390,
+  "itemIngredient": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:lea_242_ox"
+    }
+  },
+  "itemProduct": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:depleted_lea_242_ox"
+    }
+  },
+  "radiation": 0.00018690104166666668,
+  "selfPriming": false,
+  "time": 189934,
+  "type": "nuclearcraftneohaul:solid_fission_recipe"
+}

@@ -1,0 +1,315 @@
+{
+  "_comment": "深入原子：核电线拆成四段，每段一张笔记、一条阶段锁。燃料 → 热工 → 后处理 → 束流，笔记只能按顺序刻，链条拉长成串。机器配方在 server_scripts/industrial/nuclear.js，燃料表在 data/nuclearcraftneohaul/recipe/solid_fission/。",
+  "page": "nuclear_era",
+  "title_key": "research.page.nuclear_era",
+  "nodes": [
+    {
+      "id": "sink:nuclear_fuel_craft",
+      "kind": "craft",
+      "tier": 2,
+      "era": "end",
+      "rank": 6.0,
+      "requires": {
+        "and": [
+          "sink:gate_dragon"
+        ]
+      },
+      "inputs": {
+        "items": [
+          {
+            "id": "mekanism:raw_uranium",
+            "count": 4
+          },
+          {
+            "id": "industrialupgrade:itemdust/zirconium_dust",
+            "count": 4
+          },
+          {
+            "id": "industrialupgrade:itemplates/lead_plate",
+            "count": 8
+          },
+          {
+            "id": "kubejs:research_data",
+            "count": 16
+          }
+        ],
+        "fluids": [],
+        "energy": 8000,
+        "compute": 2
+      },
+      "duration": 900,
+      "outputs": {
+        "items": [
+          {
+            "id": "kubejs:research_notes_nuclear",
+            "count": 1
+          }
+        ]
+      },
+      "unlock": [
+        "item.research_notes_nuclear"
+      ],
+      "ui": {
+        "x": 0,
+        "y": 1,
+        "doc": "research.nuclear_fuel_craft.desc"
+      },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/nuclear_fuel"
+    },
+    {
+      "id": "sink:nuclear_fuel",
+      "kind": "milestone",
+      "era": "end",
+      "rank": 6.1,
+      "requires": {
+        "and": [
+          "sink:nuclear_fuel_craft"
+        ]
+      },
+      "trigger": {
+        "type": "item_obtain",
+        "item": "kubejs:research_notes_nuclear"
+      },
+      "unlock": [
+        "era.nuclear.fuel"
+      ],
+      "ui": {
+        "x": 0,
+        "y": 0,
+        "doc": "research.nuclear_fuel.desc"
+      }
+    },
+    {
+      "id": "sink:nuclear_thermal_craft",
+      "kind": "craft",
+      "tier": 2,
+      "era": "end",
+      "rank": 6.2,
+      "requires": {
+        "and": [
+          "sink:nuclear_fuel"
+        ]
+      },
+      "inputs": {
+        "items": [
+          {
+            "id": "kubejs:machined_precision_part",
+            "count": 1
+          },
+          {
+            "id": "industrialupgrade:crafting_elements/crafting_320_element",
+            "count": 8
+          },
+          {
+            "id": "industrialupgrade:baseblockalloy/inconel",
+            "count": 2
+          },
+          {
+            "id": "kubejs:research_data",
+            "count": 24
+          }
+        ],
+        "fluids": [],
+        "energy": 10000,
+        "compute": 3
+      },
+      "duration": 1200,
+      "outputs": {
+        "items": [
+          {
+            "id": "kubejs:research_notes_nuclear_thermal",
+            "count": 1
+          }
+        ]
+      },
+      "unlock": [
+        "item.research_notes_nuclear_thermal"
+      ],
+      "ui": {
+        "x": 2,
+        "y": 1,
+        "doc": "research.nuclear_thermal_craft.desc"
+      },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/nuclear_thermal"
+    },
+    {
+      "id": "sink:nuclear_thermal",
+      "kind": "milestone",
+      "era": "end",
+      "rank": 6.3,
+      "requires": {
+        "and": [
+          "sink:nuclear_thermal_craft"
+        ]
+      },
+      "trigger": {
+        "type": "item_obtain",
+        "item": "kubejs:research_notes_nuclear_thermal"
+      },
+      "unlock": [
+        "era.nuclear.thermal"
+      ],
+      "ui": {
+        "x": 2,
+        "y": 0,
+        "doc": "research.nuclear_thermal.desc"
+      }
+    },
+    {
+      "id": "sink:nuclear_reprocess_craft",
+      "kind": "craft",
+      "tier": 3,
+      "era": "end",
+      "rank": 6.4,
+      "requires": {
+        "and": [
+          "sink:nuclear_thermal"
+        ]
+      },
+      "inputs": {
+        "items": [
+          {
+            "id": "industrialupgrade:itemplates/lead_plate",
+            "count": 12
+          },
+          {
+            "id": "industrialupgrade:baseblockalloy/stainless_steel",
+            "count": 4
+          },
+          {
+            "id": "kubejs:precision_component_group",
+            "count": 2
+          },
+          {
+            "id": "kubejs:research_data",
+            "count": 24
+          }
+        ],
+        "fluids": [],
+        "energy": 12000,
+        "compute": 3
+      },
+      "duration": 1500,
+      "outputs": {
+        "items": [
+          {
+            "id": "kubejs:research_notes_nuclear_reprocess",
+            "count": 1
+          }
+        ]
+      },
+      "unlock": [
+        "item.research_notes_nuclear_reprocess"
+      ],
+      "ui": {
+        "x": 4,
+        "y": 1,
+        "doc": "research.nuclear_reprocess_craft.desc"
+      },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/nuclear_reprocess"
+    },
+    {
+      "id": "sink:nuclear_reprocess",
+      "kind": "milestone",
+      "era": "end",
+      "rank": 6.5,
+      "requires": {
+        "and": [
+          "sink:nuclear_reprocess_craft"
+        ]
+      },
+      "trigger": {
+        "type": "item_obtain",
+        "item": "kubejs:research_notes_nuclear_reprocess"
+      },
+      "unlock": [
+        "era.nuclear.reprocess"
+      ],
+      "ui": {
+        "x": 4,
+        "y": 0,
+        "doc": "research.nuclear_reprocess.desc"
+      }
+    },
+    {
+      "id": "sink:nuclear_beam_craft",
+      "kind": "craft",
+      "tier": 3,
+      "era": "end",
+      "rank": 6.6,
+      "requires": {
+        "and": [
+          "sink:nuclear_reprocess"
+        ]
+      },
+      "inputs": {
+        "items": [
+          {
+            "id": "industrialupgrade:baseblockalloy1/niobium_titanium",
+            "count": 4
+          },
+          {
+            "id": "industrialupgrade:itemplates/titanium_plate",
+            "count": 8
+          },
+          {
+            "id": "kubejs:machined_precision_part",
+            "count": 2
+          },
+          {
+            "id": "kubejs:research_data",
+            "count": 32
+          }
+        ],
+        "fluids": [],
+        "energy": 16000,
+        "compute": 4
+      },
+      "duration": 1800,
+      "outputs": {
+        "items": [
+          {
+            "id": "kubejs:research_notes_nuclear_beam",
+            "count": 1
+          }
+        ]
+      },
+      "unlock": [
+        "item.research_notes_nuclear_beam"
+      ],
+      "ui": {
+        "x": 6,
+        "y": 1,
+        "doc": "research.nuclear_beam_craft.desc"
+      },
+      "recipe_pool": "sinkjourney:research_station",
+      "recipe_id": "kubejs:research_station/nuclear_beam"
+    },
+    {
+      "id": "sink:nuclear_beam",
+      "kind": "milestone",
+      "era": "end",
+      "rank": 6.7,
+      "requires": {
+        "and": [
+          "sink:nuclear_beam_craft"
+        ]
+      },
+      "trigger": {
+        "type": "item_obtain",
+        "item": "kubejs:research_notes_nuclear_beam"
+      },
+      "unlock": [
+        "era.nuclear.beam"
+      ],
+      "ui": {
+        "x": 6,
+        "y": 0,
+        "doc": "research.nuclear_beam.desc"
+      }
+    }
+  ]
+}

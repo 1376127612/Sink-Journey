@@ -208,7 +208,9 @@ MMCREvents.startup(event => {
             'sinkjourney:assembly_line_parts_bed',
             'sinkjourney:assembly_line_parts_resin',
             'sinkjourney:assembly_line_parts_agitator',
-            'sinkjourney:assembly_line_parts_lining'
+            'sinkjourney:assembly_line_parts_lining',
+            // 燃料棒装配：片 1 芯块 / 片 2 包壳
+            'sinkjourney:assembly_line_fuel'
         )
         .appearance('sinkjourneycore:reactor_casing_basic')
         .allowModifiers()

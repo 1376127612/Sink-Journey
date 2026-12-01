@@ -6,6 +6,7 @@
     "nodes/era_electric.json",
     "nodes/midgame.json",
     "nodes/ae_era.json",
-    "nodes/assembly_gate.json"
+    "nodes/assembly_gate.json",
+    "nodes/nuclear_era.json"
   ]
 }

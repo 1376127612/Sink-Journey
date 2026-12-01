@@ -238,5 +238,253 @@
 			x: 2.0d
 			y: -12.0d
 		}
+		{
+			dependencies: ["7C4E0000000000C4"]
+			icon: {
+				id: "kubejs:research_notes_nuclear"
+			}
+			id: "7C4E0000000000D1"
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 1L
+					id: "7C4E1C00000000D1"
+					item: { count: 1, id: "kubejs:research_notes_nuclear" }
+					type: "item"
+				}
+			]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D1"]
+			icon: {
+				id: "kubejs:yellowcake"
+			}
+			id: "7C4E0000000000D2"
+			tasks: [
+				{
+					count: 4L
+					id: "7C4E1C00000000D3"
+					item: { count: 1, id: "kubejs:yellowcake" }
+					type: "item"
+				}
+			]
+			x: 10.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D2"]
+			icon: {
+				id: "nuclearcraftneohaul:fluorite_gem"
+			}
+			id: "7C4E0000000000D3"
+			tasks: [
+				{
+					count: 8L
+					id: "7C4E1C00000000D5"
+					item: { count: 1, id: "nuclearcraftneohaul:fluorite_gem" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D3"]
+			icon: {
+				id: "kubejs:yellowcake"
+			}
+			id: "7C4E0000000000D4"
+			tasks: [
+				{
+					count: 2L
+					id: "7C4E1C00000000D7"
+					item: { count: 1, id: "kubejs:yellowcake" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D4"]
+			icon: {
+				id: "kubejs:uranium_low_enriched"
+			}
+			id: "7C4E0000000000D5"
+			tasks: [
+				{
+					count: 4L
+					id: "7C4E1C00000000D9"
+					item: { count: 1, id: "kubejs:uranium_low_enriched" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D5"]
+			icon: {
+				id: "kubejs:machined_precision_part"
+			}
+			id: "7C4E0000000000D6"
+			tasks: [
+				{
+					count: 1L
+					id: "7C4E1C00000000DB"
+					item: { count: 1, id: "kubejs:machined_precision_part" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D6"]
+			icon: {
+				id: "kubejs:pellet_ox"
+			}
+			id: "7C4E0000000000D7"
+			tasks: [
+				{
+					count: 8L
+					id: "7C4E1C00000000DD"
+					item: { count: 1, id: "kubejs:pellet_ox" }
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D7"]
+			icon: {
+				id: "kubejs:cladding_tube"
+			}
+			id: "7C4E0000000000D8"
+			tasks: [
+				{
+					count: 2L
+					id: "7C4E1C00000000DF"
+					item: { count: 1, id: "kubejs:cladding_tube" }
+					type: "item"
+				}
+			]
+			x: 22.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D8"]
+			icon: {
+				id: "kubejs:fuel_rod_ox"
+			}
+			id: "7C4E0000000000D9"
+			tasks: [
+				{
+					count: 4L
+					id: "7C4E1C00000000E1"
+					item: { count: 1, id: "kubejs:fuel_rod_ox" }
+					type: "item"
+				}
+			]
+			x: 22.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7C4E0000000000D9"]
+			icon: {
+				id: "kubejs:research_notes_nuclear_thermal"
+			}
+			id: "7C4E0000000000DA"
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 1L
+					id: "7C4E1C00000000E3"
+					item: { count: 1, id: "kubejs:research_notes_nuclear_thermal" }
+					type: "item"
+				}
+			]
+			x: 20.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7C4E0000000000DA"]
+			icon: {
+				id: "nuclearcraftneohaul:solid_fuel_fission_controller"
+			}
+			id: "7C4E0000000000DB"
+			tasks: [
+				{
+					count: 1L
+					id: "7C4E1C00000000E5"
+					item: { count: 1, id: "nuclearcraftneohaul:solid_fuel_fission_controller" }
+					type: "item"
+				}
+			]
+			x: 18.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7C4E0000000000DB"]
+			icon: {
+				id: "kubejs:research_notes_nuclear_reprocess"
+			}
+			id: "7C4E0000000000DC"
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 1L
+					id: "7C4E1C00000000E7"
+					item: { count: 1, id: "kubejs:research_notes_nuclear_reprocess" }
+					type: "item"
+				}
+			]
+			x: 16.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7C4E0000000000DC"]
+			icon: {
+				id: "kubejs:fuel_rod_mox"
+			}
+			id: "7C4E0000000000DD"
+			tasks: [
+				{
+					count: 2L
+					id: "7C4E1C00000000E9"
+					item: { count: 1, id: "nuclearcraftneohaul:plutonium_239" }
+					type: "item"
+				}
+				{
+					count: 1L
+					id: "7C4E1C00000000EA"
+					item: { count: 1, id: "kubejs:fuel_rod_mox" }
+					type: "item"
+				}
+			]
+			x: 14.0d
+			y: -4.0d
+		}
+		{
+			dependencies: ["7C4E0000000000DD"]
+			icon: {
+				id: "kubejs:research_notes_nuclear_beam"
+			}
+			id: "7C4E0000000000DE"
+			shape: "hexagon"
+			tasks: [
+				{
+					count: 1L
+					id: "7C4E1C00000000EB"
+					item: { count: 1, id: "kubejs:research_notes_nuclear_beam" }
+					type: "item"
+				}
+			]
+			x: 12.0d
+			y: -4.0d
+		}
 	]
 }

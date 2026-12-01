@@ -1,0 +1,22 @@
+{
+  "criticality": 124,
+  "decayFactor": 0.075,
+  "efficiency": 1.2,
+  "heat": 100,
+  "itemIngredient": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:lep_239_ni"
+    }
+  },
+  "itemProduct": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:depleted_lep_239_ni"
+    }
+  },
+  "radiation": 0.00019298020833333332,
+  "selfPriming": false,
+  "time": 300000,
+  "type": "nuclearcraftneohaul:solid_fission_recipe"
+}

@@ -1,0 +1,22 @@
+{
+  "criticality": 45,
+  "decayFactor": 0.085,
+  "efficiency": 1.6,
+  "heat": 642,
+  "itemIngredient": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:hecm_247_ni"
+    }
+  },
+  "itemProduct": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:depleted_hecm_247_ni"
+    }
+  },
+  "radiation": 0.00023861144704861108,
+  "selfPriming": false,
+  "time": 97352,
+  "type": "nuclearcraftneohaul:solid_fission_recipe"
+}

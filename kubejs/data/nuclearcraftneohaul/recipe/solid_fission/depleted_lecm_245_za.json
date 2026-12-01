@@ -1,0 +1,22 @@
+{
+  "criticality": 64,
+  "decayFactor": 0.085,
+  "efficiency": 1.5,
+  "heat": 298,
+  "itemIngredient": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:lecm_245_za"
+    }
+  },
+  "itemProduct": {
+    "count": 1,
+    "ingredient": {
+      "item": "nuclearcraftneohaul:depleted_lecm_245_za"
+    }
+  },
+  "radiation": 8.506955642361112e-05,
+  "selfPriming": false,
+  "time": 223714,
+  "type": "nuclearcraftneohaul:solid_fission_recipe"
+}
