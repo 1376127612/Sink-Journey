@@ -56,37 +56,37 @@ QUESTS = [
       [
           '六档釜的浸出池，240 tick、96 FE/t。',
           '碎铀 2 加硫酸 1000、水 500，出黄饼 2。',
-          '副产尾矿浆 500，接选矿的尾矿池。',
+          '黄饼直接出 Mek 那块，全包通用一个物品。',
       ],
-      'kubejs:yellowcake',
-      [('kubejs:yellowcake', 4)]),
+      'mekanism:yellow_cake_uranium',
+      [('mekanism:yellow_cake_uranium', 4)]),
 
     q('7C4E0000000000D3', '氢氟酸', '萤石换氟',
       [
           '通用反应器的流化床池。',
           '萤石粉 1 加硫酸 1000，出氢氟酸 2000。',
-          '萤石粉认 c:dusts/fluorite 标签。机械动力的也算。',
+          '交一桶 Mek 的氢氟酸，化学罐与流体两头都能装。',
       ],
-      'nuclearcraftneohaul:fluorite_gem',
-      [('nuclearcraftneohaul:fluorite_gem', 8)]),
+      'mekanism:hydrofluoric_acid_bucket',
+      [('mekanism:hydrofluoric_acid_bucket', 1)]),
 
     q('7C4E0000000000D4', '六氟化铀', '气体离心才带得动',
       [
           '还是流化床池，300 tick、192 FE/t。',
           '黄饼 1 加氢氟酸 1000、氟 500，出 UF6 1000。',
-          '氟从电解来，矿石里没有副产。',
+          '交一桶 Mek 的六氟化铀。',
       ],
-      'kubejs:yellowcake',
-      [('kubejs:yellowcake', 2)]),
+      'mekanism:uranium_hexafluoride_bucket',
+      [('mekanism:uranium_hexafluoride_bucket', 1)]),
 
-    q('7C4E0000000000D5', '低浓铀', '3.5% 的铀-235',
+    q('7C4E0000000000D5', '同位素分离', '3.5% 的铀-235',
       [
-          'NC 离心机的气体离心。',
-          'UF6 1000 进，出低浓 120、贫铀 800。',
-          '低浓加氢还原成铀金属，顺带回氢氟酸。',
+          'NC 离心机按 1000 份 UF6 分开两股。',
+          '常规档出铀-235 一块、铀-238 八块。',
+          '高档出铀-235 四块、铀-238 五块。',
       ],
-      'kubejs:uranium_low_enriched',
-      [('kubejs:uranium_low_enriched', 4)]),
+      'nuclearcraftneohaul:uranium_235',
+      [('nuclearcraftneohaul:uranium_235', 2)]),
 
     q('7C4E0000000000D6', '精密加工件', '控制器都吃它',
       [
@@ -100,7 +100,7 @@ QUESTS = [
     q('7C4E0000000000D7', '烧结芯块', '氧化、氮化、锆合金',
       [
           '热处理炉的烧结池。',
-          '低浓铀 2 加氧 500，出氧化芯块 4。',
+          '铀-235 一块配铀-238 八块，加氧 500 出芯块 4。',
           '换氨出氮化芯块，换锆粉出锆合金。',
       ],
       'kubejs:pellet_ox',
@@ -155,7 +155,7 @@ QUESTS = [
       [
           '乏低浓燃料 2 加硝酸 1000，出钚 1。',
           '钚芯块 2 配铀芯块 2，烧出 MOX 4。',
-          '高浓铀走二级级联，八族燃料都回到棒上。',
+          '高浓铀走离心机高档，八族燃料都回到棒上。',
       ],
       'kubejs:fuel_rod_mox',
       [('nuclearcraftneohaul:plutonium_239', 2), ('kubejs:fuel_rod_mox', 1)]),

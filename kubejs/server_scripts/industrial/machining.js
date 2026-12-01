@@ -100,44 +100,6 @@ MMCREvents.server(event => {
         console.warn('[加工] 加工中心结构本次没有重新注册：' + err)
     }
 
-    // ---- 加工中心：一次装夹，把三道工序合成一道（更快，但不省料） ----
-    add('mc/precision_part', 'mc_superalloy', 600, [
-        itemIn('industrialupgrade:baseblockalloy/inconel', 1),
-        fluidIn(COOLANT, 1500),
-        itemOut('kubejs:machined_precision_part', 1),
-        fe(1024)
-    ])
-    add('mc/turbine_blade', 'mc_superalloy', 300, [
-        itemIn('kubejs:blade_hardened', 1),
-        fluidIn(OIL, 600),
-        itemOut('kubejs:turbine_blade', 1),
-        fe(1024)
-    ])
-    add('mc/bearing_set', 'mc_hardened', 220, [
-        itemIn('kubejs:bearing_race_hardened', 4),
-        fluidIn(OIL, 400),
-        itemOut('kubejs:bearing_set', 2),
-        fe(768)
-    ])
-    add('mc/gauge', 'mc_hardened', 200, [
-        itemIn('kubejs:gauge_hardened', 1),
-        fluidIn(OIL, 400),
-        itemOut('kubejs:gauge', 2),
-        fe(768)
-    ])
-    add('mc/shaft', 'mc_hardened', 140, [
-        itemIn('kubejs:shaft_hardened', 1),
-        fluidIn(WATER, 300),
-        itemOut('kubejs:shaft', 1),
-        fe(640)
-    ])
-    add('mc/carbide_gauge', 'mc_carbide', 200, [
-        itemIn('industrialupgrade:crafting_elements/crafting_480_element', 2),
-        fluidIn(WATER, 400),
-        itemOut('kubejs:gauge', 1),
-        fe(896)
-    ])
-
     console.info('[加工] 四台机器结构已注册（车/铣/磨 3×3×4，热处理 3×3×3）')
 })
 
@@ -191,21 +153,61 @@ ServerEvents.recipes(event => {
         }).id('kubejs:machining/' + id)
     }
 
-    const WATER = 'minecraft:water'
+    // 切削 / 磨削液不再直接吃原水：水基乳化液要用软化水配（硬水里的钙镁会把乳化剂打散），
+    // 配法在 server_scripts/industrial/water_treatment.js 的 water/cutting_fluid。
+    const COOLING = 'kubejs:cutting_fluid'
     const OIL = 'industrialupgrade:iufluidindustrialoil'
     const COOLANT = 'industrialupgrade:iufluidcoolant'
+
+    // ---- 加工中心：一次装夹，把三道工序合成一道（更快，但不省料） ----
+    add('mc/precision_part', 'mc_superalloy', 600, [
+        itemIn('industrialupgrade:baseblockalloy/inconel', 1),
+        fluidIn(COOLANT, 1500),
+        itemOut('kubejs:machined_precision_part', 1),
+        fe(1024)
+    ])
+    add('mc/turbine_blade', 'mc_superalloy', 300, [
+        itemIn('kubejs:blade_hardened', 1),
+        fluidIn(OIL, 600),
+        itemOut('kubejs:turbine_blade', 1),
+        fe(1024)
+    ])
+    add('mc/bearing_set', 'mc_hardened', 220, [
+        itemIn('kubejs:bearing_race_hardened', 4),
+        fluidIn(OIL, 400),
+        itemOut('kubejs:bearing_set', 2),
+        fe(768)
+    ])
+    add('mc/gauge', 'mc_hardened', 200, [
+        itemIn('kubejs:gauge_hardened', 1),
+        fluidIn(OIL, 400),
+        itemOut('kubejs:gauge', 2),
+        fe(768)
+    ])
+    add('mc/shaft', 'mc_hardened', 140, [
+        itemIn('kubejs:shaft_hardened', 1),
+        fluidIn(COOLING, 300),
+        itemOut('kubejs:shaft', 1),
+        fe(640)
+    ])
+    add('mc/carbide_gauge', 'mc_carbide', 200, [
+        itemIn('industrialupgrade:crafting_elements/crafting_480_element', 2),
+        fluidIn(COOLING, 400),
+        itemOut('kubejs:gauge', 1),
+        fe(896)
+    ])
 
     // ---- 车床：回转体 ----
     // 硬质合金池：钢、不锈钢、铪/锆（控制棒）、轴承钢
     add('lathe/shaft_blank', 'lathe_carbide', 120, [
         itemIn('industrialupgrade:blockresource/steel_block', 1),
-        fluidIn(WATER, 200),
+        fluidIn(COOLING, 200),
         itemOut('kubejs:shaft_blank', 2),
         fe(128)
     ])
     add('lathe/flange_blank', 'lathe_carbide', 140, [
         itemIn('industrialupgrade:baseblockalloy/stainless_steel', 1),
-        fluidIn(WATER, 200),
+        fluidIn(COOLING, 200),
         itemOut('kubejs:flange_blank', 2),
         fe(128)
     ])
@@ -225,7 +227,7 @@ ServerEvents.recipes(event => {
     // 高速钢池：只吃软的铜铝（硬的啃不动）
     add('lathe/bronze_fitting', 'lathe_hss', 100, [
         itemIn('industrialupgrade:blockresource/bronze_block', 1),
-        fluidIn(WATER, 150),
+        fluidIn(COOLING, 150),
         itemOut('kubejs:flange_blank', 2),
         fe(96)
     ])
@@ -233,7 +235,7 @@ ServerEvents.recipes(event => {
     // ---- 铣床：平面、型腔、型面 ----
     add('mill/housing_blank', 'mill_hss', 160, [
         tagIn('c:plates/steel', 4),
-        fluidIn(WATER, 200),
+        fluidIn(COOLING, 200),
         itemOut('kubejs:housing_blank', 1),
         fe(192)
     ])
@@ -301,13 +303,13 @@ ServerEvents.recipes(event => {
     // 白刚玉：磨钢轴与导轨
     add('grind/shaft', 'grind_corundum', 240, [
         itemIn('kubejs:shaft_hardened', 1),
-        fluidIn(WATER, 300),
+        fluidIn(COOLING, 300),
         itemOut('kubejs:shaft', 1),
         fe(256)
     ])
     add('grind/guide_rail', 'grind_corundum', 300, [
         itemIn('kubejs:rail_hardened', 1),
-        fluidIn(WATER, 300),
+        fluidIn(COOLING, 300),
         itemOut('kubejs:guide_rail', 1),
         fe(256)
     ])
@@ -339,7 +341,7 @@ ServerEvents.recipes(event => {
     // 金刚石：磨硬质合金（碳化钨量规块）；金刚石不能碰钢
     add('grind/carbide_gauge', 'grind_diamond', 360, [
         itemIn('industrialupgrade:crafting_elements/crafting_480_element', 2),
-        fluidIn(WATER, 400),
+        fluidIn(COOLING, 400),
         itemOut('kubejs:gauge', 1),
         fe(384)
     ])

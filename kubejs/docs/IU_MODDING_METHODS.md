@@ -227,6 +227,30 @@ ServerEvents.loaded(event => {
 /kubejs_iu dump              # 全量写日志
 ```
 
+#### B2.1 按「输入标签」筛条目（桥做不到时直接读公开字段）
+
+桥的 `removeByInput` 只按具体物品匹配，遇到 IU 自己用标签注册的条目（`c:raw_materials/Iron` 一类）
+就得一种金属挑一个代表物品，漏一个就漏一条。要按标签整批筛，绕开桥直接读 `RecipesCore` 的公开字段：
+
+```js
+ServerEvents.loaded(event => {
+    const core = Java.loadClass('com.denfop.api.Recipes').recipes   // = RecipesCore
+    const list = core.map_recipes.get('smeltery')                   // List<BaseMachineRecipe>
+    for (var i = list.size() - 1; i >= 0; i--) {
+        var recipe = list.get(i)
+        var head = recipe.input.getInputs().get(0)                  // IInputItemStack
+        if (!head.hasTag()) continue
+        if (head.getTag().location().toString().startsWith('c:raw_materials/')) list.remove(recipe)
+    }
+})
+```
+
+用到的都是 public：`RecipesCore.map_recipes`、`BaseMachineRecipe.input`（`IInput`）、
+`IInput.getInputs()`、`IInputItemStack.hasTag()` / `getTag().location()`。
+现成例子是 `server_scripts/bans/ore_melt_bypass.js`（冶炼厂粗矿熔化整批摘除）。
+机器取配方时只遍历 `map_recipes.get(池名)`，所以从这张表里 remove 就是真的删掉；
+删完用 `/kubejs_iu recipes smeltery` 对条数。
+
 ### B3 标签驱动的"自动配方" —— 最省事的一种
 
 IU 大量机器配方根本不是手写的，而是**按标签前缀 × 金属名单循环生成**。

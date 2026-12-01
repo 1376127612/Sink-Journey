@@ -4,6 +4,7 @@
 // 设计说明：kubejs/docs/NUCLEAR_LINE.md §6.1（P6）
 //
 //   ① 浸出   六档釜 · 浸出池     碎铀 2 + 硫酸 1000 + 水 500 → 黄饼 2 + 尾矿浆 500
+//             （黄饼直接出 Mek 的 mekanism:yellow_cake_uranium，不另造物品）
 //   ② 制 HF  通用反应器 · 流化床  萤石粉 1 + 硫酸 1000        → 氢氟酸 2000
 //   ③ 氟化   通用反应器 · 流化床  黄饼 1 + 氢氟酸 1000 + 氟 500 → UF6 1000
 //   ④ 浓缩   NC 离心机            由 data/nuclearcraftneohaul/recipe/centrifuge/uf6_enrich.json 定义
@@ -41,7 +42,7 @@ ServerEvents.recipes(event => {
         itemIn('industrialupgrade:crushed/uranium', 2),
         fluidIn(SULFURIC, 1000),
         fluidIn('minecraft:water', 500),
-        itemOut('kubejs:yellowcake', 2),
+        itemOut('mekanism:yellow_cake_uranium', 2),
         fluidOut(TAILINGS, 500),
         fe(96)
     ])
@@ -50,54 +51,43 @@ ServerEvents.recipes(event => {
     add('hydrofluoric_acid', 'reactor_fluidized', 200, [
         tagIn('c:dusts/fluorite', 1),
         fluidIn(SULFURIC, 1000),
-        fluidOut('kubejs:hydrofluoric_acid', 2000),
+        fluidOut('mekanism:hydrofluoric_acid', 2000),
         fe(128)
     ])
 
     // ③ 氟化：U3O8 → UF6，氟过量推动反应
     add('uf6_from_yellowcake', 'reactor_fluidized', 300, [
-        itemIn('kubejs:yellowcake', 1),
-        fluidIn('kubejs:hydrofluoric_acid', 1000),
+        itemIn('mekanism:yellow_cake_uranium', 1),
+        fluidIn('mekanism:hydrofluoric_acid', 1000),
         fluidIn(FLUORINE, 500),
-        fluidOut('kubejs:uf6', 1000),
+        fluidOut('mekanism:uranium_hexafluoride', 1000),
         fe(192)
     ])
 
     // ⑤ 还原：UF6 + H2 → U + 6HF（这里只记 2 份金属 + 回氢氟酸）
-    add('reduce_low_enriched', 'reactor_fluidized', 260, [
-        fluidIn('kubejs:uf6_le', 1000),
-        fluidIn(HYDROGEN, 1500),
-        itemOut('kubejs:uranium_low_enriched', 2),
-        fluidOut('kubejs:hydrofluoric_acid', 1200),
-        fe(160)
-    ])
-
+    
 
     // ⑤b 二级级联：低浓 → 高浓（20%+），再还原成高浓铀金属
-    add('reduce_high_enriched', 'reactor_fluidized', 300, [
-        fluidIn('kubejs:uf6_he', 1000),
-        fluidIn(HYDROGEN, 1500),
-        itemOut('kubejs:uranium_high_enriched', 1),
-        fluidOut('kubejs:hydrofluoric_acid', 1200),
-        fe(224)
-    ])
-
+    
     // ---- 芯块：氧化 / 氮化 / 合金，三步都在热处理炉的烧结池 ----
     // 现实里是"制粉 → 压制 → 烧结"，这里把制粉并进反应物（氧 / 氨 / 锆粉）。
     add('sinter_pellet_ox', 'ht_sinter', 600, [
-        itemIn('kubejs:uranium_low_enriched', 2),
+        itemIn('nuclearcraftneohaul:uranium_235', 1),
+        itemIn('nuclearcraftneohaul:uranium_238', 8),
         fluidIn('industrialupgrade:iufluidoxygen', 500),
         itemOut('kubejs:pellet_ox', 4),
         fe(640)
     ])
     add('sinter_pellet_ni', 'ht_sinter', 600, [
-        itemIn('kubejs:uranium_low_enriched', 2),
+        itemIn('nuclearcraftneohaul:uranium_235', 1),
+        itemIn('nuclearcraftneohaul:uranium_238', 8),
         fluidIn('industrialupgrade:iufluidnitrogenhydride', 500),
         itemOut('kubejs:pellet_ni', 4),
         fe(640)
     ])
     add('cast_pellet_za', 'ht_sinter', 480, [
-        itemIn('kubejs:uranium_low_enriched', 2),
+        itemIn('nuclearcraftneohaul:uranium_235', 1),
+        itemIn('nuclearcraftneohaul:uranium_238', 8),
         itemIn('industrialupgrade:itemdust/zirconium_dust', 1),
         itemOut('kubejs:pellet_za', 4),
         fe(512)
@@ -129,18 +119,6 @@ ServerEvents.recipes(event => {
     rod('ox', 'kubejs:pellet_ox', 'kubejs:fuel_rod_ox')
     rod('ni', 'kubejs:pellet_ni', 'kubejs:fuel_rod_ni')
     rod('za', 'kubejs:pellet_za', 'kubejs:fuel_rod_za')
-
-    // ---- NC 燃料件：低浓铀那一族改吃自己的燃料棒，其余仍走 NC 默认（等各自的同位素链） ----
-    const FUELS = [
-        ['leu_235_ox', 'kubejs:fuel_rod_ox'],
-        ['leu_235_ni', 'kubejs:fuel_rod_ni'],
-        ['leu_235_za', 'kubejs:fuel_rod_za']
-    ]
-    for (const [fuel, rodItem] of FUELS) {
-        event.remove({ output: 'nuclearcraftneohaul:' + fuel })
-        event.shaped(Item.of('nuclearcraftneohaul:' + fuel, 1), ['R'], { R: rodItem })
-            .id('kubejs:nuclear_fuel/item_' + fuel)
-    }
 
 
     // ================= 钍基链（P6c） =================
@@ -190,20 +168,6 @@ ServerEvents.recipes(event => {
     ])
     rod('u233', 'kubejs:pellet_u233', 'kubejs:fuel_rod_u233')
 
-    // 钍基与 U-233 两族的燃料件换成本包的棒（原配方删掉）
-    const TH_FUELS = [
-        ['tbu_ox', 'kubejs:fuel_rod_th'],
-        ['tbu_ni', 'kubejs:fuel_rod_th'],
-        ['tbu_za', 'kubejs:fuel_rod_th'],
-        ['leu_233_ox', 'kubejs:fuel_rod_u233'],
-        ['leu_233_ni', 'kubejs:fuel_rod_u233'],
-        ['leu_233_za', 'kubejs:fuel_rod_u233']
-    ]
-    for (const [fuel, rodItem] of TH_FUELS) {
-        event.remove({ output: 'nuclearcraftneohaul:' + fuel })
-        event.shaped(Item.of('nuclearcraftneohaul:' + fuel, 1), ['R'], { R: rodItem })
-            .id('kubejs:nuclear_fuel/item_' + fuel)
-    }
 
 
     // ================= 第二代：钚与 MOX（P6d） =================
@@ -217,7 +181,8 @@ ServerEvents.recipes(event => {
     ])
 
     add('sinter_pellet_heu', 'ht_sinter', 600, [
-        itemIn('kubejs:uranium_high_enriched', 2),
+        itemIn('nuclearcraftneohaul:uranium_235', 4),
+        itemIn('nuclearcraftneohaul:uranium_238', 1),
         fluidIn('industrialupgrade:iufluidoxygen', 300),
         itemOut('kubejs:pellet_heu', 4),
         fe(640)
@@ -240,8 +205,14 @@ ServerEvents.recipes(event => {
     rod('pu', 'kubejs:pellet_pu', 'kubejs:fuel_rod_pu')
     rod('mox', 'kubejs:pellet_mox', 'kubejs:fuel_rod_mox')
 
-    // 第二代八族：高浓铀、钚、MOX
-    const GEN2 = [
+    // ================= 旧燃料：配方全部收掉 =================
+    // 十一族 × 五种形态。除了能进固体堆的 ox / ni / za，NC 还有裸金属与碳化物（_c）
+    // 两套直接从同位素配出来的配方——它们不进堆，但 JEI 里照样能合，
+    // 看着就像"旧燃料还能直接做"，所以按 output 与 recipe id 一起删。
+    const FUEL_FAMILIES = [
+        ['leu_235', 'kubejs:fuel_rod_ox'],
+        ['tbu', 'kubejs:fuel_rod_th'],
+        ['leu_233', 'kubejs:fuel_rod_u233'],
         ['heu_235', 'kubejs:fuel_rod_heu'],
         ['heu_233', 'kubejs:fuel_rod_u233'],
         ['lep_239', 'kubejs:fuel_rod_pu'],
@@ -251,15 +222,23 @@ ServerEvents.recipes(event => {
         ['mix_239', 'kubejs:fuel_rod_mox'],
         ['mix_241', 'kubejs:fuel_rod_mox']
     ]
-    const FORMS = ['ox', 'ni', 'za']
-    for (const [family, rodItem] of GEN2) {
-        for (const form of FORMS) {
-            var fuelId = family + '_' + form
+    // 全部形态都要收配方
+    const FUEL_FORMS_ALL = ['', '_c', '_ox', '_ni', '_za']
+    // 只有这三种进固体堆，所以只给这三种做棒 → 燃料件
+    const FUEL_FORMS_BURN = ['_ox', '_ni', '_za']
+
+    for (const [family, rodItem] of FUEL_FAMILIES) {
+        for (const form of FUEL_FORMS_ALL) {
+            var fuelId = family + form
+            event.remove({ id: 'minecraft:' + fuelId })
             event.remove({ output: 'nuclearcraftneohaul:' + fuelId })
-            event.shaped(Item.of('nuclearcraftneohaul:' + fuelId, 1), ['R'], { R: rodItem })
-                .id('kubejs:nuclear_fuel/item_' + fuelId)
+        }
+        for (const form of FUEL_FORMS_BURN) {
+            var rodId = family + form
+            event.shaped(Item.of('nuclearcraftneohaul:' + rodId, 1), ['R'], { R: rodItem })
+                .id('kubejs:nuclear_fuel/item_' + rodId)
         }
     }
 
-    console.info('[核电] 燃料线配方已注册：浸出 / 制 HF / 氟化 / 还原 / 二级级联 / 芯块 / 包壳 / 燃料棒（低浓 / 钍基 / U-233 / 高浓 / 钚 / MOX 共五类棒、十一族已接）')
+    console.info('[核电] 燃料线配方已注册：浸出 / 制 HF / 氟化 / 还原 / 二级级联 / 芯块 / 包壳 / 燃料棒（低浓 / 钍基 / U-233 / 高浓 / 钚 / MOX 共五类棒、十一族已接）；Mek 线：fissile fuel 结晶成铀-235')
 })

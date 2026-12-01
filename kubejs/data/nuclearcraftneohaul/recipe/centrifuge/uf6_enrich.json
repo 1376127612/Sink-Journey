@@ -3,18 +3,12 @@
   "fluidIngredients": [
     {
       "amount": 1000,
-      "ingredient": { "fluid": "kubejs:uf6" }
+      "ingredient": { "fluid": "mekanism:uranium_hexafluoride" }
     }
   ],
-  "fluidProducts": [
-    {
-      "amount": 120,
-      "ingredient": { "fluid": "kubejs:uf6_le" }
-    },
-    {
-      "amount": 800,
-      "ingredient": { "fluid": "kubejs:uf6_du" }
-    }
+  "itemProducts": [
+    { "count": 1, "ingredient": { "item": "nuclearcraftneohaul:uranium_235" } },
+    { "count": 8, "ingredient": { "item": "nuclearcraftneohaul:uranium_238" } }
   ],
   "powerModifier": 2.0,
   "radiation": 0.0002,

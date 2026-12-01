@@ -313,6 +313,22 @@ recipe('kubejs:ore_line/flotation/copper', 160, [
 | 硅线 | 电解副产氯 → HCl → 三氯氢硅 |
 | 稀土 / 铂族 | 只接载体（浸渣、阳极泥） |
 | 研究 / AStages | 每一级一个 stage：`era.ore.r1` … `era.ore.r6`，按级解锁 |
+| 四台熔炼机（2026-12-01） | 矿石/粗矿/粗矿块/碎矿/净碎矿**不能**直接熔成熔体，见 §7.1 |
+
+### 7.1 熔炼机只吃锭和粉（`bans/ore_melt_bypass.js`）
+
+选矿线的意义在于"每多一道工序多一份收率"，所以熔炼机不能把矿石一步变成熔体——
+那等于把 R1→R6 全跳过，只剩铸锭。四台机器同时封：
+
+| 机器 | 配方来源 | 删法 |
+| --- | --- | --- |
+| 匠魂 冶炼炉 / 焦黑炉 | `tconstruct:ore_melting` 整型 155 条 + 5 条 `tconstruct:melting`（粗矿、粗矿粒） | `event.remove`（类型 + id） |
+| 余烬 熔炼炉 | `embers:melting` 的 `ores/` `raw_materials/` `storage_blocks/raw_*` 三组 42 条 | `event.remove`（id 逐条，14 对 × 3） |
+| 核科技 熔炼炉 | `nuclearcraftneohaul:melter_recipe` 的 `*_from_ore` / `_from_raw` / `_from_raw_block` 102 条 | `event.remove`（id 逐条，34 种 × 3） |
+| IU 冶炼厂 | `'smeltery'` 池里 `c:raw_materials/*` 的 Java 静态注册条目 | `ServerEvents.loaded` 里摘 `RecipesCore.map_recipes`（IU 没有 JSON，见 `IU_MODDING_METHODS.md` §4.5） |
+
+保留的：锭 / 粒 / 块 / 板 / 齿轮 / 粉 → 熔体。粉是选矿线 R3 的出口形态，熔粉不省工序；
+回炉重铸、余烬压板、齿轮压印这些既有配方全部不受影响。
 
 ---
 

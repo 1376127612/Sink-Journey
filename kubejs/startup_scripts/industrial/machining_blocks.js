@@ -13,14 +13,13 @@
 StartupEvents.registry('block', event => {
     const addPart = (id, name, tooltip) => {
         event.create(id)
-            .displayName(name)
             .soundType('metal')
             .hardness(3.5)
             .resistance(6.0)
             .requiresTool()
             .tag('minecraft:mineable/pickaxe')
             .item(item => {
-                item.displayName(name)
+
                 item.tooltip(tooltip)
             })
             .texture('kubejs:block/machining/' + id)

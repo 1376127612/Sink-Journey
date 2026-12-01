@@ -13,6 +13,10 @@ RecipeViewerEvents.addInformation('item', event => {
         ])
     }
 
+    event.add('mmcr:wafer_dicer_controller', [
+        Text.translatable('jei.kubejs.wafer_dicer.info')
+    ])
+
     event.add('kubejs:photoresist', [
         Text.translatable('jei.kubejs.photoresist.info')
     ])

@@ -1,0 +1,7 @@
+{
+  "replace": true,
+  "values": [
+    "mekanism:ingot_uranium",
+    "nuclearcraftneohaul:uranium_ingot"
+  ]
+}

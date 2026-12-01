@@ -190,6 +190,10 @@ nuclearcraftneohaul:electrolyzer_controller     内部至少三层（阴极层 /
 | | 精制盐水 | `kubejs:brine` | 0.85 | 膜法氯碱 |
 | | 盐酸 | `qmd:hydrochloric_acid` | 0.80 | 氯化物体系 |
 
+> **精制盐水必须用去离子水配**（`server_scripts/industrial/electrolysis.js` 的 `chloralkali/brine`）：
+> 钙镁进了离子膜就在膜面和阴极结垢，槽电压一路上升。现实里盐水精制段用的也是去离子水或冷凝水。
+> 去离子水从混床或 RO+EDI 来，见 `docs/WATER_TREATMENT.md`。
+
 ### 3.2.1 外壳档位（第三层：机器本身的升级）
 
 核电工艺的池壁必须是"机架部件"方块，原版只有铜壳一档（`machine_casing`）。

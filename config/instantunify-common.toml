@@ -157,6 +157,8 @@ whitelist = [
 	"forge:ingots/titanium",
 	"c:ingots/tungsten",
 	"forge:ingots/tungsten",
+	"c:ingots/uranium",
+	"forge:ingots/uranium",
 	"c:ingots/yttrium",
 	"forge:ingots/yttrium",
 	"c:ingots/zinc",
@@ -298,7 +300,9 @@ preferredMods = [
 	"roots",
 	"projectred_core",
 	"neovitae",
-	"qmd"
+	"qmd",
+	"tconstruct",
+	"thaumaturge"
 ]
 #Blacklisted Mods: their items are never replaced and never used as a target
 blacklistMods = [

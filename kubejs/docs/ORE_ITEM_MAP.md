@@ -1,9 +1,9 @@
 # 矿物 → 物品对照表（Sink Journey）
 
 > 本文按**材料**列出整合包里每一种矿及其加工形态，标出统一后的 canonical 物品。
-> 数据来源：`unify-tags.json`（155 个候选 tag）、`config/almostunified/unification/materials.json`、
+> 数据来源：`unify-tags.json`（164 个候选 tag）、`config/almostunified/unification/materials.json`、
 > `config/instantunify-common.toml`，以及 `mods/*.jar` 内的 `data/*/tags/item/*`。
-> 最后核对：2026-11-26。本文档由 `unify-tags.json` 与 `mods/*.jar` 内的 tag 扫描生成；改配置后需同步更新本文档。
+> 最后核对：2026-12-01。本文档由 `unify-tags.json` 与 `mods/*.jar` 内的 tag 扫描生成；改配置后需同步更新本文档。
 >
 > **统一优先级**：`industrialupgrade`（IU）> `create` > `minecraft` / `kubejs` > 其他模组。
 > IU 有该形态时一律统一到 IU；IU 没有该形态时才落到 Create，再往后才是原版和其他模组。
@@ -29,9 +29,9 @@
 
 | 项目 | 数量 |
 | --- | --- |
-| 候选 tag（同 tag ≥2 个模组物品） | 155 |
-| 已统一 | 132 |
-| 不统一 | 23 |
+| 候选 tag（同 tag ≥2 个模组物品） | 164 |
+| 已统一 | 133 |
+| 不统一 | 31 |
 | `c:ores/*` 材料 | 113（铝的 `aluminum` / `aluminium` 分开计） |
 | 其中多模组矿石 | 15（矿石方块全部不统一，产物照常统一） |
 | 其中单模组矿石 | 98（矿石无需统一） |
@@ -263,7 +263,7 @@
 | --- | --- | --- | --- | --- |
 | 原矿 | `c:raw_materials/uranium` | **`mekanism:raw_uranium`** | `nuclearcraftneohaul:uranium_raw` | ✅ 统一 |
 | 碎矿 | `c:crushed/uranium` | `industrialupgrade:crushed/uranium` | — | 唯一 |
-| 锭 | `c:ingots/uranium` | — | `industrialupgrade:itemiucrafring/itemuraningot`、`mekanism:ingot_uranium`、`nuclearcraftneohaul:uranium_ingot` | ❌ 不统一 |
+| 锭 | `c:ingots/uranium` | **`mekanism:ingot_uranium`** | `nuclearcraftneohaul:uranium_ingot` | ✅ 统一 |
 | 粒 | `c:nuggets/uranium` | **`mekanism:nugget_uranium`** | `nuclearcraftneohaul:uranium_nugget` | ✅ 统一 |
 | 粉 | `c:dusts/uranium` | **`mekanism:dust_uranium`** | `nuclearcraftneohaul:uranium_dust` | ✅ 统一 |
 | 块 | `c:storage_blocks/uranium` | **`industrialupgrade:blockresource/uranium_block`** | `mekanism:block_uranium`、`nuclearcraftneohaul:fertile_isotope_uranium_block`、`nuclearcraftneohaul:uranium_block` | ✅ 统一 |
@@ -273,7 +273,10 @@
 >
 > 注：`c:storage_blocks/uranium` 里的 `nuclearcraftneohaul:fertile_isotope_uranium_block` 在 AU 的 `ignored_items` 中，不会被替换——它是 NC 的增殖同位素块，不是普通铀块。
 >
-> 注：`c:ingots/uranium` 不统一：IU 的 `itemiucrafring/itemuraningot` 是特殊进度物品，不能当普通锭。
+> 注：`c:ingots/uranium` 里原本还挂着 IU 的 `itemiucrafring/itemuraningot`（IU 装配链的铀锭，`c:ingots/uranium` 和 `c:ingots` 都由它自己声明）。
+> 因为 AU 与 InstantUnify 的优先级让 IU 物品永远当归一目标，它的存在会把整条 tag 变成「IU 装配链物品」，
+> 所以之前只能整条跳过。现在用 `kubejs/data/c/tags/item/ingots/uranium.json`（`replace: true`）把它从 tag 摘掉，
+> tag 只剩通用机械和核科技的铀锭，统一到 `mekanism:ingot_uranium`；IU 自己的铀块 → 9 铀锭 → 装配配方这条链不受影响。
 
 ### 1.9 **锌** zinc
 
@@ -609,7 +612,11 @@
 |  | 宝石 | `c:gems/energized_fluix_crystal` | — | `ae2cs:purified_energized_fluix_crystal`、`neoecoae:energized_fluix_crystal` | ❌ 不统一 |
 | **超载水晶** overload_crystal | 宝石 | `c:gems/overload_crystal` | — | `ae2cs:purified_overload_crystal`、`ae2lt:overload_crystal` | ❌ 不统一 |
 
-## 4. 不统一清单（23 个 tag）
+## 4. 不统一清单
+
+> 当前共 31 个 tag 不统一：下面是此前逐条确认过的 22 个；另有 9 个本次扫描新出现、尚未审查的 tag
+> （`c:ingots/brass`、`c:nuggets/brass`、`c:plates/brass`、`c:storage_blocks/brass`、`c:nuggets/cobalt`、
+> `c:raw_materials/cobalt`、`c:storage_blocks/raw_cobalt`、`c:ores/cobalt`、`c:gems/quartz`）先按「不统一」占位。
 
 | tag | 物品 | 原因 |
 | --- | --- | --- |
@@ -618,7 +625,6 @@
 | `c:gems/energized_fluix_crystal` | `ae2cs:purified_energized_fluix_crystal`<br>`neoecoae:energized_fluix_crystal` | 同上，两个模组的充能福鲁伊克斯水晶不是同一个东西 |
 | `c:gems/overload_crystal` | `ae2cs:purified_overload_crystal`<br>`ae2lt:overload_crystal` | ae2cs 的 purified_overload_crystal 与 ae2lt 的 overload_crystal 进度不同 |
 | `c:ingots/lithium` | `industrialupgrade:crafting_elements/crafting_447_element`<br>`nuclearcraftneohaul:lithium_ingot` | IndustrialUpgrade 的 crafting_elements/crafting_447_element 是特殊进度物品，不是普通锭 |
-| `c:ingots/uranium` | `industrialupgrade:itemiucrafring/itemuraningot`<br>`mekanism:ingot_uranium`<br>`nuclearcraftneohaul:uranium_ingot` | IndustrialUpgrade 的 itemiucrafring/itemuraningot 是特殊进度物品，不是普通锭 |
 | `c:ores/boron` | `industrialupgrade:asteroidore/asteroid_boron_ore`<br>`industrialupgrade:blockspace3/pluto_boron`<br>`nuclearcraftneohaul:boron_deepslate_ore`<br>`nuclearcraftneohaul:boron_ore` | IndustrialUpgrade 只有太空硼矿，没有主世界硼矿；统一会把太空矿变成主世界矿 |
 | `c:ores/copper` | `industrialupgrade:asteroidore/asteroid_copper_ore`<br>`industrialupgrade:blockspace/ceres_copper_ore`<br>`minecraft:copper_ore`<br>`minecraft:deepslate_copper_ore` | IndustrialUpgrade 只有小行星/行星铜矿，没有主世界铜矿；统一会把太空矿变成主世界铜矿 |
 | `c:ores/gold` | `industrialupgrade:asteroidore1/asteroid_gold_ore`<br>`industrialupgrade:blockspace2/makemake_gold`<br>`minecraft:deepslate_gold_ore`<br>`minecraft:gold_ore`<br>`minecraft:nether_gold_ore` | IndustrialUpgrade 只有小行星/行星金矿，没有主世界金矿；统一会把太空矿变成主世界金矿 |

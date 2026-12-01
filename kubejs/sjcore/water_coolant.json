@@ -1,0 +1,4 @@
+{
+  "_comment": "冷却剂这一池【不能打补丁】，本文件因此留空。原因写在下面，别再往这里加 remove/add。 IU 的 JEI 插件 SingleFluidAdapterHandler.initRecipes() 是按【下标】把两个池子拼起来的：它用物品池（map_recipes）的长度做循环上界，再用同一个下标去取流体池（map_recipes_fluid）的第 i 条，最后用物品池那条的物品/进液 + 流体池那条的产物拼成一条 JEI 配方。所以任何一次 remove/add 只要让两个池子的条目顺序错开，JEI 里就会拿 A 配方的青金石去配 B 配方的产物——冷却剂搜出来变成「混凝土泡沫粉 + 水 → 冷却剂」，青金石搜出来变成「青金石 + 蒸馏水 → 构造泡沫」；两个池子长度不相等时直接 ArrayIndexOutOfBounds，整类配方一条都不显示。冷却剂原本的配方是「青金石 ×16 + 蒸馏水 4000 mB → 冷却剂 1000 mB」（BlockEntitySingleFluidAdapter.init() 里写死），蒸馏水来自太阳能蒸馏器；要让它吃水厂的水，正确做法是在水厂里补一段蒸馏（RO 产水 → 蒸馏水）再喂进去，而不是改这池配方。",
+  "patches": []
+}

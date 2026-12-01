@@ -21,7 +21,9 @@
     "roots",
     "projectred_core",
     "neovitae",
-    "qmd"
+    "qmd",
+    "tconstruct",
+    "thaumaturge"
   ],
   "priority_overrides": {},
   "stone_variants": [
@@ -109,6 +111,7 @@
     "c:ingots/tin",
     "c:ingots/titanium",
     "c:ingots/tungsten",
+    "c:ingots/uranium",
     "c:ingots/yttrium",
     "c:ingots/zinc",
     "c:ingots/zirconium",

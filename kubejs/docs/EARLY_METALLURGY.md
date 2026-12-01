@@ -190,6 +190,7 @@ industrialupgrade:crushed/<metal>
 | 炭炉 recipe pool | 银/金 nugget×7、琥珀金合金 |
 | 土高炉 recipe pool | 碎铁×2 + 方解石×1 + 煤×2 → 铁锭×2（1400t） |
 | 原版熔炉/高炉 | 铁相关直烧全部 remove（ore / raw / dust / crushed / purifiedcrushed） |
+| 四台熔炼机 | 矿石/粗矿/粗矿块/碎矿/净碎矿 → 熔体全部删（`bans/ore_melt_bypass.js`，见 `ORE_UNIVERSAL_LINE.md` §7.1） |
 | 合成 | 炭炉本体：minecraft:bricks ×7 + 黏土球 ×2 + 煤/木炭 tag；土高炉本体：泥砖 ×6 + 琥珀金锭 ×2 + 黏土球 |
 
 **不需要做的（v2 决定）：** 自建碎矿/精矿物品（用 IU）、陶坩埚（柴堆+炭炉已覆盖）、

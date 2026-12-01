@@ -78,7 +78,10 @@ kubejs/data/oei/replacements/<任意名字>.json
 1. **一次只修一个物品**，规则文件按用途拆开（例如 `plates.json`、`ae2_crystals.json`），
    出问题容易定位，也方便回滚。
 2. 不动进度物品：`c:gems/energized_*`、`c:gems/overload_crystal`、
-   `c:ingots/lithium`、`c:ingots/uranium`、`c:ores/*` 这些保持各自独立。
+   `c:ingots/lithium`、`c:ores/*` 这些保持各自独立。
+   如果某个进度物品把整条 tag 拖住（例如 `c:ingots/uranium` 里 IU 装配链的铀锭），
+   不要在 OneEnough 里逐个替换：在 `kubejs/data/c/tags/item/<kind>/<material>.json`
+   写 `replace: true` 把它从 tag 里摘掉，再回 `unify-tags.json` 打开这条 tag。
 3. 改完执行 `/reload`（或完全重启）验证；AU 的 tag 统一仍然只在启动时生效，
    所以新增 tag 白名单必须重启。
 4. 精修规则只补 AU / InstantUnify 的漏，不替代它们；如果发现某个 tag 整体都该统一，

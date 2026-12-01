@@ -1,28 +1,31 @@
 // ============================================================
-// 光刻机（MMCR）—— 机器注册（startup）
+// 光刻线（MMCR）—— 机器注册（startup）
 // ------------------------------------------------------------
-// 四台单腔机器，共用一个 3x3x3 结构模板，只有光源世代、外壳外观和配方池不同：
-//   Mk.I   g 线 436 nm / NA 0.28   印 1.5 µm、800 nm
-//   Mk.II  i 线 365 nm / NA 0.55   加 350 nm
-//   Mk.III KrF  248 nm / NA 0.70   加 180 nm
-//   Mk.IV  ArF  193 nm / NA 1.35   加 90 nm、28 nm（双重曝光）
-// 另有一台晶圆切割机 wafer_dicer：吃曝光晶圆 + 规格单，切出分级裸片。
+// 四台光刻机按 IU 自己的四档机器走，和化学反应釜 / 塔器同一套口径：
+//
+//   机器                IU 档   时代            光源              机台外观
+//   sinkjourney:litho_mk1  基础   L1 基础电力     g 线 436 nm      基础机身
+//   sinkjourney:litho_mk2  改良   L2 改良电力     i 线 365 nm      改良机身
+//   sinkjourney:litho_mk3  高级   L3 高级电力     KrF 248 nm       因科镍外壳
+//   sinkjourney:litho_mk4  完美   L4 完美 / 光子  ArF 浸没 193 nm  雷内外壳
+//
+// 另有一台晶圆切割机 wafer_dicer：吃曝光晶圆 + 规格单，切出 IU 的 QFP / SOIC 芯片件。
 //
 // 能印多细由 λ/NA 算，配方表见 server_scripts/silicon/litho_recipes.js；
-// 结构见 server_scripts/silicon/litho_structure.js；
+// 结构（机壳 / 分级仓 / 能量仓）见 server_scripts/silicon/litho_structure.js；
 // 数值口径：tools/gen_chip_overhaul.py。
 // ============================================================
 
 MMCREvents.startup(event => {
-    const TIERS = [
-        ['wafer_dicer', 'minecraft:stonecutter'],
-        ['litho_mk1', 'minecraft:iron_block'],
-        ['litho_mk2', 'minecraft:copper_block'],
-        ['litho_mk3', 'minecraft:gold_block'],
-        ['litho_mk4', 'minecraft:diamond_block']
+    const MACHINES = [
+        ['wafer_dicer', 'industrialupgrade:blockresource/steel_block'],
+        ['litho_mk1', 'industrialupgrade:blockresource/machine'],
+        ['litho_mk2', 'industrialupgrade:blockresource/advanced_machine'],
+        ['litho_mk3', 'industrialupgrade:baseblockalloy/inconel'],
+        ['litho_mk4', 'industrialupgrade:baseblockalloy1/superalloy_rene']
     ]
 
-    for (const [id, skin] of TIERS) {
+    for (const [id, skin] of MACHINES) {
         event.createMachine(`sinkjourney:${id}`)
             .displayNameKey(`machine.sinkjourney.${id}`)
             .recipePool(`sinkjourney:${id}`)

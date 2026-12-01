@@ -97,7 +97,9 @@ ServerEvents.recipes(event => {
     const SALT = 'kubejs:sodium_chloride'
     const BRINE = 'kubejs:brine'
     const ZRCL4 = 'kubejs:zirconium_chloride'
-    const WATER = 'minecraft:water'
+    // 氯碱的盐水必须用去离子水配：钙镁进膜法电解槽会堵膜并在阴极结垢，
+    // 现实里精制段也是这个口径（去离子水 + 精制剂）。水从哪来见 docs/WATER_TREATMENT.md。
+    const DI = 'kubejs:di_water'
     const SLIME = 'kubejs:anode_slime'
     const SE = 'kubejs:selenium_dust'
 
@@ -224,7 +226,7 @@ ServerEvents.recipes(event => {
     // 精制盐水：电解食盐水前的溶解与精制（钙镁杂质抽象成石粉）
     add('kubejs:chem_reactor/chloralkali/brine', 'chemical_reactor_leach', 120, [
         itemIn(SALT, 2),
-        fluidIn(WATER, 2000),
+        fluidIn(DI, 2000),
         fluidOut(BRINE, 2000),
         itemOut('industrialupgrade:itemdust/stone_dust', 1),
         fe(32)
@@ -368,7 +370,7 @@ ServerEvents.recipes(event => {
     ], {
         A: { item: 'industrialupgrade:itemplates/aluminium_plate' },
         P: { tag: 'c:plates/copper' },
-        C: 'kubejs:chip_m4_i9'
+        C: 'industrialupgrade:circuit/quantumcircuit_part3'
     }).id('kubejs:electrolysis/thyristor_rectifier')
 
     console.info('[电解] 熔盐槽结构就绪；电积/精炼/氯碱走核电工艺电解池（data/nuclearcraftneohaul），熔盐 5 条 / 浸出 6 条 / 阳极泥分硒 1 条')
