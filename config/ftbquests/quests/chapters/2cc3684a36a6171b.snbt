@@ -8,7 +8,7 @@
 	}
 	id: "2CC3684A36A6171B"
 	images: [ ]
-	order_index: 0
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -334,6 +334,159 @@
 			}]
 			x: -5.5d
 			y: 7.5d
+		}
+		{
+			dependencies: ["33DFF1D83D645B7E"]
+			id: "15ABA2E993E4C171"
+			tasks: [{
+				id: "06F83EB99462F544"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["07378D86C2B058BF"]
+			id: "757EDA128E60BD4B"
+			tasks: [{
+				id: "635B270D9E4D0D9C"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["757EDA128E60BD4B"]
+			id: "33DFF1D83D645B7E"
+			tasks: [{
+				id: "4199408013D50FF9"
+				item: { count: 1, id: "minecraft:end_stone" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["3CA33D87F7BECFBA"]
+			id: "07378D86C2B058BF"
+			tasks: [{
+				id: "6E36FED6AA26A16C"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -6.5d
+		}
+		{
+			dependencies: ["0947585D0E0F607C"]
+			id: "44C0EAEBEF90D955"
+			tasks: [{
+				id: "09E87DC4526FAC3D"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -5.0d
+		}
+		{
+			id: "3CA33D87F7BECFBA"
+			tasks: [{
+				id: "1827766E26579792"
+				item: { count: 1, id: "minecraft:netherrack" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["15ABA2E993E4C171"]
+			id: "0947585D0E0F607C"
+			tasks: [{
+				id: "7B0F707CA314589C"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -3.5d
+		}
+		{
+			dependencies: ["26B686723B990FA0"]
+			id: "62CE6D455E2643E0"
+			tasks: [{
+				id: "56BAAF7FA5F9F2D0"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["44C0EAEBEF90D955"]
+			id: "1C026C6F6FB3ADC3"
+			tasks: [{
+				id: "56994F451EED4D76"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -6.5d
+		}
+		{
+			dependencies: ["1C026C6F6FB3ADC3"]
+			id: "7E5B22AB6820427A"
+			tasks: [{
+				id: "36B13AF0EAA9478B"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -3.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7E5B22AB6820427A"]
+			id: "53968A8031E0381E"
+			tasks: [{
+				id: "5B778226385EAC81"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["53968A8031E0381E"]
+			id: "6973971A89770CDA"
+			tasks: [{
+				id: "6FB18840F973CA57"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -6.5d
+		}
+		{
+			dependencies: ["6973971A89770CDA"]
+			id: "2C8887C1B9D5FB75"
+			tasks: [{
+				id: "69798D9CFCADFA3D"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -5.0d
+		}
+		{
+			dependencies: ["2C8887C1B9D5FB75"]
+			id: "26B686723B990FA0"
+			tasks: [{
+				id: "0DD058F4FFE3C6CF"
+				item: { count: 1, id: "minecraft:oak_log" }
+				type: "item"
+			}]
+			x: -1.5d
+			y: -3.5d
 		}
 	]
 }

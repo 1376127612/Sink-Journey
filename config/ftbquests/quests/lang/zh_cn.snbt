@@ -89,6 +89,8 @@
 	]
 	quest.0706F92EF2C236B8.quest_subtitle: "机身、蒸汽与压力"
 	quest.0706F92EF2C236B8.title: "蒸汽时代"
+	quest.07378D86C2B058BF.quest_desc: ["初入星界，探索异世界，窥见星辉魔法的踪迹。解锁到T3工作台与共鸣祭坛。"]
+	quest.07378D86C2B058BF.title: "星界T1"
 	quest.079D6EAF9A441826.quest_desc: [
 		"挤压部件、铁锭外壳、木板机架。它没有界面也没有电：右键投料，等它压，右键取件。"
 		"铁砧在这一版里被封掉了——锭变板不再是锤子的事，而是这台机器的事。"
@@ -100,6 +102,8 @@
 	quest.0932DD0AA54FD551.quest_desc: ["很简单，把斧头和斧柄拼起来就好了。"]
 	quest.0932DD0AA54FD551.quest_subtitle: "或许你要自己组装？"
 	quest.0932DD0AA54FD551.title: "做一把斧头有哪些步骤"
+	quest.0947585D0E0F607C.quest_desc: ["阳光平原，取材用于神秘注魔解锁巫术学，将部分材料魔改为深渊S2、S3的生物掉落物，将某种油魔改为深渊S3树苗。"]
+	quest.0947585D0E0F607C.title: "深渊T3"
 	quest.0A449D27D8734333.quest_desc: ["长按右键启动，胶囊负责把抽上来的液体装走。它覆盖下方 3×1×3 的范围。"]
 	quest.0A449D27D8734333.quest_subtitle: "液体必须待在它下方"
 	quest.0A449D27D8734333.title: "原型泵"
@@ -272,6 +276,8 @@
 	quest.154B342B39E12DC3.quest_desc: ["每种不同的森流声望达到1000之后就会晋升到一级。达到5000后晋升二级。到达15000后晋升三级。到达30000后晋升四级。"]
 	quest.156E0D27F03959DC.quest_desc: ["坚固的列车机壳当然不会只用于火车，自动化！"]
 	quest.156E0D27F03959DC.title: "开火车！"
+	quest.15ABA2E993E4C171.quest_desc: ["作为深渊探索的前哨战，这里发现了神秘时代，解锁到注魔。"]
+	quest.15ABA2E993E4C171.title: "S1实验室"
 	quest.15C7029E66E838F0.title: "最强的熔炉"
 	quest.15E3CFD26FA821E0.quest_desc: ["木板、原木、铁板，拉动手柄把裸线裹上绝缘层。没有它，铜线只能当装饰品。"]
 	quest.15E3CFD26FA821E0.quest_subtitle: "给铜穿上衣服"
@@ -338,6 +344,8 @@
 	quest.1B1A4055CB185CC1.title: "把光压进锇里"
 	quest.1BEE6719FA581EC9.quest_desc: ["你可以在河边找到海蓝宝石，多收集点"]
 	quest.1BEE6719FA581EC9.quest_subtitle: "像海一样"
+	quest.1C026C6F6FB3ADC3.quest_desc: ["虚域探索完继续推进血魔法到达T5祭坛，开启辉光石板雏形，经由星辉注能后获得辉光石板，接引星辉之力开启植物魔法。"]
+	quest.1C026C6F6FB3ADC3.title: "虚域"
 	quest.1C94EF2659EE0C30.quest_desc: ["护甲越高，伤害越高。搭配法师法球也是种不错的选择。"]
 	quest.1CB3010EC04C69B5.quest_desc: ["星辉魔法在高版本改动很大，不过别担心，任务会详细说明的"]
 	quest.1CB3010EC04C69B5.quest_subtitle: "熬夜魔法"
@@ -575,6 +583,8 @@
 	]
 	quest.268F9CB2F5488846.quest_subtitle: "金属也需要体面"
 	quest.268F9CB2F5488846.title: "蒸汽抛光机"
+	quest.26B686723B990FA0.quest_desc: ["进一步解锁IU到达完美时代。"]
+	quest.26B686723B990FA0.title: "星系外太空"
 	quest.26C109209120EE25.quest_subtitle: "与星共振"
 	quest.2723FD4DEFF29767.quest_desc: ["水车的应力被减半了，减慢你的转速"]
 	quest.2723FD4DEFF29767.title: "水车仙人"
@@ -608,6 +618,8 @@
 	]
 	quest.2C447CF0BBF40408.quest_subtitle: "一套锅炉，到处复用"
 	quest.2C447CF0BBF40408.title: "铜锅炉"
+	quest.2C8887C1B9D5FB75.quest_desc: ["水晶龙心，棱晶矿。（无用的星系框架）引动地脉与星辉之力（棱晶、星辉灌注后的材料材料），浇灌魔力与血液（泰拉钢与辉光石板），成型于矮人科技（余烬炼金仪式）的星系机械框架。"]
+	quest.2C8887C1B9D5FB75.title: "深渊S6"
 	quest.2C9F0BC4B2779D1F.quest_desc: [
 		"§a容量升级§f加机器和管道里的气容量，§a速度升级§f让机器转得更快——气也烧得更快。"
 		"都塞进机器右上角的升级槽。管道分段装容量升级，长距离送气才不会一路掉压。"
@@ -690,6 +702,7 @@
 	]
 	quest.33CA917A7FF636A6.quest_subtitle: "天青色等烟雨~"
 	quest.33CA917A7FF636A6.title: "粗铁粗铜"
+	quest.33DFF1D83D645B7E.quest_desc: ["发现外星陨石，末地材料炼金产出ae模板。"]
 	quest.34201481CF72171A.quest_desc: ["这是一种拙劣的合金锭，似乎只能用于某些土制方法制作的机器。"]
 	quest.34201481CF72171A.quest_subtitle: "对前世记忆的仿造"
 	quest.34201481CF72171A.title: "拙劣的合金"
@@ -780,6 +793,8 @@
 	quest.3C36940FAC6404ED.quest_desc: ["植物纤维，植物绳。看起来很简单，对吧？割草，捡纤维，搓绳子。但如果你割了十丛草只掉了两根纤维，请不要质疑概率——概率是给有工作台的人准备的，你现在没有。"]
 	quest.3C36940FAC6404ED.quest_subtitle: "植物纤维，不是植物人"
 	quest.3C36940FAC6404ED.title: "草：我招谁惹谁了"
+	quest.3CA33D87F7BECFBA.quest_desc: ["下界材料炼金、燃料充沛，迈入机动蒸汽时代与IU手工作坊。"]
+	quest.3CA33D87F7BECFBA.title: "下界"
 	quest.3CAB66D5F17CA3F3.quest_desc: [
 		"做一个 ME 驱动器！钢块四角，福鲁伊克斯粉围边，中心放一台能源接收器。"
 		"驱动器是插槽，存储元件是仓库。一块 1k 元件存 1024 字节。"
@@ -874,6 +889,8 @@
 	]
 	quest.43F8EA18EEE5CDCD.quest_subtitle: "终极能量立方"
 	quest.43F8EA18EEE5CDCD.title: "存 102.4 MFE"
+	quest.44C0EAEBEF90D955.quest_desc: ["击败星界最终boss取得核心，探索血魔法。与巫术学神秘注魔深度捆绑，解锁到T4祭坛，此后反哺神秘时代继续发展，解锁邪术学，开启虚域。"]
+	quest.44C0EAEBEF90D955.title: "星界T2"
 	quest.44F6506A686E7FA4.quest_desc: [
 		"三个 64k 元件：256k，AE2 本体最高的一档。"
 		"再往上要靠附属，那是后面的时代。"
@@ -1011,6 +1028,8 @@
 		"想要偷懒，就要接受最严厉的惩罚。"
 	]
 	quest.5395E48294293E81.quest_subtitle: "我想你可能会喜欢这个"
+	quest.53968A8031E0381E.quest_desc: ["辉光菌体与生物材料令星辉魔法进阶到五彩祭坛。后继续发展植物魔法(盖亚魔力发射器通过星辉祭坛制作)，与击败盖亚1盖亚2。通过泰拉钢进阶血魔法T6。"]
+	quest.53968A8031E0381E.title: "深渊S4"
 	quest.53CD91001F021592.quest_desc: ["经过你的猎杀研究，这种生活在深渊一层地面上的生物的鳞片与皮毛具有很好的防火效果。如果把它制作成一种盔甲会怎么样呢？"]
 	quest.5400DADCBBB2C09A.quest_desc: ["如你所见，将这个机器对着炼金台放置即可，然后使用纸进行刻录配方。"]
 	quest.5400DADCBBB2C09A.quest_subtitle: "雕印版？记事本！"
@@ -1160,36 +1179,36 @@
 	quest.5A1B000000000010.quest_subtitle: "3×3×3，把炉温顶到钢的熔点"
 	quest.5A1B000000000010.title: "高炉（多方块）"
 	quest.5A1B00000000A101.quest_desc: [
-		"1 塑料加 1 红石粉，出光刻胶 2。现实里是酚醛树脂加重氮萘醌感光剂。",
-		"显影吃氢氧化钠溶液，每片 250 mB。",
+		"1 塑料加 1 红石粉，出光刻胶 2。现实里是酚醛树脂加重氮萘醌感光剂。"
+		"显影吃氢氧化钠溶液，每片 250 mB。"
 		"光刻机的流体仓按档位锁，基础档是 basic 仓。"
 	]
 	quest.5A1B00000000A101.quest_subtitle: "涂胶与显影"
 	quest.5A1B00000000A101.title: "光刻胶"
 	quest.5A1B00000000A102.quest_desc: [
-		"这台是第一档，L1 基础电力。汞灯 g 线 436 nm，NA 0.28。单次极限约 700 nm。",
-		"只接基础 1.5µm 与高级 800nm 两片掩模。控制器吃基础机身、电动机与蚀刻板。结构 3×3×3。",
+		"这台是第一档，L1 基础电力。汞灯 g 线 436 nm，NA 0.28。单次极限约 700 nm。"
+		"只接基础 1.5µm 与高级 800nm 两片掩模。控制器吃基础机身、电动机与蚀刻板。结构 3×3×3。"
 		"物品与流体仓锁 basic 档，能量仓用强化仓。物镜要透 436 nm。"
 	]
 	quest.5A1B00000000A102.quest_subtitle: "IU 基础档 · 436 nm 起步"
 	quest.5A1B00000000A102.title: "光刻机 Mk.I（基础 · g 线）"
 	quest.5A1B00000000A103.quest_desc: [
-		"这是改良档，L2 改良电力。i 线 365 nm，NA 0.55。单次曝光 299 nm，加印纳米 350nm。",
-		"控制器吃改良机身、改良电动机与一片基础 SOIC。结构 3×3×4。",
+		"这是改良档，L2 改良电力。i 线 365 nm，NA 0.55。单次曝光 299 nm，加印纳米 350nm。"
+		"控制器吃改良机身、改良电动机与一片基础 SOIC。结构 3×3×4。"
 		"仓位换成 improved 档与大型能量仓。配石英物镜才谈得上良率，普通玻璃挡不住 365 nm。"
 	]
 	quest.5A1B00000000A103.quest_subtitle: "IU 改良档 · 365 nm"
 	quest.5A1B00000000A103.title: "光刻机 Mk.II（改良 · i 线）"
 	quest.5A1B00000000A104.quest_desc: [
-		"这是高级档，L3 高级电力。KrF 248 nm，NA 0.70。单次 160 nm 级，加印量子 180nm。",
-		"控制器吃因科镍外壳、高级电动机与高级 QFP。结构 3×3×5。",
+		"这是高级档，L3 高级电力。KrF 248 nm，NA 0.70。单次 160 nm 级，加印量子 180nm。"
+		"控制器吃因科镍外壳、高级电动机与高级 QFP。结构 3×3×5。"
 		"仓位换成 advanced 档与巨型能量仓。物镜必须透 248 nm，紫外玻璃到这里就吸光。"
 	]
 	quest.5A1B00000000A104.quest_subtitle: "IU 高级档 · 248 nm"
 	quest.5A1B00000000A104.title: "光刻机 Mk.III（高级 · KrF）"
 	quest.5A1B00000000A105.quest_desc: [
-		"这是四档里的最高档，L4 光子段。ArF 193 nm，NA 1.35。单次 64 nm 级，末端水浸，加印光谱 90nm。",
-		"控制器吃雷内外壳、最高档电动机与纳米 QFP。结构 3×3×6。仓位换成 perfect 档与超级能量仓。",
+		"这是四档里的最高档，L4 光子段。ArF 193 nm，NA 1.35。单次 64 nm 级，末端水浸，加印光谱 90nm。"
+		"控制器吃雷内外壳、最高档电动机与纳米 QFP。结构 3×3×6。仓位换成 perfect 档与超级能量仓。"
 		"光子 28nm 要双重曝光，同一片晶圆走两遍。吃两份光刻胶与显影液，良率再掉一成。7 nm 以下要 EUV，本包封顶到 28 nm。"
 	]
 	quest.5A1B00000000A105.quest_subtitle: "IU 最高档 · 193 nm 浸没"
@@ -1202,8 +1221,8 @@
 	quest.5A1B00000000A106.quest_subtitle: "能透哪段波长，就配哪台机"
 	quest.5A1B00000000A106.title: "投影物镜"
 	quest.5A1B00000000A107.quest_desc: [
-		"曝光完的晶圆进切割分选机，配一张测试规格单。分选直接出 IU 的芯片件。",
-		"QFP 是高配封装，SOIC 是标准封装。晶圆越纯，片子出得越多。",
+		"曝光完的晶圆进切割分选机，配一张测试规格单。分选直接出 IU 的芯片件。"
+		"QFP 是高配封装，SOIC 是标准封装。晶圆越纯，片子出得越多。"
 		"规格越松通过率越高，QFP 的比例越低。12 条电路要 QFP，内存与存储要 SOIC。"
 	]
 	quest.5A1B00000000A107.quest_subtitle: "分选即封装，出的就是 IU 芯片"
@@ -1885,6 +1904,14 @@
 	quest.60F89FEE277681EC.quest_desc: ["通过种植一些野根，在其成熟时分启动野性涌动仪式即可催生出一株野树。"]
 	quest.60F89FEE277681EC.quest_subtitle: "野性勃勃"
 	quest.6258080BE6F0EEC4.quest_desc: ["一种生长于岩石之间的植物。"]
+	quest.62CE6D455E2643E0.quest_desc: [
+		"星系探秘结束之后开放深渊抵抗度99%的生物制剂，允许继续探索深渊。"
+		"S7火山安放一个深渊深部研究站。血魔法石板继续升级为炽热石板，与深渊S7生物掉落物合成开启神秘时代终局，开放灵液合成。灵液合成参与核电工艺制作，推进到核裂变。"
+		"裂变燃料参与植物魔法合成，推进到盖亚3与盖亚4。"
+		"盖亚四的掉落物静赖永恒参与终局合成。"
+		"光子锭、暗影锭继续推进量子计算机。"
+	]
+	quest.62CE6D455E2643E0.title: "深渊尽头"
 	quest.62DA5DC7C85BB882.quest_desc: ["利用你的余烬机器做出指杆用于制作安山机壳"]
 	quest.62DA5DC7C85BB882.quest_subtitle: "指指点点"
 	quest.63D58C0364D64551.quest_desc: ["相信我，你很快就会需要这个东西。"]
@@ -1917,6 +1944,8 @@
 	]
 	quest.69073E45025D285F.quest_subtitle: "存储元件 1k"
 	quest.69073E45025D285F.title: "最小的那一块"
+	quest.6973971A89770CDA.quest_desc: ["取生物掉落物，与漏斗水,结合巫术学，迈入血魔法地牢。"]
+	quest.6973971A89770CDA.title: "深渊S5"
 	quest.698C48B9BF81BDBF.quest_desc: ["奇怪，下界森林中居然还有这种硕大蘑菇，难道下界生物有着自己获取能量的方式吗？"]
 	quest.6AA83E24326B084C.quest_desc: [
 		"两格锇荧锭、一格强化黑曜石锭，进 EIO 合金炉。一炉出 6 块。"
@@ -2078,6 +2107,8 @@
 		"也许，它需要红石激活？"
 	]
 	quest.749AF51E60268100.quest_subtitle: "一种新奇的能量传输方式"
+	quest.757EDA128E60BD4B.quest_desc: ["AA开启于机动之后，与IU的手工时代并行，互相交叉提供菜籽油与精炼菜籽油，到达气动之后提供能量部件与充能台，通过IU进行制作。前往末地后解锁AA幻灵接口的踪迹。"]
+	quest.757EDA128E60BD4B.title: "AA"
 	quest.759CE071C62F7828.quest_desc: [
 		"蒸汽乳胶线换成电动驱动，就从这台干燥机起。"
 		"干燥、充能、锯木三台都吃 FE，不用再烧蒸汽。"
@@ -2195,9 +2226,109 @@
 	]
 	quest.7C4E0000000000C5.quest_subtitle: "粗铀 → 铀-235 / 238"
 	quest.7C4E0000000000C5.title: "粗铀：下一步才是浓缩"
+	quest.7C4E0000000000D1.quest_desc: [
+		"研究站第四页，核燃料段第一张。"
+		"材料：粗铀 4、锆粉 4、铅板 8、演算数据 16。"
+		"刻完授予 era.nuclear.fuel。三台铀线机器一起开。"
+	]
+	quest.7C4E0000000000D1.quest_subtitle: "先拿执照，再碰铀"
+	quest.7C4E0000000000D1.title: "研究笔记·核燃料"
+	quest.7C4E0000000000D2.quest_desc: [
+		"六档釜的浸出池，240 tick、96 FE/t。"
+		"碎铀 2 加硫酸 1000、水 500，出黄饼 2。"
+		"黄饼直接出 Mek 那块，全包通用一个物品。"
+	]
+	quest.7C4E0000000000D2.quest_subtitle: "铀进液相的第一步"
+	quest.7C4E0000000000D2.title: "黄饼"
+	quest.7C4E0000000000D3.quest_desc: [
+		"通用反应器的流化床池。"
+		"萤石粉 1 加硫酸 1000，出氢氟酸 2000。"
+		"交一桶 Mek 的氢氟酸，化学罐与流体两头都能装。"
+	]
+	quest.7C4E0000000000D3.quest_subtitle: "萤石换氟"
+	quest.7C4E0000000000D3.title: "氢氟酸"
+	quest.7C4E0000000000D4.quest_desc: [
+		"还是流化床池，300 tick、192 FE/t。"
+		"黄饼 1 加氢氟酸 1000、氟 500，出 UF6 1000。"
+		"交一桶 Mek 的六氟化铀。"
+	]
+	quest.7C4E0000000000D4.quest_subtitle: "气体离心才带得动"
+	quest.7C4E0000000000D4.title: "六氟化铀"
+	quest.7C4E0000000000D5.quest_desc: [
+		"NC 离心机按 1000 份 UF6 分开两股。"
+		"常规档出铀-235 一块、铀-238 八块。"
+		"高档出铀-235 四块、铀-238 五块。"
+	]
+	quest.7C4E0000000000D5.quest_subtitle: "3.5% 的铀-235"
+	quest.7C4E0000000000D5.title: "同位素分离"
+	quest.7C4E0000000000D6.quest_desc: [
+		"加工中心 5×5×5 出的件。"
+		"反应堆、热交换器、涡轮机的控制器各要一个。"
+		"研究笔记·热工也要一个。"
+	]
+	quest.7C4E0000000000D6.quest_subtitle: "控制器都吃它"
+	quest.7C4E0000000000D6.title: "精密加工件"
+	quest.7C4E0000000000D7.quest_desc: [
+		"热处理炉的烧结池。"
+		"铀-235 一块配铀-238 八块，加氧 500 出芯块 4。"
+		"换氨出氮化芯块，换锆粉出锆合金。"
+	]
+	quest.7C4E0000000000D7.quest_subtitle: "氧化、氮化、锆合金"
+	quest.7C4E0000000000D7.title: "烧结芯块"
+	quest.7C4E0000000000D8.quest_desc: [
+		"车床，硬质合金刀具池。"
+		"锆锭 1 加冷却液 500，出包壳管 4。"
+		"一根管配八块芯块。"
+	]
+	quest.7C4E0000000000D8.quest_subtitle: "Φ8×0.6 的薄壁"
+	quest.7C4E0000000000D8.title: "包壳管"
+	quest.7C4E0000000000D9.quest_desc: [
+		"装配线的燃料棒池。"
+		"片 1 放芯块 8，片 2 放包壳管 1。"
+		"出燃料棒 1，等于一件 NC 燃料。"
+	]
+	quest.7C4E0000000000D9.quest_subtitle: "片 1 芯块，片 2 包壳"
+	quest.7C4E0000000000D9.title: "装棒"
+	quest.7C4E0000000000DA.quest_desc: [
+		"材料：精密加工件 1、320 号元件 8。"
+		"另加因科镍块 2、演算数据 24。"
+		"刻完授予 era.nuclear.thermal。热工三台一起开。"
+	]
+	quest.7C4E0000000000DA.quest_subtitle: "从燃料走到热量"
+	quest.7C4E0000000000DA.title: "研究笔记·热工"
+	quest.7C4E0000000000DB.quest_desc: [
+		"控制器摆在 3×3×4 的壳上。"
+		"燃料件就是燃料棒，一格烧一件。"
+		"热量走热交换器，蒸汽进涡轮机。"
+	]
+	quest.7C4E0000000000DB.quest_subtitle: "一格烧一件燃料"
+	quest.7C4E0000000000DB.title: "固体燃料反应堆"
+	quest.7C4E0000000000DC.quest_desc: [
+		"材料：铅板 12、不锈钢块 4。"
+		"另加精密组件组 2、演算数据 24。"
+		"刻完授予 era.nuclear.reprocess。废料线一起开。"
+	]
+	quest.7C4E0000000000DC.quest_subtitle: "把烧过的拆开"
+	quest.7C4E0000000000DC.title: "研究笔记·后处理"
+	quest.7C4E0000000000DD.quest_desc: [
+		"乏低浓燃料 2 加硝酸 1000，出钚 1。"
+		"钚芯块 2 配铀芯块 2，烧出 MOX 4。"
+		"高浓铀走离心机高档，八族燃料都回到棒上。"
+	]
+	quest.7C4E0000000000DD.quest_subtitle: "第二代燃料的起点"
+	quest.7C4E0000000000DD.title: "钚与 MOX"
+	quest.7C4E0000000000DE.quest_desc: [
+		"材料：铌钛合金 4、钛板 8。"
+		"另加精密加工件 2、演算数据 32。"
+		"刻完授予 era.nuclear.beam。QMD 三台一起开。"
+	]
+	quest.7C4E0000000000DE.quest_subtitle: "原子核的最后一扇门"
+	quest.7C4E0000000000DE.title: "研究笔记·束流"
 	quest.7C5D2124B8AE69A6.quest_desc: ["升级你的余烬机器！"]
 	quest.7E2342ED402B6E97.quest_desc: ["把余烬晶体丢进去烧，烧出来的就是能顺着管道跑的余烬能量。 旁边再接一台接收器，能量就有地方去了。但你需要通过某种机器将材料送进去。"]
 	quest.7E2342ED402B6E97.quest_subtitle: "燃煤发电机？......！"
+	quest.7E5B22AB6820427A.quest_desc: ["推进到基础产魔与花药台，花药台经复杂配方产出深渊抵抗剂，将抵抗增强到66%，允许继续探索深渊。"]
+	quest.7E5B22AB6820427A.title: "植物魔法"
 	quest.7F037DF5FFF945BB.quest_desc: ["来自灵魂沙峡谷随处可见的岩石。"]
 	quest.7FBCB9C7839329EE.quest_desc: [
 		"最基础的一块电池，存不了多少电。"
@@ -2382,102 +2513,4 @@
 	task.3A6230E78077EEAC.title: "返回"
 	task.70A21E1FCEB06479.title: "探索"
 	task.730D9A7451CA739E.title: "深渊之井"
-	quest.7C4E0000000000D1.title: "研究笔记·核燃料"
-	quest.7C4E0000000000D1.quest_subtitle: "先拿执照，再碰铀"
-	quest.7C4E0000000000D1.quest_desc: [
-		"研究站第四页，核燃料段第一张。"
-		"材料：粗铀 4、锆粉 4、铅板 8、演算数据 16。"
-		"刻完授予 era.nuclear.fuel。三台铀线机器一起开。"
-	]
-	quest.7C4E0000000000D2.title: "黄饼"
-	quest.7C4E0000000000D2.quest_subtitle: "铀进液相的第一步"
-	quest.7C4E0000000000D2.quest_desc: [
-		"六档釜的浸出池，240 tick、96 FE/t。"
-		"碎铀 2 加硫酸 1000、水 500，出黄饼 2。"
-		"黄饼直接出 Mek 那块，全包通用一个物品。"
-	]
-	quest.7C4E0000000000D3.title: "氢氟酸"
-	quest.7C4E0000000000D3.quest_subtitle: "萤石换氟"
-	quest.7C4E0000000000D3.quest_desc: [
-		"通用反应器的流化床池。"
-		"萤石粉 1 加硫酸 1000，出氢氟酸 2000。"
-		"交一桶 Mek 的氢氟酸，化学罐与流体两头都能装。"
-	]
-	quest.7C4E0000000000D4.title: "六氟化铀"
-	quest.7C4E0000000000D4.quest_subtitle: "气体离心才带得动"
-	quest.7C4E0000000000D4.quest_desc: [
-		"还是流化床池，300 tick、192 FE/t。"
-		"黄饼 1 加氢氟酸 1000、氟 500，出 UF6 1000。"
-		"交一桶 Mek 的六氟化铀。"
-	]
-	quest.7C4E0000000000D5.title: "同位素分离"
-	quest.7C4E0000000000D5.quest_subtitle: "3.5% 的铀-235"
-	quest.7C4E0000000000D5.quest_desc: [
-		"NC 离心机按 1000 份 UF6 分开两股。"
-		"常规档出铀-235 一块、铀-238 八块。"
-		"高档出铀-235 四块、铀-238 五块。"
-	]
-	quest.7C4E0000000000D6.title: "精密加工件"
-	quest.7C4E0000000000D6.quest_subtitle: "控制器都吃它"
-	quest.7C4E0000000000D6.quest_desc: [
-		"加工中心 5×5×5 出的件。"
-		"反应堆、热交换器、涡轮机的控制器各要一个。"
-		"研究笔记·热工也要一个。"
-	]
-	quest.7C4E0000000000D7.title: "烧结芯块"
-	quest.7C4E0000000000D7.quest_subtitle: "氧化、氮化、锆合金"
-	quest.7C4E0000000000D7.quest_desc: [
-		"热处理炉的烧结池。"
-		"铀-235 一块配铀-238 八块，加氧 500 出芯块 4。"
-		"换氨出氮化芯块，换锆粉出锆合金。"
-	]
-	quest.7C4E0000000000D8.title: "包壳管"
-	quest.7C4E0000000000D8.quest_subtitle: "Φ8×0.6 的薄壁"
-	quest.7C4E0000000000D8.quest_desc: [
-		"车床，硬质合金刀具池。"
-		"锆锭 1 加冷却液 500，出包壳管 4。"
-		"一根管配八块芯块。"
-	]
-	quest.7C4E0000000000D9.title: "装棒"
-	quest.7C4E0000000000D9.quest_subtitle: "片 1 芯块，片 2 包壳"
-	quest.7C4E0000000000D9.quest_desc: [
-		"装配线的燃料棒池。"
-		"片 1 放芯块 8，片 2 放包壳管 1。"
-		"出燃料棒 1，等于一件 NC 燃料。"
-	]
-	quest.7C4E0000000000DA.title: "研究笔记·热工"
-	quest.7C4E0000000000DA.quest_subtitle: "从燃料走到热量"
-	quest.7C4E0000000000DA.quest_desc: [
-		"材料：精密加工件 1、320 号元件 8。"
-		"另加因科镍块 2、演算数据 24。"
-		"刻完授予 era.nuclear.thermal。热工三台一起开。"
-	]
-	quest.7C4E0000000000DB.title: "固体燃料反应堆"
-	quest.7C4E0000000000DB.quest_subtitle: "一格烧一件燃料"
-	quest.7C4E0000000000DB.quest_desc: [
-		"控制器摆在 3×3×4 的壳上。"
-		"燃料件就是燃料棒，一格烧一件。"
-		"热量走热交换器，蒸汽进涡轮机。"
-	]
-	quest.7C4E0000000000DC.title: "研究笔记·后处理"
-	quest.7C4E0000000000DC.quest_subtitle: "把烧过的拆开"
-	quest.7C4E0000000000DC.quest_desc: [
-		"材料：铅板 12、不锈钢块 4。"
-		"另加精密组件组 2、演算数据 24。"
-		"刻完授予 era.nuclear.reprocess。废料线一起开。"
-	]
-	quest.7C4E0000000000DD.title: "钚与 MOX"
-	quest.7C4E0000000000DD.quest_subtitle: "第二代燃料的起点"
-	quest.7C4E0000000000DD.quest_desc: [
-		"乏低浓燃料 2 加硝酸 1000，出钚 1。"
-		"钚芯块 2 配铀芯块 2，烧出 MOX 4。"
-		"高浓铀走离心机高档，八族燃料都回到棒上。"
-	]
-	quest.7C4E0000000000DE.title: "研究笔记·束流"
-	quest.7C4E0000000000DE.quest_subtitle: "原子核的最后一扇门"
-	quest.7C4E0000000000DE.quest_desc: [
-		"材料：铌钛合金 4、钛板 8。"
-		"另加精密加工件 2、演算数据 32。"
-		"刻完授予 era.nuclear.beam。QMD 三台一起开。"
-	]
 }
