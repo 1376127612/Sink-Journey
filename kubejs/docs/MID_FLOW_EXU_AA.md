@@ -137,8 +137,9 @@ L3 才像换代，而不是把同一张机台网再乘一个系数。
 
 1. **支线机器没重新定价**：诅咒之地、无线电池、共鸣器、AA 的电池阶梯与幻灵接口都还是原包配方，
    它们靠任务链挡，不靠材料挡。要收紧就照上表往框架上挂。
-2. **ExU 没有中文 lang**：本包没给这一模组补 zh_cn，任务书名是译名，物品名在游戏里还是英文。
-   要统一就给 `kubejs/assets/kubejs/lang/zh_cn.json` 补 `block.extrautilitiesreborn.*`。
+2. ~~**ExU 没有中文 lang**~~（已补）：`kubejs/assets/extrautilitiesreborn/lang/zh_cn.json` 覆盖了
+   模组全部 375 个键，底稿是 DJ2 的 `extrautils2` zh_cn，名字能沿用的一律沿用（诅咒之土、共振红石水晶），
+   只在任务书已有固定叫法处改口径（机械矿工、末影采石场、钻石尖刺、电动熔炉）。
 3. **存档**：新章节文件首次加载时 FTB 可能重写 id。重写之后重跑 `gen_mid_quests.py`，
    它按图标把 id 认回来（`sync_ids`），依赖与文案一起跟着改。
 4. **验收**：`/ftbquests reload` 看三章顺序（5 / 6 / 11）与形状（0 交叉）；

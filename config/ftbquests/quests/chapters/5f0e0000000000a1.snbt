@@ -8,11 +8,10 @@
 	}
 	id: "5F0E0000000000A1"
 	images: [ ]
-	order_index: 7
+	order_index: 6
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["5F2A0000000000D3"]
 			icon: {
 				id: "industrialupgrade:crafting_elements/crafting_139_element"
 			}

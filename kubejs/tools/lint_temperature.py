@@ -4,9 +4,9 @@
 
 查四件事：
 
-1. **同一张表三处一致**：Sink-Journey-Core 的 `heat/HeatTiers.java`、
-   `startup_scripts/industrial/heat_sources.js` 的热源表、`server_scripts/industrial/reactors_v2.js`
-   的 `HEAT_SOURCES`——档位、摄氏上限、内件 id 必须逐项对上，否则"配方写的温度"和
+1. **同一张表处处一致**：Sink-Journey-Core 的 `heat/HeatTiers.java`、
+   `startup_scripts/industrial/heat_sources.js` 的热源表，以及每个脚本里抄写的 `HEAT_SOURCES`
+   （反应器 / 釜 / 热处理炉各一份）——档位、摄氏上限必须逐项对上，否则"配方写的温度"和
    "机器能到的温度"就是两套数；
 2. 每个 `heat(℃)` 调用：温度不超过 6000 ℃，换算出来的档位有对应内件；
 3. 配方里写死的 `sinkjourney:heat_source_*` 等级，都在 startup 脚本里注册过；
@@ -27,7 +27,6 @@ KUBEJS = os.path.join(ROOT, 'kubejs')
 JAVA = os.path.join(ROOT, 'Sink-Journey-Core', 'src', 'main', 'java',
                     'com', 'vbiafe', 'sjcore', 'heat', 'HeatTiers.java')
 SOURCES_JS = os.path.join(KUBEJS, 'startup_scripts', 'industrial', 'heat_sources.js')
-REACTORS_JS = os.path.join(KUBEJS, 'server_scripts', 'industrial', 'reactors_v2.js')
 TEXTURE_DIR = os.path.join(KUBEJS, 'assets', 'kubejs', 'textures', 'block', 'heat_source')
 
 MAX_CELSIUS = 6000
@@ -61,15 +60,24 @@ def sources_js_tiers():
     return [(name, int(priority), block, int(celsius)) for name, priority, block, celsius in rows]
 
 
-def reactor_table():
-    """从 reactors_v2.js 的 HEAT_SOURCES 表取 (id, ℃)。"""
-    text = open(REACTORS_JS, encoding='utf-8').read()
-    match = re.search(r'const HEAT_SOURCES = \[(.*?)\n    \]', text, re.S)
-    if not match:
-        errors.append('reactors_v2.js 里找不到 HEAT_SOURCES 表')
-        return []
-    rows = re.findall(r"\[\s*'([a-z_]+)',\s*(\d+)\s*\]", match.group(1))
-    return [(name, int(celsius)) for name, celsius in rows]
+def heat_tables():
+    """所有脚本里抄写的 HEAT_SOURCES 表：(文件名, [(id, ℃)])。
+
+    这张表在每个用到 heat(℃) 的脚本里各有一份（KubeJS 的脚本之间不共享顶层常量），
+    所以必须逐个核对——抄漏一档就是"配方要求比机器低"，静默放行。
+    """
+    out = []
+    for path in script_files():
+        text = open(path, encoding='utf-8').read()
+        if 'const HEAT_SOURCES = [' not in text:
+            continue
+        match = re.search(r'const HEAT_SOURCES = \[(.*?)\n    \]', text, re.S)
+        if not match:
+            errors.append('%s 里的 HEAT_SOURCES 表读不出来' % os.path.relpath(path, ROOT))
+            continue
+        rows = re.findall(r"\[\s*'([a-z_]+)',\s*(\d+)\s*\]", match.group(1))
+        out.append((os.path.relpath(path, ROOT), [(name, int(c)) for name, c in rows]))
+    return out
 
 
 def tier_of(celsius, table):
@@ -82,18 +90,19 @@ def tier_of(celsius, table):
 def check_tables():
     java = java_tiers()
     sources = sources_js_tiers()
-    reactors = reactor_table()
+    tables = heat_tables()
 
-    if not java or not sources or not reactors:
+    if not java or not sources or not tables:
         return sources
 
     if [(t, c) for t, c in java] != [(p, c) for _, p, _, c in sources]:
         errors.append('HeatTiers.java %s 与 heat_sources.js %s 档位/温度不一致'
                       % (java, [(p, c) for _, p, _, c in sources]))
 
-    if [(n, c) for n, c in reactors] != [(n, c) for n, _, _, c in sources]:
-        errors.append('reactors_v2.js HEAT_SOURCES %s 与 heat_sources.js %s 不一致'
-                      % (reactors, [(n, c) for n, _, _, c in sources]))
+    expected = [(n, c) for n, _, _, c in sources]
+    for rel, rows in tables:
+        if rows != expected:
+            errors.append('%s 的 HEAT_SOURCES %s 与 heat_sources.js %s 不一致' % (rel, rows, expected))
 
     for name, _, block, _ in sources:
         if not block.startswith('kubejs:heat_source_'):

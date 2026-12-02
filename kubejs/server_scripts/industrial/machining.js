@@ -64,7 +64,8 @@ MMCREvents.server(event => {
         var ht = event.createStructure('sinkjourney:heat_treatment_furnace')
         ht.pattern(['XXX', 'XXX', 'XCX'])
         ht.pattern(['XFX', 'IXJ', 'XGX'])
-        ht.pattern(['XEX', 'XXX', 'XXX'])
+        // 炉顶中间换成热源内件槽：热处理是这台机器唯一的判定面，档位就是炉温上限
+        ht.pattern(['XEX', 'XXX', 'XHX'])
         ht
             .set('X', api.block('industrialupgrade:baseblockalloy1/molybdenum_steel'))
             .set('I', 'mmcr:item_input_bus_basic')
@@ -72,6 +73,7 @@ MMCREvents.server(event => {
             .set('F', 'mmcr:fluid_input_hatch_basic')
             .set('G', 'mmcr:fluid_output_hatch_basic')
             .set('E', 'mmcr:energy_input_hatch_reinforced')
+            .set('H', api.levelSlot('sinkjourney:heat_source'))
             .controller('C')
             .build()
     } catch (err) {
@@ -143,6 +145,33 @@ ServerEvents.recipes(event => {
     const fluidIn = (fluid, amount) => ({ type: 'minecraft:fluid', io: 'input', fluid: { fluid: fluid }, amount: amount })
     const fluidOut = (fluid, amount) => ({ type: 'minecraft:fluid', io: 'output', stack: { id: fluid, amount: amount } })
     const fe = (perTick) => ({ type: 'neoforge:energy', io: 'input', fe_per_tick: perTick })
+
+    // ---- 温度门槛（℃ → 热源档）----
+    // 热处理炉的炉顶放热源内件，槽里的档位就是炉温上限；配方写现实温度。
+    // 这张表与 heat/HeatTiers.java、industrial/heat_sources.js 同源，
+    // kubejs/tools/lint_temperature.py 会逐项核对。
+    const HEAT_SOURCES = [
+        ['insulation', 0],
+        ['ceramic', 1500],
+        ['graphite', 2000],
+        ['molybdenum', 3000],
+        ['tungsten', 4000],
+        ['plasma', 6000]
+    ]
+
+    // 能跑到这个温度的最低热源档
+    const heat = celsius => {
+        for (var hi = 0; hi < HEAT_SOURCES.length; hi++) {
+            if (HEAT_SOURCES[hi][1] >= celsius) {
+                return {
+                    type: 'mmcr:level', io: 'input',
+                    level_type: 'sinkjourney:heat_source',
+                    level: 'sinkjourney:heat_source_' + HEAT_SOURCES[hi][0]
+                }
+            }
+        }
+        throw new Error('配方温度 ' + celsius + ' ℃ 超过全包上限 6000 ℃')
+    }
 
     const add = (id, pool, tick, requirements) => {
         event.custom({
@@ -260,6 +289,7 @@ ServerEvents.recipes(event => {
     // ---- 热处理炉：四道工序 ----
     // 去应力：焊接机架（粗铣后）
     add('ht/stress_relief', 'ht_stress_relief', 400, [
+        heat(600),
         itemIn('kubejs:housing_blank', 1),
         fluidIn('industrialupgrade:iufluidnitrogen', 1000),
         itemOut('kubejs:housing', 1),
@@ -267,18 +297,21 @@ ServerEvents.recipes(event => {
     ])
     // 调质：轴、叶片、轴承圈
     add('ht/quench_shaft', 'ht_quench_temper', 600, [
+        heat(850),
         itemIn('kubejs:shaft_blank', 1),
         fluidIn(OIL, 500),
         itemOut('kubejs:shaft_hardened', 1),
         fe(512)
     ])
     add('ht/quench_blade', 'ht_quench_temper', 600, [
+        heat(850),
         itemIn('kubejs:blade_blank', 1),
         fluidIn(OIL, 500),
         itemOut('kubejs:blade_hardened', 1),
         fe(512)
     ])
     add('ht/quench_race', 'ht_quench_temper', 600, [
+        heat(850),
         itemIn('kubejs:bearing_race_blank', 4),
         fluidIn(OIL, 750),
         itemOut('kubejs:bearing_race_hardened', 4),
@@ -286,6 +319,7 @@ ServerEvents.recipes(event => {
     ])
     // 渗碳：导轨
     add('ht/carburize_rail', 'ht_carburize', 900, [
+        heat(930),
         itemIn('industrialupgrade:blockresource/steel_block', 1),
         fluidIn('industrialupgrade:iufluidmethanol', 1000),
         itemOut('kubejs:rail_hardened', 2),
@@ -293,6 +327,7 @@ ServerEvents.recipes(event => {
     ])
     // 氮化：量规（变形极小，磨量 0.05 mm）
     add('ht/nitride_gauge', 'ht_nitride', 900, [
+        heat(560),
         itemIn('industrialupgrade:blockresource/steel_block', 1),
         fluidIn('industrialupgrade:iufluidnitrogenhydride', 1000),
         itemOut('kubejs:gauge_hardened', 2),

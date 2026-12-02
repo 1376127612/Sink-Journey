@@ -52,7 +52,7 @@
 // 釜的机制（v2）：南墙三个口——气压接口（加压液相反应）、搅拌槽（传质）、衬里槽（耐蚀）。
 // 配方用 pneumaticcraft:air 与 mmcr:level 写门槛：聚合 5 bar + 涡轮，加氢 10 bar，
 // 混酸硝化要涡轮 + 不锈钢衬里，硫酸浸出要桨式 + 搪玻璃，氯介质要钛衬里。
-// 温度门槛不在这里，那是通用反应器的判定面。
+// 温度门槛同样在釜上：釜顶 H 位是热源内件槽，热配方用 heat(℃) 写需求。
 //
 // 设计说明：kubejs/docs/CHEMICAL_REACTOR.md
 // 分级仓说明：kubejs/docs/PORT_TIERS.md
@@ -85,7 +85,7 @@ MMCREvents.server(event => {
 
         // levels[y][z]，y 从上往下；表层（能量）朝上，控制器垫底
         var levels = [
-            ['XEX', 'XXX', 'XLX'],
+            ['XEX', 'XHX', 'XLX'],
             ['XGX', 'OXK', 'XRX']
         ]
         for (var pi = 0; pi < padding; pi++) levels.push(['XXX', 'XXX', 'XXX'])
@@ -113,6 +113,7 @@ MMCREvents.server(event => {
                 .set('A', api.anyOfAirInput())
                 .set('R', api.levelSlot('sinkjourney:agitator'))
                 .set('L', api.levelSlot('sinkjourney:lining'))
+                .set('H', api.levelSlot('sinkjourney:heat_source'))
                 .controller('C')
                 .build()
         } catch (err) {
@@ -131,6 +132,32 @@ ServerEvents.recipes(event => {
     const HCL = 'qmd:hydrochloric_acid'
     const HYDROGEN = 'industrialupgrade:iufluidhydrogen'
 
+    // ---- 温度门槛（℃ → 热源档）----
+    // 釜顶（H）放热源内件。釜上的工艺多半是液相反应，300 ℃ 以下用保温层就够，
+    // 只有氯回收这一类催化加氢落在 500~600 ℃，才真的要求陶瓷发热体。
+    // 这张表与 heat/HeatTiers.java、industrial/heat_sources.js 同源。
+    const HEAT_SOURCES = [
+        ['insulation', 0],
+        ['ceramic', 1500],
+        ['graphite', 2000],
+        ['molybdenum', 3000],
+        ['tungsten', 4000],
+        ['plasma', 6000]
+    ]
+
+    const heat = celsius => {
+        for (var hi = 0; hi < HEAT_SOURCES.length; hi++) {
+            if (HEAT_SOURCES[hi][1] >= celsius) {
+                return {
+                    type: 'mmcr:level', io: 'input',
+                    level_type: 'sinkjourney:heat_source',
+                    level: 'sinkjourney:heat_source_' + HEAT_SOURCES[hi][0]
+                }
+            }
+        }
+        throw new Error('配方温度 ' + celsius + ' ℃ 超过全包上限 6000 ℃')
+    }
+
     // ---- 控制器：只有装配线能做 ----
     // 六档控制器在 industrial/assembly_line.js §一：片 1 本档机壳 ×8 → 片 2 本档板 ×4
     // → 片 3 精密构件 → 片 4 本档衬里 → [改良起加末片电路]，
@@ -138,12 +165,13 @@ ServerEvents.recipes(event => {
     // 合成格里不再有控制器；机壳配方还在 industrial/casings.js（结构要用）。
 
     // ---- 氯回收：四氯化硅 + 氢 -> 三氯硅烷 + 盐酸 ----
-    // 催化加氢，现实在 500~600℃、加压下做；釜这一档只要求氢压，温度留给通用反应器。
+    // 催化加氢，现实在 500~600℃、加压下做：氢压 10 bar + 釜顶陶瓷发热体（1500 ℃）。
     event.custom({
         type: 'mmcr:machine_recipe',
         recipe_pool: 'sinkjourney:chemical_reactor_recycle',
         tick_time: 300,
         requirements: [
+            heat(600),
             { type: 'pneumaticcraft:air', io: 'input', air_per_tick: 20, min_pressure: 10.0 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: STC }, amount: 3000 },
             { type: 'minecraft:fluid', io: 'input', fluid: { fluid: HYDROGEN }, amount: 3000 },
