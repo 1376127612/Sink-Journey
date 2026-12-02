@@ -46,6 +46,9 @@
 		"但如果你问我解码石板也要炼金制作怎么办，那我的回答是，只有天知道。"
 	]
 	quest.0056045684755D67.quest_subtitle: "这很魔法，对吧"
+	quest.00BEFD6CE6DA4DE5.quest_desc: ["在底下-40——-12之间可以寻觅到虚空矿石，去采掘它吧！"]
+	quest.00BEFD6CE6DA4DE5.quest_subtitle: "一种狡猾的宝石"
+	quest.00BEFD6CE6DA4DE5.title: "虚空宝石"
 	quest.018AA31ED4D322D9.quest_desc: [
 		"印刷片压一次，加红石与硅片再压一次，就是一个处理器。"
 		"逻辑吃金锭，运算吃赛特斯石英，工程吃钻石。"
@@ -55,6 +58,13 @@
 	quest.018AA31ED4D322D9.title: "三个脑子"
 	quest.029A1B562F474256.quest_desc: ["我还以为你根本不会想到我呢。"]
 	quest.029A1B562F474256.quest_subtitle: "“漏斗”"
+	quest.02E7251790C5967E.quest_desc: [
+		"莫非你以为这是开启试炼的钥匙？哈哈哈，去寻找你的战利品吧。"
+		"{@pagebreak}"
+		"要是这个像是奥特曼的东西能够戴在头上就好了。"
+	]
+	quest.02E7251790C5967E.quest_subtitle: "开始蘸豆！"
+	quest.02E7251790C5967E.title: "圣所之钥"
 	quest.03232381B779A520.quest_desc: ["奇怪，下界森林中居然还有这种硕大蘑菇，难道下界生物有着自己获取能量的方式吗？"]
 	quest.03B4867738AD7EBF.quest_desc: [
 		"四角钢板，中心一台 IU 机身，四条边是原木。"
@@ -64,12 +74,17 @@
 	quest.03B4867738AD7EBF.quest_subtitle: "工业先锋的入场券"
 	quest.03B4867738AD7EBF.title: "简陋机器框架"
 	quest.03CF66A8B862AB79.quest_desc: ["经过你的猎杀研究，这种生活在深渊一层倒悬之树上的生物的鳞片具有很好的减震效果。如果把它制作成一种盔甲会怎么样呢？"]
+	quest.04059BC3B5BE727E.quest_desc: ["佩戴之后可以获得生命偷取的效果。"]
+	quest.04059BC3B5BE727E.quest_subtitle: "泰坦的头盖骨？！！"
+	quest.04059BC3B5BE727E.title: "泰坦头盔"
 	quest.040AC4A0F65176E3.quest_desc: [
 		"§a热气动加工机§f只做一件事：把一种流体变成另一种流体。加热、加压、冷却都在它肚子里完成。"
 		"塑料从这里来——100 mB §a液化石油气§f加一块煤，100℃ 下变成 1000 mB 熔融塑料。柴油 → 煤油 → 汽油 → 液化石油气 的整条裂解链也走这台。"
 	]
 	quest.040AC4A0F65176E3.quest_subtitle: "一种流体进，另一种出来"
 	quest.040AC4A0F65176E3.title: "热气动加工机"
+	quest.0473FB637EC8EB3C.quest_desc: ["击败虚空面容后获得"]
+	quest.0473FB637EC8EB3C.quest_subtitle: "怎么像是牙齿？"
 	quest.04775118903D8E3F.quest_desc: [
 		"把物品浸泡在储罐里的液体中：金板做内衬，铜板做衬底，琥珀金锅炉供热。"
 		"需要吸收溶液或试剂的固体毛坯都要过它一手。到这里，原始时代的手工机器就齐了——下一站是青铜。"
@@ -100,6 +115,9 @@
 	]
 	quest.079D6EAF9A441826.quest_subtitle: "第一台不用右手帮忙的机器"
 	quest.079D6EAF9A441826.title: "挤压原型机"
+	quest.08DC5F6C9F04175D.quest_desc: ["相当稀有的一种结构，在这里你可以发现潜伏者与南塔。"]
+	quest.08DC5F6C9F04175D.quest_subtitle: "或许你需要等等？"
+	quest.08DC5F6C9F04175D.title: "褪色堡垒"
 	quest.09200AF098A644DF.quest_desc: ["现在，来制作你的第一块合金吧。"]
 	quest.09200AF098A644DF.quest_subtitle: "一种新奇的合金炉"
 	quest.0932DD0AA54FD551.quest_desc: ["很简单，把斧头和斧柄拼起来就好了。"]
@@ -219,6 +237,9 @@
 		"你还可以用共振宝石，水晶石/共鸣水晶石，天辉水晶石/共鸣天辉水晶石来获取星能液"
 	]
 	quest.0E2A114F298F8ACD.quest_subtitle: "收集星能"
+	quest.0E903C32AE9CC561.quest_desc: ["这究竟是生长在泥泞之中，还是掉落于泥泞之中？"]
+	quest.0E903C32AE9CC561.quest_subtitle: "生于泥泞之中"
+	quest.0E903C32AE9CC561.title: "烂泥之眼"
 	quest.0F63E5FD6083EF59.title: "不要动"
 	quest.0FBCC897FDF2C9DC.quest_desc: ["我从未如此想念过你，亲爱的精密加热仪器。"]
 	quest.0FBCC897FDF2C9DC.quest_subtitle: "精密加热铸型仪器"
@@ -252,6 +273,12 @@
 	quest.118AF447A22EAB3B.quest_subtitle: "能量接收器"
 	quest.118AF447A22EAB3B.title: "并网的那一头"
 	quest.124E5A52D0F2A72D.quest_subtitle: "黎明石锭真的是一块好锭吗"
+	quest.128F620670A068DD.quest_desc: ["去战胜狱卒吧，那里埋藏了我的宝藏。"]
+	quest.128F620670A068DD.quest_subtitle: "玉足"
+	quest.12A35E0406B46FBD.quest_desc: ["在蘸豆过程中获取吧！"]
+	quest.12A35E0406B46FBD.quest_subtitle: "珀斯特伦的鳞片"
+	quest.12CC3D296324D8A5.quest_desc: ["击败虚空面容获得，可将特定材料放在副手搭配使用。"]
+	quest.12CC3D296324D8A5.quest_subtitle: "容颜之下"
 	quest.1359BE3C77A806B6.quest_desc: ["这是一种生活在深渊一层地面上泥土沙砾中的生物。"]
 	quest.13B0197D7A36A72F.quest_desc: [
 		"熔炼砖、炉体、炉缸、控制器、燃料箱，五样凑齐才立得起来：砖少了围不出立面，炉缸漏了烧化的金属全洒在地上，右键控制器点火，这间屋子才算开工。"
@@ -311,6 +338,8 @@
 	quest.174358FC22916BA6.quest_desc: ["散发着令人作呕的腐烂气息，我不想再接触这种东西了。"]
 	quest.176BDCB97FADED40.quest_subtitle: "化为更聚焦的力量"
 	quest.176BDCB97FADED40.title: "挑剔的工作台"
+	quest.17B56C2D5684662C.quest_desc: ["哦美得多，击败了狱卒。"]
+	quest.17B56C2D5684662C.quest_subtitle: "珀斯特伦宝珠"
 	quest.180BF6A63BBFFEB7.quest_desc: [
 		"//......万幸的是下一层深渊之上有着数条枝蔓，似乎可以当作前往更深层次的桥梁？"
 		"//......我再也不想经历第一次坠入深渊那种自由落地的感觉了，我害怕我的内脏将会变成外脏。"
@@ -337,6 +366,12 @@
 	quest.1AB4D83E6CA29772.quest_desc: ["现在你可以通过锯子来获取更多的木板了。"]
 	quest.1AB4D83E6CA29772.quest_subtitle: "斧头plus"
 	quest.1AB4D83E6CA29772.title: "铜锯"
+	quest.1AE4CC9788837A27.quest_desc: [
+		"去击败潜伏在这里的南塔吧！"
+		"{@pagebreak}"
+		"当然，如果你足够友善也可以使用附近浮空岛屿上的扭曲珊瑚来获得南塔珍珠。"
+	]
+	quest.1AE4CC9788837A27.quest_subtitle: "nanta!"
 	quest.1B096E65D913FAC5.title: "安山物流"
 	quest.1B1A4055CB185CC1.quest_desc: [
 		"一撮萤石粉配 1 mB 锇，进锇压缩机压成一块锇荧锭。"
@@ -359,6 +394,12 @@
 	]
 	quest.1D1EE6A8C5530E1C.quest_subtitle: "小心为上"
 	quest.1D1EE6A8C5530E1C.title: "否"
+	quest.1DD2062C0AC39532.quest_desc: [
+		"OR"
+		"这是位于泥泞荒地的一座庄园"
+	]
+	quest.1DD2062C0AC39532.quest_subtitle: "S OR M？"
+	quest.1DD2062C0AC39532.title: "折磨庄园"
 	quest.1EF29B6758D79363.quest_desc: [
 		"做一台 EIO 合金炉！铁齿轮与熔炉打底，再加一块虚空框架。"
 		"虚空框架要无限粒。往基岩上引火烧，才烧得出这种粉。"
@@ -420,6 +461,9 @@
 	]
 	quest.24BB85BA4A497A2A.quest_subtitle: "一块凝固的太阳"
 	quest.24BB85BA4A497A2A.title: "阳光化合物"
+	quest.250B509BF4E53DC5.quest_desc: ["来开始真正的蘸豆吧，你会喜欢上的！"]
+	quest.250B509BF4E53DC5.quest_subtitle: "蘸豆！！！"
+	quest.250B509BF4E53DC5.title: "圣所之注视"
 	quest.25AC0000000000C1.quest_desc: [
 		"太空服外壳是四块铝镁 5052 板。"
 		"气罐、氧气齿轮和一格羊毛补齐其余件。"
@@ -1168,6 +1212,12 @@
 	]
 	quest.50FFF3DA2CF84C7F.quest_subtitle: "再烧一次"
 	quest.50FFF3DA2CF84C7F.title: "过热蒸汽"
+	quest.52072B5376FAD5B1.quest_desc: ["快要烧起来的眼睛。"]
+	quest.52072B5376FAD5B1.quest_subtitle: "媚眼"
+	quest.52072B5376FAD5B1.title: "星之眼"
+	quest.5292E606C4F683EB.quest_desc: ["哦吼吼吼吼吼吼，褪色的电还能电的死我吗？"]
+	quest.5292E606C4F683EB.quest_subtitle: "电沼泽褪色了？"
+	quest.5292E606C4F683EB.title: "褪色电沼"
 	quest.5395E48294293E81.quest_desc: [
 		"炼金台每接入一个熵演枚举器，便允许两个正确的元素象征与原材料错配，在此基础上每额外接入一个，则额外多允许一个正确的元素象征错配。"
 		""
@@ -1177,6 +1227,9 @@
 	quest.5395E48294293E81.quest_subtitle: "我想你可能会喜欢这个"
 	quest.53968A8031E0381E.quest_desc: ["辉光菌体与生物材料令星辉魔法进阶到五彩祭坛。后继续发展植物魔法(盖亚魔力发射器通过星辉祭坛制作)，与击败盖亚1盖亚2。通过泰拉钢进阶血魔法T6。"]
 	quest.53968A8031E0381E.title: "深渊S4"
+	quest.53C7EA98BCC7736F.quest_desc: ["你会拯救这里吗？或者，你会颠覆这里吗？"]
+	quest.53C7EA98BCC7736F.quest_subtitle: "被折磨者的头盖骨"
+	quest.53C7EA98BCC7736F.title: "苦痛头骨"
 	quest.53CD91001F021592.quest_desc: ["经过你的猎杀研究，这种生活在深渊一层地面上的生物的鳞片与皮毛具有很好的防火效果。如果把它制作成一种盔甲会怎么样呢？"]
 	quest.5400DADCBBB2C09A.quest_desc: ["如你所见，将这个机器对着炼金台放置即可，然后使用纸进行刻录配方。"]
 	quest.5400DADCBBB2C09A.quest_subtitle: "雕印版？记事本！"
@@ -1189,6 +1242,9 @@
 	quest.54292046716034B6.quest_desc: ["我曾在森林的树荫底下发现过这些自然造物，它们似乎具有某种特别的魔力？"]
 	quest.54292046716034B6.quest_subtitle: "野生的魔力"
 	quest.54A917D73EE764DB.title: "黄铜物流"
+	quest.553AB7DC3482169F.quest_desc: ["寻找名曰虚空之卵的结构吧，它位于紫水晶草甸(amethyst meadow)、月球斯派克（lunar spikes）以及星界恶地（astral badlands）。最终将祭坛放置在它应该存在的位置以呼唤泰坦的诞生。"]
+	quest.553AB7DC3482169F.quest_subtitle: "木锤会获得神器吗"
+	quest.553AB7DC3482169F.title: "星界祭坛"
 	quest.553DE08FF8207EFC.quest_desc: [
 		"你终于不用守在原型机旁边。它一次吃更多，也快得多。"
 		"有的机器下面要垫熔岩。压力调到机器要的那一档。"
@@ -1255,6 +1311,9 @@
 	quest.586A7BE62B560256.quest_desc: ["你吃了烧心的写字楼盒饭烧心而死，穿越异世界。叮，觉醒科技登神系统。叮，现奖励新手大礼包。"]
 	quest.586A7BE62B560256.quest_subtitle: "我穿越了？"
 	quest.586A7BE62B560256.title: "欢迎来到水槽之旅"
+	quest.58DFBCF1C7916E24.quest_desc: ["通往异世界的门票（搭建方式同地狱门）"]
+	quest.58DFBCF1C7916E24.quest_subtitle: "可它会发光欸"
+	quest.58DFBCF1C7916E24.title: "幽暗黑曜石"
 	quest.591FF33BBB5E6A4D.quest_desc: [
 		"铜锭灌 10 mB 红石是灌注合金。灌注红石灌 20 mB 红石是基础电路。"
 		"机器外壳塞合金，机器脑子里塞电路，两样都得备。"
@@ -1265,6 +1324,8 @@
 	quest.59416744F8E7ABE8.quest_desc: ["将黑曜石粉碎再注入熔岩得到坚固板！你可以用于制作下一级的机壳"]
 	quest.59416744F8E7ABE8.quest_subtitle: "我想它一定很硬"
 	quest.59416744F8E7ABE8.title: "坚固板"
+	quest.595CA955147065E0.quest_desc: ["如果你喜欢探索的话，可以在折磨庄园的最上层发现一只潜伏者。但如果你忽略了的话，还请去寻找稀有的褪色要塞吧，那你会有你需要的。"]
+	quest.595CA955147065E0.quest_subtitle: "南塔之星！"
 	quest.599B38AABF39AFD3.quest_desc: [
 		"合金外壳再裹一层，导线换粗，一根过 51 kFE/t。"
 		"线缆只要合金与电路，机器不用换。"
@@ -2427,6 +2488,12 @@
 	]
 	quest.6598E70D2B013335.quest_subtitle: "电流的第一份证词"
 	quest.6598E70D2B013335.title: "研究笔记·电力"
+	quest.66C2D1B525066E9C.quest_desc: ["实质的灵魂与骨块，这里有着比灵魂大师更可怕的东西。"]
+	quest.66C2D1B525066E9C.quest_subtitle: "骨与魂"
+	quest.66C2D1B525066E9C.title: "骨与魂"
+	quest.680B96CC7E209088.quest_desc: ["其中有着四位强而有力的紫水晶骑士守护着这里，或许你可以通过对某种东西使用媚眼来让这些骑士睁一只眼闭一只眼？"]
+	quest.680B96CC7E209088.quest_subtitle: "这里会有灵魂大师吗？"
+	quest.680B96CC7E209088.title: "紫水晶圣所"
 	quest.6880526327344216.quest_desc: ["难道，你真的可以挖石头了吗。"]
 	quest.6880526327344216.quest_subtitle: "也许你也可以组装一个镐子？"
 	quest.6880526327344216.title: "燧石镐的顶端"
@@ -2548,6 +2615,9 @@
 	]
 	quest.6FC90AA2AAA16C3F.quest_subtitle: "把炉温顶过钢的熔点"
 	quest.6FC90AA2AAA16C3F.title: "高炉出钢"
+	quest.6FEB76D00E853E79.quest_desc: ["在地底探索的过程中，你发现了一种名为虚空菌丝的方块，它十分特别，在其上方会出现来自虚空的威胁（Void Menace）。"]
+	quest.6FEB76D00E853E79.quest_subtitle: "虚空也会生出獠牙？"
+	quest.6FEB76D00E853E79.title: "虚空之牙"
 	quest.703E0470E806934A.quest_desc: [
 		"单晶反应釜把一块 11N 多晶硅拉成 11N 单晶硅，60 秒、256 FE/t。"
 		"激光处理厂或者原型激光抛光机切出四片§a11N 晶圆§f，M4、M5 掩模吃这一档。"
@@ -2580,6 +2650,12 @@
 	]
 	quest.73F4FB7D17278454.quest_subtitle: "不用电的压板机"
 	quest.73F4FB7D17278454.title: "手工轧机"
+	quest.74055B9919832741.quest_desc: [
+		"如果你不知道曾经在哪见过，不妨去折磨庄园看看吧。"
+		"{@pagebreak}"
+		"事实上在褪色电沼泽到处都是。"
+	]
+	quest.74055B9919832741.quest_subtitle: "i fade~"
 	quest.7412986BC2D848FB.title: "获取工作台"
 	quest.7421786593C68B0E.quest_desc: ["六张铁板箍住一块铁块，就成了挤压部件。它是挤压原型机的心脏——在你做出蒸汽挤压机之前，一切板材都从这台机器里出来。"]
 	quest.7421786593C68B0E.quest_subtitle: "一块会动的铁"
@@ -2653,6 +2729,8 @@
 	]
 	quest.787BF4D3F587AFBA.quest_subtitle: "露天攒 SE"
 	quest.787BF4D3F587AFBA.title: "阳光化合物生成机"
+	quest.78E153322F7D5F0F.quest_desc: ["如你所见，这是一个胸甲。"]
+	quest.78E153322F7D5F0F.quest_subtitle: "胸甲？？"
 	quest.79789218839D6E7D.quest_desc: [
 		"过热蒸汽从这里变成压力。机器下面垫熔岩，它才转。"
 		"压力调到机器要的那一档。高了不动，低了也不动。"
@@ -2817,10 +2895,22 @@
 	quest.7C4E0000000000DE.quest_subtitle: "原子核的最后一扇门"
 	quest.7C4E0000000000DE.title: "研究笔记·束流"
 	quest.7C5D2124B8AE69A6.quest_desc: ["升级你的余烬机器！"]
+	quest.7D948E181234D7D9.quest_desc: [
+		"明明这么可爱，你为什么忍心将其杀害。"
+		"{@pagebreak}"
+		"呜呜......好好吃。"
+	]
+	quest.7D948E181234D7D9.quest_subtitle: "勾斯特杰莉"
+	quest.7D948E181234D7D9.title: "鬼果冻"
 	quest.7E2342ED402B6E97.quest_desc: ["把余烬晶体丢进去烧，烧出来的就是能顺着管道跑的余烬能量。 旁边再接一台接收器，能量就有地方去了。但你需要通过某种机器将材料送进去。"]
 	quest.7E2342ED402B6E97.quest_subtitle: "燃煤发电机？......！"
 	quest.7E5B22AB6820427A.quest_desc: ["推进到基础产魔与花药台，花药台经复杂配方产出深渊抵抗剂，将抵抗增强到66%，允许继续探索深渊。"]
 	quest.7E5B22AB6820427A.title: "植物魔法"
+	quest.7E750CC101C205FB.quest_desc: ["破坏燃烧球获得燃烧碎片。"]
+	quest.7E750CC101C205FB.quest_subtitle: "热情森林（"
+	quest.7E750CC101C205FB.title: "烈焰森林"
+	quest.7E9CC97E04A51459.quest_desc: ["释放后生成潜影贝的发射物，击中后获得漂浮效果。"]
+	quest.7E9CC97E04A51459.quest_subtitle: "潜影贝？！！"
 	quest.7F037DF5FFF945BB.quest_desc: ["来自灵魂沙峡谷随处可见的岩石。"]
 	quest.7FBCB9C7839329EE.quest_desc: [
 		"最基础的一块电池，存不了多少电。"
@@ -2999,10 +3089,14 @@
 	quest.E2E0000000000009.title: "燃气发电机"
 	task.0DFBBB1E418A4DB5.title: "不要动"
 	task.10982A0E4B18D039.title: "是"
+	task.16CB59152AB27F74.title: "紫水晶圣所"
 	task.2AC49F469C6665ED.title: "不是必需品"
 	task.2BACD5804B80E9B0.title: "我们在末地发现了这些科技"
 	task.31C653416C932CC3.title: "进入末地"
 	task.3A6230E78077EEAC.title: "返回"
+	task.56B0C246EF2CF9A0.title: "折磨庄园"
+	task.64726A79063CB694.title: "褪色堡垒"
+	task.656B81DB0E46C7E1.title: "褪色的电沼"
 	task.70A21E1FCEB06479.title: "探索"
 	task.730D9A7451CA739E.title: "深渊之井"
 }
