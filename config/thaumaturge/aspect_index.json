@@ -1,7 +1,7 @@
 {
-  "fingerprint": "47818db55b3871e076300434f663113c93ab460b536494a6c0a3e45d919ab1bb",
+  "fingerprint": "045905fd321a557b6e8c5f20401159faafe2a5ceca2c6aa596133379c7f0b537",
   "item_count": 27964,
-  "recipe_count": 35610,
+  "recipe_count": 37215,
   "sections": {
     "base_aspects": "9c69633d1af84586123c8bb636356d7765b7965dfc137c737d1affe48168bd53",
     "items": "98d36b45ad83a16f6d0b4f38cf7762581bd27b635ced3d3cb1f24e2ac55fc2c1",
@@ -22,7 +22,7 @@
     "recipes/astral_dimension": "f3ed04e145611a77db493ed715014008bfe68aafa33763df9660cbda555f0585",
     "recipes/astralsorcery": "e956bc29a6c4c27679b520fca15d67098003e63a77c89c09458fc9a1e7727951",
     "recipes/betterend": "1cd379ed243fe397f3e901685a611e5cf80b3e90e60a2106d306097d333ede89",
-    "recipes/botania": "081902e637cc7a99b4814f5c8939ee45be7462bad9e7e15f0923feea46742462",
+    "recipes/botania": "c235506853b97c014ed6e2aab4edf76cd96e988d617208e81d794f4387d594e0",
     "recipes/buildinggadgets2": "8e8c78b0c9b82e887c9b30b82b86307fb827bb22076877db7bd2969a35ad02bc",
     "recipes/carrote": "f9d10a68c3e09d711051aa4bed5e5b5a66ce28ecbd7e8697c986a8e6b5f9d71e",
     "recipes/cb_microblock": "d0f072b84e6b9c769f43dd70f28a74763d06963a5a1298586b507d39f8b7981c",
@@ -82,7 +82,7 @@
     "recipes/patchouli": "1116f504714609aee7c0388659f56e48a6297dabfc4a340090c11ea639d7817b",
     "recipes/pipez": "92add47d17c309ad5d22e029b5f474332fb823c2c6ff83a430cbbf296a62569e",
     "recipes/pipez_optimizer": "8854933aef4cca7c9e0fbde959c2154fab0e7f7a327ec590e3faab431d4a9e9f",
-    "recipes/pneumaticcraft": "316344143e97388e1af2ebb9e87f184efe88fd7b966233682faa120eca1d1ac4",
+    "recipes/pneumaticcraft": "001c9827efd88b65373ca5a04580d2aa25707f334323881eff35849d22940aea",
     "recipes/projectred_core": "1119b88792cd829f897976fa554364f6f58d7e4427548b5cbf095581a8c49691",
     "recipes/projectred_integration": "6cb1f857abb4ac1405f100a8c70390bd8d161812d92e12047ca8fae91e40f0e1",
     "recipes/projectred_transmission": "1795939c91552a092a459015af232deddc22549597cffef718e62cf1c38206ce",
@@ -330,7 +330,7 @@
       },
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 21
+        "amount": 23
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -803,7 +803,7 @@
     "appliedpneumatics:me_amadron_process_station": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 27
+        "amount": 29
       },
       {
         "aspect": "thaumaturge:aqua",
@@ -819,6 +819,24 @@
       {
         "aspect": "thaumaturge:fabrico",
         "amount": 22
+      }
+    ],
+    "pneumaticcraft:radiation_shielding_upgrade": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 13
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 13
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 9
       }
     ],
     "spectrum:ominous_sapling": [
@@ -1090,6 +1108,24 @@
       },
       {
         "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "nuclearcraftneohaul:tough_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "actuallyadditions:teleport_staff": [
@@ -1471,6 +1507,12 @@
       },
       {
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "betterend:terminite_stairs": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 500
       }
     ],
     "extendedae_plus:quantum_storage_core": [
@@ -2269,10 +2311,22 @@
         "amount": 2
       }
     ],
-    "seroka_hole:hole_moussier_hanging_sign": [
+    "mekanismtools:refined_obsidian_shovel": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 3
+        "amount": 41
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 41
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 41
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 41
       },
       {
         "aspect": "thaumaturge:herba",
@@ -2761,13 +2815,19 @@
         "aspect": "thaumaturge:praecantatio"
       }
     ],
-    "industrialupgrade:basemachine3/minipanel": [
+    "betterend:crystalite_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 2
-      }
-    ],
-    "betterend:crystalite_boots": [
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -3024,6 +3084,24 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
+    "create:cardboard_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      }
+    ],
     "spectrum:green_fence_gate": [
       {
         "aspect": "thaumaturge:herba",
@@ -3092,6 +3170,20 @@
       {
         "aspect": "thaumaturge:perditio",
         "amount": 297
+      }
+    ],
+    "pneumaticcraft:regulator_tube_module": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 33
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 10
       }
     ],
     "industrialupgrade:crafting_elements/crafting_10_element": [
@@ -4047,32 +4139,32 @@
     ],
     "botania:terrasteel_leggings": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 45
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 21
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 51
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:perditio",
         "amount": 7
       },
       {
-        "aspect": "thaumaturge:tenebrae",
-        "amount": 3
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 92
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 22
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -4298,31 +4390,19 @@
         "amount": 53
       }
     ],
-    "rftoolsutility:crafter2": [
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 18
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 52
-      },
+    "seroka_hole:hole_jambieres_sucorail": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 25
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:sensus"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:desiderium"
-      }
-    ],
-    "seroka_hole:hole_jambieres_sucorail": [
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 16
@@ -4845,26 +4925,16 @@
     ],
     "betterend:elytra_armored": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 28
-      }
-    ],
-    "projectred_integration:invert_cell_gate": [
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 13
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 13
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 29
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:metallum",
-        "amount": 2
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:herba"
@@ -5042,6 +5112,24 @@
       {
         "aspect": "thaumaturge:permutatio",
         "amount": 11
+      }
+    ],
+    "masterfulbotany:alfsteel_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "botania:white_iridescent_planks": [
@@ -5606,6 +5694,24 @@
         "amount": 30
       }
     ],
+    "thaumaturge:crimson_ranger_legs": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 20
+      }
+    ],
     "botania:toggle_light_relay": [
       {
         "aspect": "thaumaturge:bestia"
@@ -5875,11 +5981,15 @@
     "kubejs:selenium_rectifier_block": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 135
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:permutatio",
@@ -6040,12 +6150,12 @@
         "amount": 66
       },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 6
+        "aspect": "thaumaturge:vitreus",
+        "amount": 20
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 8
+        "aspect": "thaumaturge:terra",
+        "amount": 6
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -7690,6 +7800,24 @@
         "amount": 5
       }
     ],
+    "mekanismtools:steel_chestplate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 32
+      }
+    ],
     "spectrum:black_materia": [
       {
         "aspect": "thaumaturge:terra",
@@ -8196,6 +8324,10 @@
       {
         "aspect": "thaumaturge:lux",
         "amount": 67
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "extrabotany:shadow_warrior_helmet": [
@@ -8462,6 +8594,24 @@
         "amount": 25
       }
     ],
+    "ae2lt:celestweave_oculus": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
     "seroka_hole:hole_email_lumiere": [
       {
         "aspect": "thaumaturge:aqua",
@@ -8570,16 +8720,16 @@
         "amount": 7
       },
       {
-        "aspect": "thaumaturge:ordo",
-        "amount": 3
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 67
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 22
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -8617,17 +8767,19 @@
         "aspect": "thaumaturge:potentia"
       }
     ],
-    "spectrum:lime_pressure_plate": [
+    "astral_dimension:supreme_helmet": [
       {
-        "aspect": "thaumaturge:machina",
-        "amount": 5
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:sensus",
-        "amount": 5
-      }
-    ],
-    "astral_dimension:supreme_helmet": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
@@ -8927,15 +9079,16 @@
         "amount": 6
       },
       {
-        "aspect": "thaumaturge:alienis",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 27
       },
       {
-        "aspect": "thaumaturge:motus",
-        "amount": 4
+        "aspect": "thaumaturge:potentia",
+        "amount": 18
       },
       {
-        "aspect": "thaumaturge:metallum"
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
       },
       {
         "aspect": "thaumaturge:desiderium"
@@ -9565,19 +9718,19 @@
     "pneumaticcraft:liquid_hopper": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 9
+        "amount": 39
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
+        "aspect": "thaumaturge:permutatio",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 7
       },
       {
         "aspect": "thaumaturge:machina",
         "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 7
       },
       {
         "aspect": "thaumaturge:vacuos",
@@ -13902,6 +14055,24 @@
         "aspect": "thaumaturge:ignis"
       }
     ],
+    "seroka_hole:hole_bottes_luciole": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "industrialupgrade:gas_reactor/adv_gas_casing": [
       {
         "aspect": "thaumaturge:metallum",
@@ -13980,6 +14151,24 @@
       {
         "aspect": "thaumaturge:ordo",
         "amount": 3
+      }
+    ],
+    "seroka_hole:hole_casque_grimpe": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
       }
     ],
     "industrialupgrade:basemachine3/per_solar_destiller": [
@@ -14960,18 +15149,16 @@
     ],
     "seroka_hole:hole_jambieres_belette": [
       {
-        "aspect": "thaumaturge:praemunio",
+        "aspect": "thaumaturge:metallum",
         "amount": 24
-      }
-    ],
-    "qmd:accelerator_cooler_slime": [
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 30
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 30
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:alkimia",
@@ -15605,20 +15792,19 @@
         "amount": 3
       }
     ],
-    "seroka_hole:hole_banniere_ocre": [
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 67
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 22
-      },
-      {
-        "aspect": "thaumaturge:herba"
-      }
-    ],
     "seroka_hole:hole_plastron_cornelanterne": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
@@ -15676,13 +15862,48 @@
         "amount": 2
       }
     ],
-    "nuclearcraftneohaul:nitrogen_fission_gas_cooler_port": [
+    "botania:floating_manastar": [
       {
-        "aspect": "thaumaturge:potentia",
-        "amount": 10
+        "aspect": "thaumaturge:sensus",
+        "amount": 7
       },
       {
-        "aspect": "thaumaturge:metallum"
+        "aspect": "thaumaturge:lux",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "aspect": "thaumaturge:praecantatio"
+      }
+    ],
+    "seroka_hole:hole_jambieres_cerf_feu": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
+    "spectrum:cyan_fence": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 5
       }
     ],
     "ae2:chest": [
@@ -15764,18 +15985,16 @@
     ],
     "industrialupgrade:armour/adv_lappack": [
       {
-        "aspect": "thaumaturge:praemunio",
+        "aspect": "thaumaturge:metallum",
         "amount": 24
-      }
-    ],
-    "pneumaticcraft:pneumatic_helmet": [
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 78
       },
       {
-        "aspect": "thaumaturge:bestia",
-        "amount": 9
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -15784,20 +16003,20 @@
     ],
     "thaumicenergistics_ce:fluix_brain": [
       {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 12
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:exanimis",
-        "amount": 4
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 4
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 4
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
       }
     ],
     "projectred_integration:not_gate": [
@@ -17089,6 +17308,31 @@
         "amount": 30
       }
     ],
+    "mekanismtools:refined_glowstone_sword": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 12
+      }
+    ],
     "industrialupgrade:crafting_elements/crafting_225_element": [
       {
         "aspect": "thaumaturge:ignis",
@@ -18202,9 +18446,22 @@
         "amount": 16
       }
     ],
-    "seroka_hole:hole_pelle_solcite": [
+    "mekanismtools:steel_leggings": [
       {
-        "aspect": "thaumaturge:herba"
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
       }
     ],
     "industrialupgrade:basemachine3/bio_furnace": [
@@ -19270,6 +19527,31 @@
         "amount": 82
       }
     ],
+    "mekanismtools:refined_obsidian_sword": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 82
+      },
+      {
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 36
+      }
+    ],
     "neovitae:rune_2_orb": [
       {
         "aspect": "thaumaturge:metallum",
@@ -20305,18 +20587,16 @@
     ],
     "ae2cs:resonating_crystal_hoe": [
       {
-        "aspect": "thaumaturge:instrumentum",
-        "amount": 16
-      }
-    ],
-    "minecraft:pufferfish": [
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 5
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 5
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:aqua",
@@ -21149,33 +21429,28 @@
     ],
     "pneumaticcraft:wall_lamp_inverted_lime": [
       {
-        "aspect": "thaumaturge:potentia"
+        "aspect": "thaumaturge:metallum",
+        "amount": 65
       },
       {
-        "aspect": "thaumaturge:sensus",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 17
       },
       {
-        "aspect": "thaumaturge:lux",
-        "amount": 7
-      }
-    ],
-    "thaumaturge:fortress_chest": [
+        "aspect": "thaumaturge:ignis",
+        "amount": 12
+      },
       {
         "aspect": "thaumaturge:metallum",
         "amount": 115
       },
       {
         "aspect": "thaumaturge:praecantatio",
-        "amount": 12
+        "amount": 3
       },
       {
         "aspect": "thaumaturge:terra",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 28
+        "amount": 3
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -21184,6 +21459,11 @@
       {
         "aspect": "thaumaturge:bestia",
         "amount": 3
+      }
+    ],
+    "pneumaticcraft:wall_lamp_inverted_lime": [
+      {
+        "aspect": "thaumaturge:potentia"
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -21897,6 +22177,38 @@
         "amount": 45
       }
     ],
+    "minecraft:big_dripleaf": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      }
+    ],
+    "mekanism:module_frost_walker_unit": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 27
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 13
+      }
+    ],
     "minecraft:music_disc_far": [
       {
         "aspect": "thaumaturge:sensus",
@@ -22142,6 +22454,24 @@
       },
       {
         "aspect": "thaumaturge:victus"
+      }
+    ],
+    "nuclearcraftneohaul:boron_chestplate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 28
       }
     ],
     "neoecoae:crafting_vent": [
@@ -22735,6 +23065,24 @@
         "amount": 2
       }
     ],
+    "seroka_hole:hole_jambieres_coconnelle": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 20
+      }
+    ],
     "nuclearcraftneohaul:basic_lithium_ion_battery": [
       {
         "aspect": "thaumaturge:potentia",
@@ -23276,23 +23624,18 @@
         "amount": 8
       }
     ],
-    "minecraft:short_grass": [
+    "astral_dimension:tormented_boots": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
-      {
-        "aspect": "thaumaturge:aer"
-      }
-    ],
-    "mmcr:energy_output_hatch_ultimate": [
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 500
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:ordo",
-        "amount": 38
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:machina",
@@ -26258,17 +26601,24 @@
         "amount": 5
       }
     ],
-    "minecraft:lectern": [
+    "spectrum:polished_blackslag_slab": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 25
-      },
-      {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 18
+        "aspect": "thaumaturge:terra"
       }
     ],
-    "spectrum:polished_blackslag_slab": [
+    "ae2lt:phase_lock_projection_head": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:terra"
       }
@@ -26592,12 +26942,20 @@
     ],
     "pneumaticcraft:gas_lift": [
       {
-        "aspect": "thaumaturge:metallum",
-        "amount": 9
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 39
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 7
       },
       {
         "aspect": "thaumaturge:terra",
@@ -27149,11 +27507,15 @@
     "pneumaticcraft:small_tank": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 12
+        "amount": 52
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 3
+        "aspect": "thaumaturge:permutatio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 10
       }
     ],
     "betterend:umbrella_tree_chest": [
@@ -27561,6 +27923,24 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 3
+      }
+    ],
+    "seroka_hole:hole_bottes_feutrees": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
       }
     ],
     "rechiseled:chisel": [
@@ -29701,18 +30081,16 @@
         "amount": 8
       },
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 13
-      }
-    ],
-    "mekanism:basic_induction_cell": [
-      {
         "aspect": "thaumaturge:potentia",
-        "amount": 22
+        "amount": 18
       },
       {
-        "aspect": "thaumaturge:metallum",
-        "amount": 16
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 13
       }
     ],
     "industrialupgrade:crafting_elements/crafting_324_element": [
@@ -30197,6 +30575,24 @@
       {
         "aspect": "thaumaturge:lux",
         "amount": 5
+      }
+    ],
+    "seroka_hole:hole_jambieres_renard_feu": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
       }
     ],
     "create_crystal_industry:lapis_budding": [
@@ -31939,27 +32335,19 @@
         "amount": 14
       }
     ],
-    "botania:floating_shulk_me_not": [
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 7
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 8
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:victus"
-      },
-      {
-        "aspect": "thaumaturge:praecantatio"
-      }
-    ],
     "seroka_hole:hole_plastron_mimoroche": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 20
@@ -33157,6 +33545,10 @@
     ],
     "pneumaticcraft:sentry_turret": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 8
       },
@@ -33373,19 +33765,19 @@
         "amount": 7
       },
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 13
-      }
-    ],
-    "netherexp:soul_magma_block": [
+        "aspect": "thaumaturge:metallum",
+        "amount": 34
+      },
       {
         "aspect": "thaumaturge:alkimia"
       },
       {
-        "aspect": "thaumaturge:ignis"
+        "aspect": "thaumaturge:potentia",
+        "amount": 25
       },
       {
-        "aspect": "thaumaturge:terra"
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
       },
       {
         "aspect": "thaumaturge:spiritus"
@@ -33667,6 +34059,24 @@
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 3
+      }
+    ],
+    "seroka_hole:hole_casque_guettemare": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
       }
     ],
     "minecraft:stripped_birch_wood": [
@@ -34155,6 +34565,10 @@
         "amount": 20
       },
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 15
       },
@@ -34164,9 +34578,6 @@
       },
       {
         "aspect": "thaumaturge:fabrico"
-      },
-      {
-        "aspect": "thaumaturge:vitreus"
       },
       {
         "aspect": "thaumaturge:ordo"
@@ -34670,21 +35081,19 @@
         "amount": 15
       }
     ],
-    "industrialupgrade:basemachine3/steam_converter": [
+    "nuclearcraftneohaul:boron_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 2
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 5
+        "amount": 16
       },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 9
-      }
-    ],
-    "nuclearcraftneohaul:boron_helmet": [
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -35477,6 +35886,12 @@
         "aspect": "thaumaturge:vitreus"
       }
     ],
+    "betterend:thallasium_anvil": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 500
+      }
+    ],
     "industrialupgrade:steam_boiler/steam_boiler_casing": [
       {
         "aspect": "thaumaturge:metallum",
@@ -35686,6 +36101,24 @@
         "amount": 9
       }
     ],
+    "create:cardboard_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      }
+    ],
     "thaumaturgetinker:focus_xp_drain": [
       {
         "aspect": "thaumaturge:alienis",
@@ -35757,6 +36190,10 @@
       }
     ],
     "pneumaticcraft:charging_station": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
       {
         "aspect": "thaumaturge:aqua",
         "amount": 11
@@ -36162,11 +36599,15 @@
     "psi:cad_battery_extended": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 18
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 7
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       }
     ],
     "seroka_hole:hole_moussier_slab": [
@@ -37429,6 +37870,9 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       }
     ],
     "industrialupgrade:crafting_elements/crafting_440_element": [
@@ -37824,6 +38268,24 @@
       {
         "aspect": "thaumaturge:ordo",
         "amount": 5
+      }
+    ],
+    "astral_dimension:astranite_armor_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 20
       }
     ],
     "industrialupgrade:basemachine3/oil_purifier": [
@@ -39666,8 +40128,21 @@
         "amount": 18
       },
       {
-        "aspect": "thaumaturge:potentia",
-        "amount": 8
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 5
+      }
+    ],
+    "netherexp:polished_basalt_brick_slab": [
+      {
+        "aspect": "thaumaturge:terra"
       }
     ],
     "computercraft:computer_normal": [
@@ -42640,6 +43115,9 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       }
     ],
     "qmd:particle_chamber_glass": [
@@ -43831,21 +44309,16 @@
     ],
     "sfm:tunnelled_cable": [
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 36
+        "aspect": "thaumaturge:potentia",
+        "amount": 34
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 27
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:vacuos"
-      }
-    ],
-    "mekanism:module_jetpack_unit": [
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 16
+        "amount": 18
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -44895,13 +45368,37 @@
         "amount": 2
       }
     ],
-    "mekanism:ingot_refined_obsidian": [
+    "seroka_hole:hole_casque_rodeur": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
-        "amount": 55
+        "amount": 8
       }
     ],
-    "seroka_hole:hole_casque_rodeur": [
+    "mekanism:ingot_refined_obsidian": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 55
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 55
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 55
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 8
@@ -45386,16 +45883,6 @@
       {
         "aspect": "thaumaturge:herba",
         "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 20
-      }
-    ],
-    "ae2cs:quartz_grindstone": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 56
       }
     ],
     "industrialupgrade:basemachine3/per_comb_pump": [
@@ -46373,6 +46860,24 @@
         "amount": 5
       }
     ],
+    "industrialupgrade:armour/spectral_chestplate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
     "elementalcraft:shrine_upgrade_translocation": [
       {
         "aspect": "thaumaturge:metallum",
@@ -46644,14 +47149,20 @@
     ],
     "mekanism:module_hydraulic_propulsion_unit": [
       {
+        "aspect": "thaumaturge:metallum",
+        "amount": 45
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 30
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 30
+      },
+      {
         "aspect": "thaumaturge:praemunio",
         "amount": 13
-      }
-    ],
-    "betterend:lucernia_chest": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 30
       }
     ],
     "mmcr:item_input_bus_basic": [
@@ -46930,14 +47441,16 @@
     ],
     "seroka_hole:hole_jambieres_floracaille": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 20
-      }
-    ],
-    "minecraft:stone_brick_stairs": [
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 5
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ordo",
@@ -60805,6 +61318,30 @@
         "amount": 2
       }
     ],
+    "industrialupgrade:crafting_elements/crafting_584_element": [
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 22
+      }
+    ],
+    "seroka_hole:hole_casque_rhizorite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "actuallyadditions:travelers_sack": [
       {
         "aspect": "thaumaturge:bestia",
@@ -60969,12 +61506,18 @@
         "aspect": "thaumaturge:herba"
       }
     ],
-    "projectred_transmission:white_framed_insulated_wire": [
+    "seroka_hole:hole_jambieres_jaillisseur": [
       {
-        "aspect": "thaumaturge:victus"
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:mortuus"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:herba"
@@ -62296,7 +62839,7 @@
       },
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 11
+        "amount": 13
       },
       {
         "aspect": "thaumaturge:machina",
@@ -62357,20 +62900,19 @@
         "amount": 22
       }
     ],
-    "thaumaturge:research_table": [
-      {
-        "aspect": "thaumaturge:instrumentum"
-      },
-      {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 10
-      }
-    ],
     "seroka_hole:hole_jambieres_racinon": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 20
@@ -62435,10 +62977,22 @@
         "amount": 2
       }
     ],
-    "embers:fluid_pipe": [
+    "extrabotany:shadow_warrior_chestplate": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 2
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
       }
     ],
     "qmd:beam_dump_controller": [
@@ -63797,6 +64351,32 @@
         "amount": 2
       }
     ],
+    "mekanism:module_elytra_unit": [
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 27
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 13
+      }
+    ],
     "netherexp:waxen_soul_glass": [
       {
         "aspect": "thaumaturge:aqua"
@@ -64437,6 +65017,42 @@
         "amount": 4
       }
     ],
+    "industrialupgrade:basemachine3/per_quantum_storage": [
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 41
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 13
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
+      }
+    ],
+    "nuclearcraftneohaul:boron_nitride_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "neovitae:orb_filling_link": [
       {
         "aspect": "thaumaturge:metallum",
@@ -64465,6 +65081,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
       }
     ],
     "rftoolsutility:waterbreathing_module": [
@@ -64632,6 +65252,9 @@
       },
       {
         "aspect": "thaumaturge:desiderium"
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -64854,6 +65477,24 @@
         "amount": 16
       }
     ],
+    "minecraft:netherite_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
     "actuallyadditions:drill_light_blue": [
       {
         "aspect": "thaumaturge:vitreus",
@@ -64904,6 +65545,24 @@
       },
       {
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "seroka_hole:hole_casque_happevoile": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
       }
     ],
     "betterend:terminite_door": [
@@ -65038,6 +65697,24 @@
       {
         "aspect": "thaumaturge:metallum",
         "amount": 4
+      }
+    ],
+    "ad_astra:netherite_space_pants": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 28
       }
     ],
     "create_crystal_industry:rose_quartz_cluster": [
@@ -65330,15 +66007,15 @@
     "create:redstone_link": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 43
-      },
-      {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 6
+        "amount": 24
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 5
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:herba"
@@ -65532,6 +66209,10 @@
         "amount": 3
       },
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      },
+      {
         "aspect": "thaumaturge:metallum",
         "amount": 16
       },
@@ -65692,15 +66373,13 @@
         "amount": 25
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 25
+        "aspect": "thaumaturge:potentia",
+        "amount": 12
       },
       {
-        "aspect": "thaumaturge:praemunio",
+        "aspect": "thaumaturge:ignis",
         "amount": 12
-      }
-    ],
-    "seroka_hole:hole_bottes_sucorail": [
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 4
@@ -65714,6 +66393,24 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 2
+      }
+    ],
+    "seroka_hole:hole_bottes_sucorail": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
       }
     ],
     "enderio:glider": [
@@ -66069,6 +66766,10 @@
     ],
     "pneumaticcraft:reinforced_air_canister_array": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 33
       }
@@ -66297,15 +66998,23 @@
     "pneumaticcraft:fluid_mixer": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 27
+        "amount": 117
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 6
+        "aspect": "thaumaturge:permutatio",
+        "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 22
       },
       {
         "aspect": "thaumaturge:terra",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "industrialupgrade:reactormodules/componentvent1": [
@@ -66472,6 +67181,9 @@
       {
         "aspect": "thaumaturge:permutatio",
         "amount": 11
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -68334,6 +69046,24 @@
         "amount": 6
       }
     ],
+    "industrialupgrade:armour/hazmatchest": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 16
+      }
+    ],
     "elementalcraft:springaline_lantern": [
       {
         "aspect": "thaumaturge:aqua",
@@ -69718,8 +70448,14 @@
     ],
     "betterend:thallasium_slab": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 91
+        "aspect": "thaumaturge:aversio",
+        "amount": 182
+      }
+    ],
+    "betterend:aeternium_pickaxe": [
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 16
       }
     ],
     "spectrum:weeping_gala_button": [
@@ -69771,7 +70507,7 @@
     "pneumaticcraft:assembly_laser": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 3
+        "amount": 6
       },
       {
         "aspect": "thaumaturge:terra",
@@ -69788,15 +70524,9 @@
         "amount": 3
       },
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 13
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
-      {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 3
-      }
-    ],
-    "pneumaticcraft:pneumatic_chestplate": [
       {
         "aspect": "thaumaturge:potentia",
         "amount": 78
@@ -70381,6 +71111,9 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       }
     ],
     "industrialupgrade:colonial_building/high_house": [
@@ -70411,8 +71144,14 @@
         "amount": 18
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 42
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
+    "thaumicbases:enderlogs": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 20
       }
     ],
     "netherexp:claret_button": [
@@ -70936,18 +71675,16 @@
     ],
     "roots:antler_hat": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 12
-      }
-    ],
-    "astral_dimension:gloomy_obsidian": [
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 3
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:tenebrae",
@@ -71306,17 +72043,19 @@
         "amount": 5
       }
     ],
-    "spectrum:amethyst_pillar": [
+    "mekanism:nugget_refined_glowstone": [
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 33
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
       },
       {
-        "aspect": "thaumaturge:auram",
-        "amount": 13
-      }
-    ],
-    "mekanism:nugget_refined_glowstone": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 6
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 6
@@ -71338,18 +72077,18 @@
         "amount": 30
       }
     ],
-    "industrialforegoing:dissolution_chamber": [
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 18
-      },
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 75
-      },
+    "seroka_hole:hole_plastron_happevoile": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 19
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -71870,6 +72609,10 @@
       {
         "aspect": "thaumaturge:alkimia",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
       },
       {
         "aspect": "thaumaturge:metallum",
@@ -73539,6 +74282,60 @@
         "aspect": "thaumaturge:sensus"
       }
     ],
+    "mekanismtools:osmium_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 16
+      }
+    ],
+    "merequester:requester_terminal": [
+      {
+        "aspect": "thaumaturge:sensus"
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 66
+      },
+      {
+        "aspect": "thaumaturge:potentia"
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:auram"
+      }
+    ],
+    "create_nested_factory:nested_factory": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:fabrico"
+      }
+    ],
     "thaumicbases:ukulele_love": [
       {
         "aspect": "thaumaturge:herba",
@@ -73788,29 +74585,19 @@
         "amount": 20
       }
     ],
-    "mekanism:electrolytic_separator": [
+    "mekanism:quantum_entangloporter": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 65
+        "amount": 176
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 165
       },
       {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 3
+        "aspect": "thaumaturge:ignis",
+        "amount": 165
       },
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 8
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 16
-      }
-    ],
-    "mekanism:quantum_entangloporter": [
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 165
@@ -73823,6 +74610,16 @@
         "aspect": "thaumaturge:motus",
         "amount": 33
       },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 19
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 8
+      }
+    ],
+    "mekanism:electrolytic_separator": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 11
@@ -76557,6 +77354,10 @@
       {
         "aspect": "thaumaturge:machina",
         "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
       }
     ],
     "extrautilitiesreborn:reinforced_drum": [
@@ -77422,6 +78223,9 @@
       }
     ],
     "pneumaticcraft:volume_upgrade": [
+      {
+        "aspect": "thaumaturge:vitreus"
+      },
       {
         "aspect": "thaumaturge:potentia",
         "amount": 11
@@ -78294,6 +79098,24 @@
       {
         "aspect": "thaumaturge:ordo",
         "amount": 5
+      }
+    ],
+    "astral_dimension:astranite_armor_chestplate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
       }
     ],
     "botania:living_root": [
@@ -80093,7 +80915,19 @@
         "amount": 5
       }
     ],
-    "industrialupgrade:armour/ruby_chestplate": [
+    "mekanism:module_radiation_shielding_unit": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 27
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 28
@@ -80121,10 +80955,22 @@
         "amount": 6
       }
     ],
-    "hexalia:willow_log": [
+    "industrialupgrade:armour/ruby_chestplate": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 20
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 28
       }
     ],
     "spectrum:ebony_noxwood_trapdoor": [
@@ -81038,34 +81884,15 @@
       },
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 93
+        "amount": 45
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 2
+        "amount": 30
       },
       {
-        "aspect": "thaumaturge:herba"
-      },
-      {
-        "aspect": "thaumaturge:sensus"
-      },
-      {
-        "aspect": "thaumaturge:lux"
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 22
-      }
-    ],
-    "mekanism:module_locomotive_boosting_unit": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 58
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 58
+        "aspect": "thaumaturge:ignis",
+        "amount": 30
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -81306,6 +82133,18 @@
       {
         "aspect": "thaumaturge:aversio",
         "amount": 12
+      }
+    ],
+    "betterend:terminite_bulb_lantern_purple": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 58
+      },
+      {
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "aspect": "thaumaturge:praecantatio"
       }
     ],
     "betterend:thallasium_bulb_lantern_white": [
@@ -82060,6 +82899,10 @@
         "amount": 6
       },
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      },
+      {
         "aspect": "thaumaturge:vacuos",
         "amount": 11
       },
@@ -82103,7 +82946,41 @@
         "aspect": "thaumaturge:sensus"
       }
     ],
+    "mekanism:meka_tool": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 59
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 47
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 30
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 30
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 4
+      }
+    ],
     "minecraft:netherite_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -82131,6 +83008,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
       },
       {
         "aspect": "thaumaturge:aqua",
@@ -82164,6 +83045,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
       },
       {
         "aspect": "thaumaturge:vacuos",
@@ -82429,6 +83314,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
       },
       {
         "aspect": "thaumaturge:desiderium"
@@ -83094,7 +83983,7 @@
     "appliedpneumatics:security_card": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 8
+        "amount": 9
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -83859,12 +84748,19 @@
         "amount": 7
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 3
+        "aspect": "thaumaturge:vitreus"
       },
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 9
+        "amount": 39
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 7
       }
     ],
     "create:framed_glass_door": [
@@ -84139,6 +85035,12 @@
       },
       {
         "aspect": "thaumaturge:herba"
+      }
+    ],
+    "pneumaticcraft:assembly_controller": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "thaumaturge:golem_bell": [
@@ -84551,6 +85453,18 @@
     "industrialupgrade:research_lens/lens_5": [
       {
         "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "betterend:thallasium_bulb_lantern_pink": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 57
+      },
+      {
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "aspect": "thaumaturge:praecantatio"
       }
     ],
     "minecraft:blaze_powder": [
@@ -87023,6 +87937,30 @@
         "amount": 36
       }
     ],
+    "betterend:iron_bulb_lantern_light_blue": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:herba"
+      },
+      {
+        "aspect": "thaumaturge:sensus"
+      }
+    ],
+    "betterend:thallasium_bulb_lantern_black": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 57
+      },
+      {
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "aspect": "thaumaturge:bestia"
+      }
+    ],
     "mmcr:ae2_me_async_output_interface": [
       {
         "aspect": "thaumaturge:metallum",
@@ -87885,6 +88823,24 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "mekanism:nugget_steel": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "industrialupgrade:armour/bronze_helmet": [
       {
         "aspect": "thaumaturge:praemunio",
@@ -88226,6 +89182,24 @@
       {
         "aspect": "thaumaturge:victus",
         "amount": 10
+      }
+    ],
+    "roots:beetle_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
       }
     ],
     "seroka_hole:hole_pierre_faille_pavee_muret": [
@@ -90124,6 +91098,9 @@
         "aspect": "thaumaturge:sensus"
       },
       {
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 11
       },
@@ -90882,9 +91859,39 @@
         "amount": 3
       }
     ],
-    "seroka_hole:hole_casque_mycorite": [
+    "botania:mana_quartz_stairs": [
       {
-        "aspect": "thaumaturge:praemunio",
+        "aspect": "thaumaturge:vitreus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 3
+      }
+    ],
+    "pneumaticcraft:huge_tank": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 207
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 30
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 84
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 135
+      },
+      {
+        "aspect": "thaumaturge:potentia",
         "amount": 8
       }
     ],
@@ -90935,36 +91942,18 @@
         "amount": 11
       }
     ],
-    "botania:mana_quartz_stairs": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 3
-      }
-    ],
-    "pneumaticcraft:huge_tank": [
+    "seroka_hole:hole_casque_mycorite": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 207
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:tenebrae",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 84
-      },
-      {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 135
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -92222,6 +93211,24 @@
         "amount": 7
       }
     ],
+    "astral_dimension:tormented_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 20
+      }
+    ],
     "roots:mossy_runestone_wall": [
       {
         "aspect": "thaumaturge:terra",
@@ -93090,16 +94097,16 @@
         "amount": 48
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 10
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 53
+        "amount": 51
       },
       {
-        "aspect": "thaumaturge:vitium",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 21
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 26
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -93180,19 +94187,10 @@
       {
         "aspect": "thaumaturge:exanimis",
         "amount": 3
-      }
-    ],
-    "mmcr:surface_grinder_controller": [
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 2
       },
       {
         "aspect": "thaumaturge:victus",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:alkimia"
+        "amount": 9
       }
     ],
     "minecraft:packed_ice": [
@@ -94442,13 +95440,37 @@
         "aspect": "thaumaturge:praecantatio"
       }
     ],
-    "industrialupgrade:armour/volcano_hazmat_helmet": [
+    "industrialupgrade:armour/per_lappack": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 4
       }
     ],
-    "industrialupgrade:armour/per_lappack": [
+    "industrialupgrade:armour/volcano_hazmat_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
@@ -95176,6 +96198,30 @@
         "amount": 18
       }
     ],
+    "seroka_hole:hole_plastron_arpenteur": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 20
+      }
+    ],
+    "industrialupgrade:wiring_storage/ult_mfsu": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 3
+      }
+    ],
     "mmcr:item_output_bus_advanced": [
       {
         "aspect": "thaumaturge:permutatio",
@@ -95679,6 +96725,24 @@
         "amount": 3
       }
     ],
+    "seroka_hole:hole_plastron_belette": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 28
+      }
+    ],
     "extendedae_plus:channel_card": [
       {
         "aspect": "thaumaturge:vitreus",
@@ -95909,33 +96973,16 @@
     ],
     "astral_dimension:void_trophy_stone_sword": [
       {
-        "aspect": "thaumaturge:herba"
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:aversio",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 2
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:tenebrae",
-        "amount": 2
-      }
-    ],
-    "botania:manasteel_helmet_revealing": [
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 42
-      },
-      {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 13
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -96042,14 +97089,16 @@
     ],
     "betterend:terminite_chestplate": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 28
-      }
-    ],
-    "industrialupgrade:crafting_elements/crafting_206_element": [
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 22
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -96208,7 +97257,7 @@
       },
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 6
+        "amount": 8
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -96861,6 +97910,24 @@
         "aspect": "thaumaturge:herba"
       }
     ],
+    "seroka_hole:hole_plastron_racinon": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
     "ad_astra:small_blue_industrial_lamp": [
       {
         "aspect": "thaumaturge:sensus"
@@ -97073,6 +98140,9 @@
       {
         "aspect": "thaumaturge:potentia",
         "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       },
       {
         "aspect": "thaumaturge:machina",
@@ -97443,25 +98513,19 @@
         "amount": 15
       }
     ],
-    "thaumicbases:thauminiteboots": [
+    "mekanismtools:refined_glowstone_paxel": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 45
+        "amount": 215
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 15
+        "aspect": "thaumaturge:potentia",
+        "amount": 215
       },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 15
+        "aspect": "thaumaturge:ignis",
+        "amount": 215
       },
-      {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 12
-      }
-    ],
-    "mekanismtools:refined_glowstone_paxel": [
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 215
@@ -97477,6 +98541,24 @@
       {
         "aspect": "thaumaturge:instrumentum",
         "amount": 24
+      }
+    ],
+    "thaumicbases:thauminiteboots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "mekanism:resistive_heater": [
@@ -98196,13 +99278,18 @@
         "amount": 20
       }
     ],
-    "ae2:cyan_covered_dense_cable": [
+    "astral_dimension:pajama_chestplate": [
       {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:metallum"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:aqua",
@@ -99572,6 +100659,10 @@
     ],
     "pneumaticcraft:vacuum_module": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 7
+      },
+      {
         "aspect": "thaumaturge:metallum",
         "amount": 33
       },
@@ -100678,6 +101769,24 @@
         "amount": 11
       }
     ],
+    "ae2lt:phase_lock_projection": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 48
+      }
+    ],
     "betterend:lucernia_chair": [
       {
         "aspect": "thaumaturge:herba",
@@ -101061,6 +102170,16 @@
       {
         "aspect": "thaumaturge:permutatio",
         "amount": 3
+      }
+    ],
+    "pneumaticcraft:vortex_tube": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 7
       }
     ],
     "mekanism:ultimate_tier_installer": [
@@ -101485,6 +102604,24 @@
         "amount": 6
       }
     ],
+    "seroka_hole:hole_casque_floracaille": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "minecraft:tropical_fish_bucket": [
       {
         "aspect": "thaumaturge:vacuos",
@@ -101665,6 +102802,9 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       }
     ],
     "minecraft:potato": [
@@ -102119,72 +103259,53 @@
         "amount": 22
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 5
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 19
-      },
-      {
-        "aspect": "thaumaturge:vitium",
-        "amount": 9
-      },
-      {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 32
-      },
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 125
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 27
+        "amount": 44
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 8
-      }
-    ],
-    "extrabotany:spear_of_subspace": [
+        "amount": 32
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 9
+      },
       {
         "aspect": "thaumaturge:herba",
-        "amount": 16
+        "amount": 4
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 3
+        "aspect": "thaumaturge:tenebrae"
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:aversio",
-        "amount": 24
-      }
-    ],
-    "elementalcraft:small_container": [
-      {
-        "aspect": "thaumaturge:sensus",
+        "aspect": "thaumaturge:vacuos",
         "amount": 6
       },
       {
-        "aspect": "thaumaturge:lux",
-        "amount": 12
-      },
-      {
         "aspect": "thaumaturge:alienis",
-        "amount": 3
+        "amount": 6
       },
       {
-        "aspect": "thaumaturge:motus",
-        "amount": 3
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 3
+        "aspect": "thaumaturge:victus"
+      },
+      {
+        "aspect": "thaumaturge:vitium"
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 23
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 4
       }
     ],
     "seroka_hole:hole_lit_braise": [
@@ -102741,6 +103862,10 @@
     ],
     "pneumaticcraft:thermal_compressor": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
+      },
+      {
         "aspect": "thaumaturge:machina",
         "amount": 7
       },
@@ -102760,19 +103885,19 @@
     "pneumaticcraft:refinery": [
       {
         "aspect": "thaumaturge:terra",
-        "amount": 4
-      },
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 15
+        "amount": 22
       },
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 9
+        "amount": 78
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
+        "aspect": "thaumaturge:permutatio",
+        "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 15
       }
     ],
     "thaumicenergistics_ce:alchemy_provider": [
@@ -103259,20 +104384,22 @@
         "amount": 12
       },
       {
-        "aspect": "thaumaturge:sensus",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:alienis",
+        "aspect": "thaumaturge:metallum",
         "amount": 2
+      }
+    ],
+    "astral_dimension:pajama_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:motus",
-        "amount": 4
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:metallum"
@@ -103764,13 +104891,19 @@
         "amount": 13
       }
     ],
-    "industrialupgrade:colonial_building/medium_oxygen": [
+    "astral_dimension:harsh_leather_armor_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 3
-      }
-    ],
-    "astral_dimension:harsh_leather_armor_boots": [
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 8
@@ -104854,6 +105987,24 @@
         "aspect": "thaumaturge:victus"
       }
     ],
+    "seroka_hole:hole_casque_jaillisseur": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "minecraft:crimson_trapdoor": [
       {
         "aspect": "thaumaturge:motus",
@@ -105098,6 +106249,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 20
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 5
       }
     ],
     "thaumaturgeadditions:rainbow_scribing_tools": [
@@ -105568,18 +106723,17 @@
     ],
     "mekanismtools:refined_glowstone_shovel": [
       {
-        "aspect": "thaumaturge:praemunio",
+        "aspect": "thaumaturge:metallum",
         "amount": 41
       },
       {
-        "aspect": "thaumaturge:herba"
+        "aspect": "thaumaturge:potentia",
+        "amount": 41
       },
       {
-        "aspect": "thaumaturge:instrumentum",
-        "amount": 16
-      }
-    ],
-    "betterend:dragon_tree_chest": [
+        "aspect": "thaumaturge:ignis",
+        "amount": 41
+      },
       {
         "aspect": "thaumaturge:herba",
         "amount": 30
@@ -105721,6 +106875,12 @@
       },
       {
         "aspect": "thaumaturge:vitreus"
+      }
+    ],
+    "pneumaticcraft:drill_pipe": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "minecraft:flower_banner_pattern": [
@@ -106795,6 +107955,24 @@
         "amount": 4
       }
     ],
+    "industrialupgrade:armour/hazmatboosts": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
+      }
+    ],
     "kubejs:charcoal_furnace": [
       {
         "aspect": "thaumaturge:aqua",
@@ -107653,15 +108831,23 @@
     "pneumaticcraft:medium_tank": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 33
+        "amount": 93
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 4
+        "aspect": "thaumaturge:permutatio",
+        "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 15
       },
       {
         "aspect": "thaumaturge:desiderium",
         "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "extrabotany:element_rune": [
@@ -107819,19 +109005,22 @@
         "aspect": "thaumaturge:aqua"
       },
       {
-        "aspect": "thaumaturge:terra"
+        "aspect": "thaumaturge:perditio",
+        "amount": 101
+      }
+    ],
+    "astral_dimension:pajama_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:humanus"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:victus"
-      },
-      {
-        "aspect": "thaumaturge:perditio"
-      },
-      {
-        "aspect": "thaumaturge:praecantatio"
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -108827,15 +110016,23 @@
     "pneumaticcraft:large_tank": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 49
+        "amount": 139
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 28
+        "aspect": "thaumaturge:permutatio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 22
       },
       {
         "aspect": "thaumaturge:desiderium",
         "amount": 45
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 25
       }
     ],
     "netherexp:blue_stained_redstone_lamp": [
@@ -109344,18 +110541,20 @@
     ],
     "seroka_hole:hole_bottes_critter": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 8
-      }
-    ],
-    "qmd:accelerator_cooler_nether_brick": [
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 60
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 12
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
       }
     ],
     "botania:black_iridescent_slab": [
@@ -109659,14 +110858,34 @@
         "amount": 14
       },
       {
-        "aspect": "thaumaturge:potentia",
-        "amount": 3
+        "aspect": "thaumaturge:tenebrae"
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vitium"
+      }
+    ],
+    "minecraft:glowstone_dust": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 10
       }
     ],
     "appliedpneumatics:volume_card": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 8
+        "amount": 9
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -109720,6 +110939,24 @@
       },
       {
         "aspect": "thaumaturge:praecantatio"
+      }
+    ],
+    "seroka_hole:hole_bottes_plumobulle": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
       }
     ],
     "botania:thunderous_planks": [
@@ -110155,18 +111392,18 @@
         "amount": 2
       }
     ],
-    "minecraft:music_disc_11": [
+    "tconstruct:plate_chestplate": [
       {
-        "aspect": "thaumaturge:sensus",
-        "amount": 15
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:aer",
-        "amount": 5
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 10
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       }
     ],
     "botania:manasteel_sword": [
@@ -112194,6 +113431,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 11
       }
     ],
     "extrabotany:miku_helm": [
@@ -112737,6 +113978,10 @@
       }
     ],
     "pneumaticcraft:charging_module": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 8
+      },
       {
         "aspect": "thaumaturge:aqua",
         "amount": 33
@@ -113301,6 +114546,24 @@
       {
         "aspect": "thaumaturge:praecantatio",
         "amount": 6
+      }
+    ],
+    "create:cardboard_chestplate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
       }
     ],
     "botania:livingwood": [
@@ -114801,28 +116064,43 @@
         "amount": 18
       }
     ],
+    "industrialupgrade:armour/topaz_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "seroka_hole:hole_casque_coconnelle": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 8
       }
     ],
     "botania:infused_stairs": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      }
-    ],
-    "nuclearcraftneohaul:machine_redstone_port": [
-      {
-        "aspect": "thaumaturge:potentia",
-        "amount": 25
-      },
-      {
-        "aspect": "thaumaturge:herba"
-      }
-    ],
-    "nuclearcraftneohaul:carbon_monoxide_fission_gas_cooler": [
       {
         "aspect": "thaumaturge:potentia",
         "amount": 3
@@ -114903,7 +116181,7 @@
     "appliedpneumatics:me_pressure_interface_block": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 8
+        "amount": 9
       },
       {
         "aspect": "thaumaturge:terra",
@@ -115167,6 +116445,10 @@
       {
         "aspect": "thaumaturge:praecantatio",
         "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "tconstruct:greenheart_log": [
@@ -115463,17 +116745,19 @@
         "amount": 32
       }
     ],
-    "betterend:umbrella_tree_boat": [
+    "mekmm:large_wind_generator": [
       {
-        "aspect": "thaumaturge:aqua",
-        "amount": 10
+        "aspect": "thaumaturge:metallum",
+        "amount": 436
       },
       {
-        "aspect": "thaumaturge:motus",
-        "amount": 15
-      }
-    ],
-    "mekmm:large_wind_generator": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 436
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 61
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 61
@@ -115609,14 +116893,18 @@
         "aspect": "thaumaturge:herba"
       }
     ],
-    "actuallyadditions:lamp_white": [
+    "tconstruct:slime_leggings": [
       {
-        "aspect": "thaumaturge:sensus",
-        "amount": 10
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:lux",
-        "amount": 20
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       }
     ],
     "kubejs:uv_lamp": [
@@ -115665,17 +116953,19 @@
         "amount": 5
       }
     ],
-    "botania:orange_petal_block": [
+    "seroka_hole:hole_bottes_kobold": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 18
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 9
-      }
-    ],
-    "seroka_hole:hole_bottes_kobold": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 4
@@ -116576,38 +117866,20 @@
         "amount": 18
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 33
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 56
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:terra",
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
         "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
-      },
-      {
-        "aspect": "thaumaturge:sensus",
-        "amount": 7
-      },
-      {
-        "aspect": "thaumaturge:auram",
-        "amount": 7
-      }
-    ],
-    "minecraft:stone_brick_wall": [
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 3
       }
     ],
     "neovitae:dungeon_brick_stairs_st": [
@@ -116949,6 +118221,12 @@
         "amount": 7
       }
     ],
+    "betterend:thallasium_stairs": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 500
+      }
+    ],
     "minecraft:deepslate_diamond_ore": [
       {
         "aspect": "thaumaturge:terra",
@@ -117068,17 +118346,23 @@
         "aspect": "thaumaturge:terra"
       },
       {
-        "aspect": "thaumaturge:ordo"
-      },
+        "aspect": "thaumaturge:potentia",
+        "amount": 63
+      }
+    ],
+    "seroka_hole:hole_jambieres_scorpion": [
       {
-        "aspect": "thaumaturge:metallum"
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 5
-      }
-    ],
-    "thaumaturge:nugget_quicksilver": [
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:metallum"
       }
@@ -117572,6 +118856,9 @@
         "aspect": "thaumaturge:praecantatio"
       },
       {
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 11
       },
@@ -117702,8 +118989,8 @@
     ],
     "embers:ashen_tile": [
       {
-        "aspect": "thaumaturge:terra",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
         "aspect": "thaumaturge:ordo",
@@ -117761,6 +119048,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "industrialupgrade:additionmodule/purifier": [
@@ -117815,37 +119106,19 @@
         "amount": 2
       }
     ],
-    "extrabotany:feather_of_jingwei": [
+    "seroka_hole:hole_casque_grimpinette": [
       {
-        "aspect": "thaumaturge:alkimia",
-        "amount": 22
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
-        "amount": 33
+        "amount": 16
       },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:volatus",
-        "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:aer",
-        "amount": 3
-      }
-    ],
-    "seroka_hole:hole_casque_grimpinette": [
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 4
@@ -118787,17 +120060,19 @@
         "amount": 3
       }
     ],
-    "spectrum:pink_sapling": [
+    "neovitae:sentient_boots": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 15
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:victus",
-        "amount": 5
-      }
-    ],
-    "neovitae:sentient_boots": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 8
@@ -119091,6 +120366,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 9
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "ae2lt:closed_loop_pattern_storage": [
@@ -119200,7 +120479,7 @@
     "appliedpneumatics:charging_card": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 8
+        "amount": 19
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -119645,6 +120924,10 @@
       {
         "aspect": "thaumaturge:potentia",
         "amount": 32
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
       }
     ],
     "actuallyadditions:lamp_cyan": [
@@ -120108,8 +121391,18 @@
         "amount": 16
       },
       {
-        "aspect": "thaumaturge:metallum",
-        "amount": 12
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
+    "betterend:terminite_chain": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 50
       }
     ],
     "projectred_transmission:orange_insulated_wire": [
@@ -120195,6 +121488,10 @@
     ],
     "pneumaticcraft:minigun": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 11
       },
@@ -120231,6 +121528,10 @@
       {
         "aspect": "thaumaturge:permutatio",
         "amount": 22
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
       },
       {
         "aspect": "thaumaturge:terra",
@@ -120601,6 +121902,24 @@
       {
         "aspect": "thaumaturge:instrumentum",
         "amount": 16
+      }
+    ],
+    "seroka_hole:hole_jambieres_grimpinette": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "industrialupgrade:moremachine2/double_cutting": [
@@ -122808,6 +124127,15 @@
         "amount": 4
       }
     ],
+    "betterend:thallasium_bulb_lantern_blue": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 57
+      },
+      {
+        "aspect": "thaumaturge:sensus"
+      }
+    ],
     "spectrum:slate_noxwood_door": [
       {
         "aspect": "thaumaturge:vinculum",
@@ -123858,16 +125186,19 @@
         "aspect": "thaumaturge:ignis"
       }
     ],
-    "create_crystal_industry:raw_gold_medium_bud": [
+    "seroka_hole:hole_jambieres_mycorite": [
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 5
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:herba"
-      }
-    ],
-    "seroka_hole:hole_jambieres_mycorite": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
@@ -123995,17 +125326,29 @@
         "amount": 2
       }
     ],
-    "ad_astra:photovoltaic_etrium_cell": [
+    "betterend:aeternium_leggings": [
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 22
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 11
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 28
       }
     ],
-    "betterend:aeternium_leggings": [
+    "minecraft:chainmail_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 42
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 28
@@ -124046,20 +125389,16 @@
     ],
     "minecraft:light_blue_dye": [
       {
-        "aspect": "thaumaturge:herba"
+        "aspect": "thaumaturge:metallum",
+        "amount": 18
       },
       {
-        "aspect": "thaumaturge:sensus"
-      }
-    ],
-    "industrialupgrade:armour/nano_boots": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 33
+        "aspect": "thaumaturge:potentia",
+        "amount": 12
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 33
+        "aspect": "thaumaturge:ignis",
+        "amount": 12
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -124124,14 +125463,20 @@
     ],
     "thaumaturge:table_wood": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 9
-      }
-    ],
-    "neoecoae:eco_fluid_storage_cell_16m": [
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
         "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 4
       }
     ],
     "spectrum:magenta_log": [
@@ -124643,6 +125988,10 @@
       {
         "aspect": "thaumaturge:machina",
         "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "extendedcrafting:black_iron_slate": [
@@ -127176,6 +128525,24 @@
         "amount": 3
       }
     ],
+    "seroka_hole:hole_bottes_prismite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "betterend:tool_assembly_smithing_template": [
       {
         "aspect": "thaumaturge:herba",
@@ -128905,15 +130272,15 @@
     "create_connected:fluid_vessel": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 54
+        "amount": 72
       },
       {
         "aspect": "thaumaturge:permutatio",
-        "amount": 7
+        "amount": 10
       },
       {
         "aspect": "thaumaturge:herba",
-        "amount": 14
+        "amount": 19
       }
     ],
     "botania:floating_asgardandelion": [
@@ -129805,7 +131172,7 @@
         "amount": 5
       }
     ],
-    "extrabotany:silentsages_boots": [
+    "industrialupgrade:armour/volcano_hazmat_chestplate": [
       {
         "aspect": "thaumaturge:metallum",
         "amount": 54
@@ -132038,20 +133405,16 @@
         "amount": 7
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 7
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 3
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 11
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:vitium",
-        "amount": 7
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -132995,47 +134358,41 @@
         "aspect": "thaumaturge:victus"
       },
       {
-        "aspect": "thaumaturge:mortuus"
-      },
-      {
-        "aspect": "thaumaturge:herba"
-      },
-      {
-        "aspect": "thaumaturge:aqua"
-      },
-      {
-        "aspect": "thaumaturge:bestia"
-      },
-      {
-        "aspect": "thaumaturge:sensus",
+        "aspect": "thaumaturge:potentia",
         "amount": 9
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 16
-      },
-      {
-        "aspect": "thaumaturge:alienis",
-        "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:metallum"
-      },
-      {
-        "aspect": "thaumaturge:desiderium"
       }
     ],
     "betterend:aeternium_helmet": [
       {
-        "aspect": "thaumaturge:praemunio",
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:lux",
         "amount": 16
       }
     ],
     "seroka_hole:hole_jambieres_mimoroche": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 16
@@ -134305,6 +135662,10 @@
     ],
     "pneumaticcraft:pneumatic_leggings": [
       {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 45
       },
@@ -134783,23 +136144,19 @@
         "aspect": "thaumaturge:permutatio"
       }
     ],
-    "spectrum:fractal_glass_crest_bident": [
+    "seroka_hole:hole_bottes_salamandre": [
       {
-        "aspect": "thaumaturge:aversio",
-        "amount": 16
-      }
-    ],
-    "electroenergetics:double_connector": [
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 4
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:aqua",
-        "amount": 2
-      }
-    ],
-    "seroka_hole:hole_bottes_salamandre": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -134870,7 +136227,7 @@
     "pneumaticcraft:jackhammer": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 22
+        "amount": 25
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -134929,8 +136286,20 @@
     ],
     "hexalia:stripped_willow_log": [
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 20
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "minecraft:echo_shard": [
@@ -135426,14 +136795,22 @@
         "amount": 9
       }
     ],
-    "qmd:accelerator_cooler_copper": [
+    "mekanismtools:osmium_boots": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 30
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 15
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "netherexp:cerebrage_claret_stem": [
@@ -135955,11 +137332,19 @@
       },
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 18
+        "amount": 78
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 15
       },
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 4
+        "amount": 2
       }
     ],
     "tconstruct:ender_staff": [
@@ -136642,6 +138027,9 @@
         "aspect": "thaumaturge:desiderium"
       },
       {
+        "aspect": "thaumaturge:vitreus"
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 16
       },
@@ -136666,6 +138054,10 @@
       {
         "aspect": "thaumaturge:desiderium",
         "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -136703,6 +138095,10 @@
       },
       {
         "aspect": "thaumaturge:desiderium",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
         "amount": 3
       },
       {
@@ -136756,6 +138152,10 @@
         "amount": 3
       },
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 50
       },
@@ -136803,6 +138203,10 @@
       },
       {
         "aspect": "thaumaturge:desiderium",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
         "amount": 3
       },
       {
@@ -138391,64 +139795,34 @@
     "mmcr:extended_item_input_bus_ultimate": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 203
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 30
-      },
-      {
-        "aspect": "thaumaturge:permutatio",
-        "amount": 72
+        "amount": 24
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 249
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:sensus",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:lux",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 6
-      },
-      {
-        "aspect": "thaumaturge:machina",
-        "amount": 3
-      },
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 117
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 55
-      }
-    ],
-    "hexalia:silkweave_bindings": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 38
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 20
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 5
       }
     ],
     "industrialupgrade:armour/imp_lappack": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
@@ -138895,6 +140269,10 @@
     ],
     "pneumaticcraft:spawner_extractor": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      },
+      {
         "aspect": "thaumaturge:terra",
         "amount": 9
       },
@@ -139208,6 +140586,10 @@
         "amount": 13
       },
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
         "aspect": "thaumaturge:ignis",
         "amount": 7
       }
@@ -139268,7 +140650,12 @@
       },
       {
         "aspect": "thaumaturge:praemunio",
-        "amount": 13
+        "amount": 4
+      }
+    ],
+    "betterend:umbrella_tree_slab": [
+      {
+        "aspect": "thaumaturge:herba"
       }
     ],
     "industrialupgrade:basemachine3/steam_sharpener": [
@@ -139419,16 +140806,16 @@
         "amount": 10
       },
       {
-        "aspect": "thaumaturge:alienis",
-        "amount": 4
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:bestia",
-        "amount": 67
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 13
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -139546,6 +140933,9 @@
       {
         "aspect": "thaumaturge:machina",
         "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:vitreus"
       }
     ],
     "netherexp:petrified_swirls": [
@@ -140010,6 +141400,24 @@
         "aspect": "thaumaturge:sensus"
       }
     ],
+    "minecraft:leather_chestplate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "industrialupgrade:adv_cokeoven/adv_coke_oven_output_fluid": [
       {
         "aspect": "thaumaturge:aqua",
@@ -140185,6 +141593,10 @@
     ],
     "pneumaticcraft:charging_upgrade": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 15
+      },
+      {
         "aspect": "thaumaturge:aqua",
         "amount": 24
       },
@@ -140200,20 +141612,15 @@
     "seroka_hole:hole_implant_grimpe_noeud": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 11
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:bestia",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:fabrico"
-      }
-    ],
-    "industrialupgrade:armour/singular_solar_helmet": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 28
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -141931,20 +143338,19 @@
         "aspect": "thaumaturge:mortuus"
       }
     ],
-    "seroka_hole:hole_email_ocre": [
-      {
-        "aspect": "thaumaturge:aqua",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:terra",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:ignis"
-      }
-    ],
     "neovitae:sentient_plate": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
@@ -144411,6 +145817,24 @@
         "amount": 15
       }
     ],
+    "betterend:thallasium_leggings": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 16
+      }
+    ],
     "roots:runestone_brick_pressure_plate": [
       {
         "aspect": "thaumaturge:terra",
@@ -145952,12 +147376,12 @@
         "amount": 10
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 32
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:lux",
-        "amount": 7
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:ignis",
@@ -146841,6 +148265,24 @@
         "amount": 5
       }
     ],
+    "seroka_hole:hole_jambieres_plumobulle": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "minecraft:deepslate_tile_stairs": [
       {
         "aspect": "thaumaturge:terra",
@@ -147191,6 +148633,24 @@
       {
         "aspect": "thaumaturge:potentia",
         "amount": 22
+      }
+    ],
+    "neovitae:sentient_helmet": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
       }
     ],
     "rftoolsutility:featherfalling_module": [
@@ -150661,17 +152121,19 @@
         "amount": 18
       }
     ],
-    "thaumaturge:ingot_brass": [
+    "seroka_hole:hole_plastron_floracaille": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 10
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:instrumentum",
-        "amount": 5
-      }
-    ],
-    "seroka_hole:hole_plastron_floracaille": [
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 20
@@ -150711,10 +152173,24 @@
       {
         "aspect": "thaumaturge:herba",
         "amount": 20
+      }
+    ],
+    "embers:ashen_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 9
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "mekanismtools:lapis_lazuli_boots": [
@@ -151113,6 +152589,32 @@
       {
         "aspect": "thaumaturge:tenebrae",
         "amount": 4
+      }
+    ],
+    "mekanism:module_laser_dissipation_unit": [
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 34
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 39
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 13
       }
     ],
     "industrialupgrade:crafting_elements/crafting_660_element": [
@@ -151916,6 +153418,12 @@
         "amount": 3
       }
     ],
+    "pneumaticcraft:pressure_tube": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 3
+      }
+    ],
     "betterend:sweet_berry_jelly": [
       {
         "aspect": "thaumaturge:herba",
@@ -152623,6 +154131,10 @@
       {
         "aspect": "thaumaturge:metallum",
         "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "industrialupgrade:heat_reactors/heat_adv_casing": [
@@ -152643,6 +154155,10 @@
       {
         "aspect": "thaumaturge:alkimia",
         "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -153560,16 +155076,16 @@
         "amount": 67
       },
       {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 13
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 10
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:herba",
-        "amount": 39
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -153715,6 +155231,9 @@
       }
     ],
     "pneumaticcraft:reinforced_air_canister": [
+      {
+        "aspect": "thaumaturge:vitreus"
+      },
       {
         "aspect": "thaumaturge:potentia",
         "amount": 11
@@ -156352,6 +157871,24 @@
         "amount": 7
       }
     ],
+    "seroka_hole:hole_plastron_piquemite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 20
+      }
+    ],
     "minecraft:apple": [
       {
         "aspect": "thaumaturge:herba",
@@ -156564,17 +158101,8 @@
         "amount": 49
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 49
-      }
-    ],
-    "minecraft:pumpkin_seeds": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 5
-      },
-      {
-        "aspect": "thaumaturge:victus"
+        "aspect": "thaumaturge:praemunio",
+        "amount": 36
       }
     ],
     "thaumaturge:matrix_cost": [
@@ -157596,6 +159124,24 @@
         "amount": 9
       }
     ],
+    "seroka_hole:hole_bottes_guettemare": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "spectrum:black_button": [
       {
         "aspect": "thaumaturge:machina",
@@ -157709,33 +159255,19 @@
         "aspect": "thaumaturge:terra"
       }
     ],
-    "mmcr:extended_energy_input_hatch_reinforced": [
+    "industrialupgrade:armour/volcano_rubber_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 500
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:machina",
-        "amount": 41
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
-      {
-        "aspect": "thaumaturge:ordo",
-        "amount": 39
-      },
-      {
-        "aspect": "thaumaturge:metallum"
-      },
-      {
-        "aspect": "thaumaturge:permutatio"
-      },
-      {
-        "aspect": "thaumaturge:sensus"
-      },
-      {
-        "aspect": "thaumaturge:lux"
-      }
-    ],
-    "industrialupgrade:armour/volcano_rubber_boots": [
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 4
@@ -158247,6 +159779,10 @@
     ],
     "pneumaticcraft:air_canister": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 15
       }
@@ -158270,13 +159806,19 @@
         "amount": 12
       }
     ],
-    "industrialupgrade:crafting_elements/crafting_250_element": [
+    "seroka_hole:hole_jambieres_piquemite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 5
-      }
-    ],
-    "seroka_hole:hole_jambieres_piquemite": [
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 16
@@ -158550,12 +160092,19 @@
     ],
     "pneumaticcraft:kerosene_lamp": [
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 3
+        "aspect": "thaumaturge:vitreus"
       },
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 9
+        "amount": 39
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 7
       }
     ],
     "extendedae_plus:assembler_matrix_speed_plus": [
@@ -160024,6 +161573,12 @@
         "amount": 5
       }
     ],
+    "betterend:thallasium_bars": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 15
+      }
+    ],
     "thaumaturge:fence_gate_silverwood": [
       {
         "aspect": "thaumaturge:vinculum",
@@ -160591,6 +162146,10 @@
     "pneumaticcraft:unassembled_reinforced_pressure_chamber_valve": [
       {
         "aspect": "thaumaturge:terra"
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       },
       {
         "aspect": "thaumaturge:potentia",
@@ -161619,6 +163178,24 @@
       {
         "aspect": "thaumaturge:aqua",
         "amount": 11
+      }
+    ],
+    "ad_astra:netherite_space_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "extrabotany:boat_manasteel": [
@@ -162754,6 +164331,10 @@
       {
         "aspect": "thaumaturge:terra",
         "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "minecraft:yellow_concrete_powder": [
@@ -163261,20 +164842,19 @@
         "amount": 16
       }
     ],
-    "seroka_hole:hole_implant_belette_lave": [
+    "seroka_hole:hole_bottes_renard_feu": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 11
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:bestia",
-        "amount": 3
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:fabrico"
-      }
-    ],
-    "seroka_hole:hole_bottes_renard_feu": [
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -163444,6 +165024,24 @@
       {
         "aspect": "thaumaturge:auram",
         "amount": 3
+      }
+    ],
+    "seroka_hole:hole_bottes_scorpion": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "industrialupgrade:crafting_elements/crafting_89_element": [
@@ -163702,20 +165300,16 @@
         "amount": 55
       },
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 12
-      }
-    ],
-    "computercraft:turtle_normal": [
-      {
-        "aspect": "thaumaturge:herba",
-        "amount": 3
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:sensus"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
       },
       {
-        "aspect": "thaumaturge:praecantatio"
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:victus"
@@ -164416,6 +166010,15 @@
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 24
+      }
+    ],
+    "extrabotany:resoncund": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus"
       },
       {
         "aspect": "thaumaturge:sensus",
@@ -165251,6 +166854,12 @@
       {
         "aspect": "thaumaturge:instrumentum",
         "amount": 16
+      }
+    ],
+    "pneumaticcraft:flow_detector_module": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "create:flywheel": [
@@ -166596,6 +168205,24 @@
         "amount": 12
       }
     ],
+    "seroka_hole:hole_jambieres_kobold": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "electroenergetics:orange_electric_motor": [
       {
         "aspect": "thaumaturge:victus"
@@ -167668,6 +169295,24 @@
         "amount": 11
       }
     ],
+    "seroka_hole:hole_jambieres_salamandre": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
     "industrialupgrade:basemachine3/teleporter_iu": [
       {
         "aspect": "thaumaturge:metallum",
@@ -167774,15 +169419,15 @@
     "create:fluid_tank": [
       {
         "aspect": "thaumaturge:metallum",
-        "amount": 72
+        "amount": 54
       },
       {
         "aspect": "thaumaturge:permutatio",
-        "amount": 10
+        "amount": 7
       },
       {
         "aspect": "thaumaturge:herba",
-        "amount": 19
+        "amount": 14
       }
     ],
     "minecraft:cut_copper": [
@@ -168082,12 +169727,20 @@
     ],
     "pneumaticcraft:liquid_compressor": [
       {
-        "aspect": "thaumaturge:metallum",
-        "amount": 9
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
       },
       {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 39
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 7
       },
       {
         "aspect": "thaumaturge:bestia",
@@ -168146,10 +169799,22 @@
         "amount": 37
       }
     ],
-    "kubejs:uf_module": [
+    "seroka_hole:hole_plastron_grimpe": [
       {
-        "aspect": "thaumaturge:cognitio",
-        "amount": 3
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 28
       }
     ],
     "industrialupgrade:crafting_elements/crafting_100_element": [
@@ -168947,35 +170612,22 @@
         "amount": 15
       },
       {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 7
-      },
-      {
-        "aspect": "thaumaturge:metallum",
-        "amount": 38
-      },
-      {
-        "aspect": "thaumaturge:machina",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:motus",
-        "amount": 15
-      },
-      {
-        "aspect": "thaumaturge:bestia",
-        "amount": 13
-      },
-      {
-        "aspect": "thaumaturge:fabrico",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 2
+        "aspect": "thaumaturge:fabrico"
       }
     ],
     "seroka_hole:hole_bottes_arpenteur": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 8
@@ -169107,31 +170759,23 @@
     ],
     "thaumaturge:seal_blank": [
       {
-        "aspect": "thaumaturge:aqua"
-      },
-      {
-        "aspect": "thaumaturge:terra"
-      },
-      {
-        "aspect": "thaumaturge:humanus"
-      },
-      {
-        "aspect": "thaumaturge:victus"
-      },
-      {
-        "aspect": "thaumaturge:perditio"
-      },
-      {
-        "aspect": "thaumaturge:praecantatio"
-      }
-    ],
-    "betterend:umbrella_tree_sign": [
-      {
         "aspect": "thaumaturge:herba",
         "amount": 7
       }
     ],
     "seroka_hole:hole_bottes_cerf_feu": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -169394,20 +171038,16 @@
         "amount": 23
       },
       {
-        "aspect": "thaumaturge:praecantatio",
-        "amount": 54
-      },
-      {
-        "aspect": "thaumaturge:victus",
-        "amount": 7
-      },
-      {
         "aspect": "thaumaturge:metallum",
-        "amount": 69
+        "amount": 53
       },
       {
-        "aspect": "thaumaturge:vitium",
-        "amount": 5
+        "aspect": "thaumaturge:potentia",
+        "amount": 37
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 81
       },
       {
         "aspect": "thaumaturge:praemunio",
@@ -169486,16 +171126,8 @@
         "amount": 18
       },
       {
-        "aspect": "thaumaturge:potentia",
-        "amount": 16
-      }
-    ],
-    "netherexp:soul_permafrost": [
-      {
-        "aspect": "thaumaturge:terra"
-      },
-      {
-        "aspect": "thaumaturge:spiritus"
+        "aspect": "thaumaturge:victus",
+        "amount": 5
       }
     ],
     "seroka_hole:hole_lit_cristal": [
@@ -169978,6 +171610,24 @@
       },
       {
         "aspect": "thaumaturge:ignis"
+      }
+    ],
+    "seroka_hole:hole_jambieres_cornelanterne": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 16
       }
     ],
     "qmd:samarium_cobalt_liquefier_compressor": [
@@ -170480,13 +172130,19 @@
         "amount": 11
       }
     ],
-    "neoecoae:eco_item_cell_housing": [
+    "mekanismtools:steel_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
       {
         "aspect": "thaumaturge:potentia",
-        "amount": 22
-      }
-    ],
-    "mekanismtools:steel_boots": [
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
       {
         "aspect": "thaumaturge:praemunio",
         "amount": 12
@@ -170546,6 +172202,30 @@
       {
         "aspect": "thaumaturge:vacuos",
         "amount": 5
+      }
+    ],
+    "spectrum:magenta_fence": [
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 5
+      }
+    ],
+    "seroka_hole:hole_bottes_pyrocite": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "minecraft:quartz_stairs": [
@@ -171217,17 +172897,16 @@
     ],
     "seroka_hole:hole_jambieres_solcite": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 20
-      }
-    ],
-    "thaumicenergistics_ce:large_mystic_crystal_bud": [
-      {
-        "aspect": "thaumaturge:vitreus",
-        "amount": 3
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:praecantatio"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:potentia"
@@ -171585,7 +173264,7 @@
     "pneumaticcraft:assembly_drill": [
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 11
+        "amount": 13
       },
       {
         "aspect": "thaumaturge:desiderium",
@@ -171915,6 +173594,24 @@
         "amount": 7
       }
     ],
+    "thaumaturge:void_legs": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 24
+      }
+    ],
     "tconstruct:waxed_oxidized_copper_platform": [
       {
         "aspect": "thaumaturge:bestia",
@@ -171936,17 +173633,16 @@
     ],
     "mekanismtools:steel_helmet": [
       {
-        "aspect": "thaumaturge:praemunio",
-        "amount": 12
-      }
-    ],
-    "ae2:blue_smart_cable": [
-      {
-        "aspect": "thaumaturge:vacuos",
-        "amount": 2
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
       },
       {
-        "aspect": "thaumaturge:metallum"
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
       },
       {
         "aspect": "thaumaturge:aqua",
@@ -172806,6 +174502,24 @@
       {
         "aspect": "thaumaturge:machina",
         "amount": 5
+      }
+    ],
+    "seroka_hole:hole_casque_racinon": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
       }
     ],
     "extendedae_plus:spatial_core_4": [
@@ -177463,6 +179177,38 @@
         "amount": 3
       }
     ],
+    "mekanism:module_color_modulation_unit": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:aqua"
+      },
+      {
+        "aspect": "thaumaturge:terra"
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 27
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 18
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 13
+      }
+    ],
     "mmcr:smart_interface": [
       {
         "aspect": "thaumaturge:metallum",
@@ -177886,11 +179632,15 @@
       },
       {
         "aspect": "thaumaturge:vitreus",
-        "amount": 18
+        "amount": 7
       },
       {
-        "aspect": "thaumaturge:desiderium",
-        "amount": 11
+        "aspect": "thaumaturge:potentia",
+        "amount": 7
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 7
       }
     ],
     "mmcr:basic_casing": [
@@ -178325,6 +180075,24 @@
         "aspect": "thaumaturge:vitreus"
       }
     ],
+    "mekanism:mekasuit_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 12
+      }
+    ],
     "integrateddynamics:part_world_reader": [
       {
         "aspect": "thaumaturge:terra",
@@ -178534,15 +180302,16 @@
     ],
     "appliedpneumatics:me_temperature_interface": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
+      },
+      {
         "aspect": "thaumaturge:metallum",
         "amount": 22
       },
       {
         "aspect": "thaumaturge:permutatio",
         "amount": 10
-      },
-      {
-        "aspect": "thaumaturge:vitreus"
       }
     ],
     "neoecoae:eco_item_storage_cell_256m": [
@@ -179030,6 +180799,24 @@
         "aspect": "thaumaturge:ordo"
       }
     ],
+    "mekanismtools:bronze_boots": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 24
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:praemunio",
+        "amount": 8
+      }
+    ],
     "seroka_hole:hole_faillier_stairs": [
       {
         "aspect": "thaumaturge:herba",
@@ -179415,6 +181202,10 @@
     ],
     "pneumaticcraft:air_canister_array": [
       {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 6
+      },
+      {
         "aspect": "thaumaturge:potentia",
         "amount": 45
       }
@@ -179589,6 +181380,10 @@
       {
         "aspect": "thaumaturge:potentia",
         "amount": 15
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
       }
     ],
     "thaumicbases:lazulliaseed": [

@@ -47,6 +47,8 @@
   "favorites": [],
   "recipesSelected": "elementalcraft:draining_water_synthesizer",
   "recipesSearch": "elementalcraft:draining_water_synthesizer",
+  "recipesSelected": "pneumaticcraft:refinery_output",
+  "recipesSearch": "pneumaticcraft:refinery_output",
   "tagsRegistry": "item",
   "tagsSelected": "c:doubleplate",
   "tagsSearch": "c:doubleplate",
@@ -70,7 +72,19 @@
     "item astral_dimension:amethyst_eye",
     "item astral_dimension:void_fang",
     "item embers:ember_crystal",
-    "item minecraft:andesite"
+    "item minecraft:andesite",
+    "item minecraft:coal",
+    "item create:fluid_tank",
+    "item create:precision_mechanism",
+    "item pneumaticcraft:reinforced_stone",
+    "item #c:ingots/steel",
+    "item minecraft:copper_block",
+    "item roots:wildwood_pedestal",
+    "item minecraft:furnace",
+    "item embers:mirror_relay",
+    "item embers:ember_crystal_cluster",
+    "item embers:ancient_motive_core",
+    "item embers:ember_crystal"
   ],
   "filesActive": -1
 }

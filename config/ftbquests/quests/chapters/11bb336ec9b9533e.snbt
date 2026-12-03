@@ -45,7 +45,7 @@
 					type: "item"
 				}
 			]
-			x: -2.5d
+			x: -3.0d
 			y: -0.5d
 		}
 		{
@@ -66,8 +66,8 @@
 				item: { count: 1, id: "pneumaticcraft:security_upgrade" }
 				type: "item"
 			}]
-			x: 1.0d
-			y: -3.0d
+			x: -0.5d
+			y: -2.5d
 		}
 		{
 			dependencies: ["31204D143AE71F6C"]
@@ -87,7 +87,7 @@
 				item: { count: 1, id: "pneumaticcraft:compressed_iron_block" }
 				type: "item"
 			}]
-			x: 4.5d
+			x: 2.0d
 			y: -0.5d
 		}
 		{
@@ -98,7 +98,7 @@
 				item: { count: 1, id: "pneumaticcraft:seismic_sensor" }
 				type: "item"
 			}]
-			x: 7.5d
+			x: 4.5d
 			y: -0.5d
 		}
 		{
@@ -109,7 +109,7 @@
 				item: { count: 1, id: "pneumaticcraft:air_compressor" }
 				type: "item"
 			}]
-			x: 1.0d
+			x: -0.5d
 			y: -0.5d
 		}
 		{
@@ -129,8 +129,8 @@
 					type: "item"
 				}
 			]
-			x: 1.0d
-			y: 2.0d
+			x: -0.5d
+			y: 1.5d
 		}
 		{
 			dependencies: ["72F0F0A761F7BAC2"]
@@ -140,7 +140,7 @@
 				item: { count: 1, id: "pneumaticcraft:oil_bucket" }
 				type: "item"
 			}]
-			x: 11.0d
+			x: 7.5d
 			y: -0.5d
 		}
 		{
@@ -158,7 +158,7 @@
 					type: "item"
 				}
 			]
-			x: 13.5d
+			x: 10.5d
 			y: -0.5d
 		}
 		{
@@ -179,7 +179,7 @@
 					type: "item"
 				}
 			]
-			x: 17.0d
+			x: 13.5d
 			y: -0.5d
 		}
 		{
@@ -193,7 +193,7 @@
 				item: { count: 1, id: "pneumaticcraft:empty_pcb" }
 				type: "item"
 			}]
-			x: 23.5d
+			x: 19.5d
 			y: -0.5d
 		}
 		{
@@ -204,7 +204,7 @@
 				item: { count: 1, id: "pneumaticcraft:etching_acid_bucket" }
 				type: "item"
 			}]
-			x: 20.5d
+			x: 16.5d
 			y: -0.5d
 		}
 		{
@@ -214,7 +214,7 @@
 				item: { count: 1, id: "pneumaticcraft:uv_light_box" }
 				type: "item"
 			}]
-			x: 23.5d
+			x: 19.5d
 			y: -3.0d
 		}
 		{
