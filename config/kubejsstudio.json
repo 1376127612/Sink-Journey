@@ -45,8 +45,8 @@
   "pinnedFiles": [],
   "pinnedFolders": [],
   "favorites": [],
-  "recipesSelected": "minecraft:ender_eye",
-  "recipesSearch": "minecraft:ender_eye",
+  "recipesSelected": "pneumaticcraft:refinery_output",
+  "recipesSearch": "pneumaticcraft:refinery_output",
   "tagsRegistry": "item",
   "tagsSelected": "c:doubleplate",
   "tagsSearch": "c:doubleplate",
@@ -59,6 +59,10 @@
   "createSearch": "",
   "filesOpen": [],
   "recentPicks": [
+    "item minecraft:coal",
+    "item create:fluid_tank",
+    "item create:precision_mechanism",
+    "item pneumaticcraft:reinforced_stone",
     "item #c:ingots/steel",
     "item minecraft:copper_block",
     "item roots:wildwood_pedestal",
@@ -66,11 +70,7 @@
     "item embers:mirror_relay",
     "item embers:ember_crystal_cluster",
     "item embers:ancient_motive_core",
-    "item embers:ember_crystal",
-    "item embers:copper_cell",
-    "item embers:crystal_cell",
-    "item embers:dawnstone_ingot",
-    "item embers:glimmer_lamp"
+    "item embers:ember_crystal"
   ],
   "filesActive": -1
 }
