@@ -18,6 +18,10 @@ StartupEvents.registry('item', event => {
     // 序列装配的中间产物
     event.create('incomplete_brass_heart')
         .displayName('未完成的黄铜之心')
+
+    // 压缩铁的序列装配中间产物（铁板 → 注液液态经验 → 机械手压铁锭）
+    event.create('incomplete_compressed_iron')
+        .displayName('未完成的压缩铁')
     
     event.create('brass_gear')
         .displayName('黄铜齿轮')

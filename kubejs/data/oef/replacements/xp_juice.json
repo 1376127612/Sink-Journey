@@ -1,0 +1,9 @@
+{
+  "matchFluid": [
+    "enderio:fluid_xp_juice_still",
+    "industrialforegoing:essence",
+    "pneumaticcraft:memory_essence",
+    "sophisticatedcore:xp_still"
+  ],
+  "resultFluid": "create_enchantment_industry:experience"
+}

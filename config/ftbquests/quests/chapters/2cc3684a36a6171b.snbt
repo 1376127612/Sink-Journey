@@ -343,7 +343,7 @@
 				item: { count: 1, id: "minecraft:oak_log" }
 				type: "item"
 			}]
-			x: -5.5d
+			x: -4.0d
 			y: -2.0d
 		}
 		{
@@ -487,6 +487,303 @@
 			}]
 			x: -1.5d
 			y: -3.5d
+		}
+		{
+			dependencies: ["33DFF1D83D645B7E"]
+			id: "77FBB017AEE429D9"
+			tasks: [{
+				id: "49DF0D74E03BC836"
+				item: { count: 1, id: "ae2:controller" }
+				type: "item"
+			}]
+			x: -5.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["33DFF1D83D645B7E"]
+			id: "75E049B59AF451C8"
+			tasks: [{
+				id: "3E8A6A6BFC78C356"
+				item: { count: 1, id: "mekanism:steel_casing" }
+				type: "item"
+			}]
+			x: -4.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["75E049B59AF451C8"]
+			id: "393915BE0CC8A7A6"
+			tasks: [{
+				id: "6843461263838C33"
+				item: { count: 1, id: "industrialupgrade:crafting_elements/crafting_276_element" }
+				type: "item"
+			}]
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["393915BE0CC8A7A6"]
+			id: "3D06BEB44AB22A6E"
+			tasks: [{
+				id: "680F671A0072209C"
+				item: { count: 1, id: "industrialforegoing:machine_frame_pity" }
+				type: "item"
+			}]
+			x: 0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3D06BEB44AB22A6E"]
+			id: "2585F030FA9FB76E"
+			tasks: [{
+				id: "1D719119F6A51E6F"
+				item: { count: 1, id: "enderio:conductive_alloy_ingot" }
+				type: "item"
+			}]
+			x: 3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2585F030FA9FB76E"]
+			id: "7C697A54364FD660"
+			tasks: [{
+				id: "5FE657C0E398AC6B"
+				item: { count: 1, id: "rftoolsbase:machine_frame" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["7C697A54364FD660"]
+			id: "2053AE16B4AD2B87"
+			tasks: [{
+				id: "7BA9F6B19ADC39A0"
+				item: { count: 1, id: "extrautilitiesreborn:machine_block" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["2053AE16B4AD2B87"]
+			id: "086D71AF4AF58909"
+			tasks: [{
+				id: "68FF7FD2921C8A3E"
+				item: { count: 1, id: "industrialupgrade:crafting_elements/crafting_20_element" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["086D71AF4AF58909"]
+			id: "72ADFB0B3A256A86"
+			tasks: [{
+				id: "354F46447D00069E"
+				item: { components: { "ad_astra:fluids": [{ amount: 3000L, id: "ad_astra:fuel" }] }, count: 1, id: "ad_astra:tier_1_rocket" }
+				type: "item"
+			}]
+			x: 11.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["72ADFB0B3A256A86"]
+			id: "127710526357957C"
+			tasks: [{
+				id: "429DCF9CB454DA1A"
+				item: { count: 1, id: "industrialupgrade:spaceupgrademodules/space_upgrademodule6" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"40CD901D8C190B15"
+				"6D1ADE991804CD96"
+			]
+			id: "78F370B8DF9B3140"
+			tasks: [{
+				id: "4ADA56E1CCC177E5"
+				item: { count: 1, id: "mekanism:electrolytic_core" }
+				type: "item"
+			}]
+			x: 13.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["72ADFB0B3A256A86"]
+			id: "40CD901D8C190B15"
+			tasks: [{
+				id: "26819C08D60CA8D9"
+				item: { count: 1, id: "industrialupgrade:itemingots/osmium" }
+				type: "item"
+			}]
+			x: 11.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["086D71AF4AF58909"]
+			id: "05A2CB5351779506"
+			tasks: [{
+				id: "0F864B4E78C28D3C"
+				item: { count: 1, id: "industrialforegoing:machine_frame_simple" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -2.0d
+		}
+		{
+			id: "4DD130BA2209697E"
+			tasks: [{
+				id: "663F68D28AE0537D"
+				item: { count: 1, id: "actuallyadditions:empowerer" }
+				type: "item"
+			}]
+			x: 7.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"4DD130BA2209697E"
+				"05A2CB5351779506"
+			]
+			id: "6D1ADE991804CD96"
+			tasks: [{
+				id: "26527462BD17B61F"
+				item: { count: 1, id: "enderio_evolution:crystalline_alloy_ingot" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -4.0d
+		}
+		{
+			dependencies: [
+				"78F370B8DF9B3140"
+				"127710526357957C"
+			]
+			id: "62C388D883FF5625"
+			tasks: [{
+				id: "44F060C379E6299E"
+				item: { count: 1, id: "nuclearcraftneohaul:fission_reactor_casing" }
+				type: "item"
+			}]
+			x: 15.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["62C388D883FF5625"]
+			id: "4E169A4064FC904D"
+			tasks: [{
+				id: "1C0F06463E415DAD"
+				item: { count: 1, id: "industrialupgrade:crafting_elements/crafting_96_element" }
+				type: "item"
+			}]
+			x: 17.5d
+			y: -1.0d
+		}
+		{
+			dependencies: ["62C388D883FF5625"]
+			id: "6D0D51897BA54679"
+			tasks: [{
+				id: "3093DC71AFC95DF7"
+				item: { count: 1, id: "extendedae:entro_crystal" }
+				type: "item"
+			}]
+			x: 15.5d
+			y: 1.0d
+		}
+		{
+			dependencies: ["4E169A4064FC904D"]
+			id: "7B078B1FAFE5ABDB"
+			tasks: [{
+				id: "102986D0A6F0287B"
+				item: { count: 1, id: "industrialforegoing:machine_frame_advanced" }
+				type: "item"
+			}]
+			x: 16.0d
+			y: -3.0d
+		}
+		{
+			dependencies: ["7B078B1FAFE5ABDB"]
+			id: "4CB041190C9D6A74"
+			tasks: [{
+				id: "7AAF5DD9424C8F9B"
+				item: { count: 1, id: "enderio_evolution:melodic_alloy_ingot" }
+				type: "item"
+			}]
+			x: 14.0d
+			y: -4.5d
+		}
+		{
+			dependencies: ["4CB041190C9D6A74"]
+			id: "45DA90B47FC6116F"
+			tasks: [{
+				id: "62FF9F2050C80F67"
+				item: { count: 1, id: "nuclearcraftneohaul:fission_conductor" }
+				type: "item"
+			}]
+			x: 12.0d
+			y: -5.5d
+		}
+		{
+			dependencies: ["45DA90B47FC6116F"]
+			id: "0A5AF6917A91F21E"
+			tasks: [{
+				id: "7A2FBAB7C369A254"
+				item: { components: { "ad_astra:fluids": [{ amount: 3000L, id: "ad_astra:fuel" }] }, count: 1, id: "ad_astra:tier_3_rocket" }
+				type: "item"
+			}]
+			x: 9.5d
+			y: -6.0d
+		}
+		{
+			dependencies: ["0A5AF6917A91F21E"]
+			id: "0700487369043549"
+			tasks: [{
+				id: "5751F56F7E312BA6"
+				item: { count: 1, id: "extendedae_plus:lattra_crystal" }
+				type: "item"
+			}]
+			x: 11.0d
+			y: -7.5d
+		}
+		{
+			dependencies: [
+				"0A5AF6917A91F21E"
+				"7E5B22AB6820427A"
+			]
+			id: "7201BD301AF510E5"
+			tasks: [{
+				id: "33EED25EE4EC12C2"
+				item: { count: 1, id: "enderio_evolution:stellar_alloy_ingot" }
+				type: "item"
+			}]
+			x: 5.0d
+			y: -6.0d
+		}
+		{
+			dependencies: ["7201BD301AF510E5"]
+			id: "0D75D0088EBEDDDA"
+			tasks: [{
+				id: "788DF01BC6F4FA82"
+				item: { count: 1, id: "industrialupgrade:crafting_elements/crafting_120_element" }
+				type: "item"
+			}]
+			x: 5.5d
+			y: -8.0d
+		}
+		{
+			dependencies: ["7201BD301AF510E5"]
+			id: "287E8A0617DC51E4"
+			tasks: [{
+				id: "159A79BBDB75A18C"
+				item: { count: 1, id: "mekmm:advanced_electrolysis_core" }
+				type: "item"
+			}]
+			x: 2.5d
+			y: -4.5d
 		}
 	]
 }

@@ -96,10 +96,12 @@
 	quest.055588A7FFB2D789.title: "铁板"
 	quest.058676663FEB137F.quest_desc: ["制作扩展构件，你可以用它来扩展嵌套工厂的空间"]
 	quest.058676663FEB137F.quest_subtitle: "空间"
+	quest.05A2CB5351779506.title: "IF pt2"
 	quest.05C904B7B3FB589E.quest_desc: ["我还以为你会喜欢这个。"]
 	quest.05C904B7B3FB589E.quest_subtitle: "美丽的建材"
 	quest.0688CF0589EE3128.quest_desc: ["你不这么认为吗？"]
 	quest.0688CF0589EE3128.quest_subtitle: "这是一种很漂亮的建材"
+	quest.0700487369043549.title: "EAEP/ECO L2"
 	quest.0706F92EF2C236B8.quest_desc: [
 		"八张蒸汽机壳，夹一颗黄铜之心，拼成蒸汽机机身。"
 		"机壳要铁板六张、青铜板两张、列车机壳一只。"
@@ -115,6 +117,7 @@
 	]
 	quest.079D6EAF9A441826.quest_subtitle: "第一台不用右手帮忙的机器"
 	quest.079D6EAF9A441826.title: "挤压原型机"
+	quest.086D71AF4AF58909.title: "IU L2"
 	quest.08DC5F6C9F04175D.quest_desc: ["相当稀有的一种结构，在这里你可以发现潜伏者与南塔。"]
 	quest.08DC5F6C9F04175D.quest_subtitle: "或许你需要等等？"
 	quest.08DC5F6C9F04175D.title: "褪色堡垒"
@@ -273,6 +276,7 @@
 	quest.118AF447A22EAB3B.quest_subtitle: "能量接收器"
 	quest.118AF447A22EAB3B.title: "并网的那一头"
 	quest.124E5A52D0F2A72D.quest_subtitle: "黎明石锭真的是一块好锭吗"
+	quest.127710526357957C.title: "IU太空"
 	quest.128F620670A068DD.quest_desc: ["去战胜狱卒吧，那里埋藏了我的宝藏。"]
 	quest.128F620670A068DD.quest_subtitle: "玉足"
 	quest.12A35E0406B46FBD.quest_desc: ["在蘸豆过程中获取吧！"]
@@ -422,6 +426,7 @@
 	]
 	quest.203117A926D8F616.quest_subtitle: "碎片压成化合物"
 	quest.203117A926D8F616.title: "阳光化合物制造厂"
+	quest.2053AE16B4AD2B87.title: "EXU p1"
 	quest.214D1C36178640C8.quest_desc: ["制作坍缩构件，你可以用它减少不需要的空间"]
 	quest.2193FBA1E0B50F7E.quest_desc: ["或许是一种美味的食物？"]
 	quest.21DC1429D7B64A75.quest_desc: ["木板加玻璃。乳胶从这里开始变成橡胶，湿的零件也从这里变干。"]
@@ -464,6 +469,7 @@
 	quest.250B509BF4E53DC5.quest_desc: ["来开始真正的蘸豆吧，你会喜欢上的！"]
 	quest.250B509BF4E53DC5.quest_subtitle: "蘸豆！！！"
 	quest.250B509BF4E53DC5.title: "圣所之注视"
+	quest.2585F030FA9FB76E.title: "eio pt1"
 	quest.25AC0000000000C1.quest_desc: [
 		"太空服外壳是四块铝镁 5052 板。"
 		"气罐、氧气齿轮和一格羊毛补齐其余件。"
@@ -955,6 +961,7 @@
 	]
 	quest.39224A23A36F5D89.quest_subtitle: "配得上钢的砧"
 	quest.39224A23A36F5D89.title: "强化铁砧"
+	quest.393915BE0CC8A7A6.title: "IU L1"
 	quest.39E580844A461AC5.quest_desc: [
 		"熔融材料从模具里挤成线材和杆件。"
 		"它和轧机配一对。板与杆从此都不缺。"
@@ -993,6 +1000,7 @@
 	]
 	quest.3CAB66D5F17CA3F3.quest_subtitle: "驱动器与存储元件"
 	quest.3CAB66D5F17CA3F3.title: "先有个仓库"
+	quest.3D06BEB44AB22A6E.title: "IF pt1"
 	quest.3D06F75481652692.quest_desc: [
 		"灌注合金进灌注机，20 mB 钻石液压进去。出来的就是强化合金。"
 		"精英电路与原子合金都等它。"
@@ -1043,6 +1051,7 @@
 	]
 	quest.40110213F98998F5.quest_subtitle: "精馏塔按沸点切"
 	quest.40110213F98998F5.title: "高纯三氯硅烷"
+	quest.40CD901D8C190B15.title: "mek pt2"
 	quest.415E14738BE3B48B.quest_desc: [
 		"做一个充能器！钢板立三列，中间塞两块灌注赛特斯石英。"
 		"它做两件事：充赛特斯石英，给存储元件补电。"
@@ -1092,6 +1101,8 @@
 	quest.44FBDF28C8369A58.quest_subtitle: "漏斗"
 	quest.455244A61EA2782A.quest_desc: ["谁不喜欢能够背着一大包的扳手、铁匠锤、锻造锤、新月扳手、赛特斯石英扳手、配置工具......到处乱跑呢。"]
 	quest.455244A61EA2782A.quest_subtitle: "比潜影盒更好"
+	quest.45DA90B47FC6116F.quest_subtitle: "聚变"
+	quest.45DA90B47FC6116F.title: "nc pt2"
 	quest.469AD01E07552C3C.quest_desc: [
 		"用你的动力合成器制作粉碎轮"
 		"当心，不要掉下去"
@@ -1188,6 +1199,7 @@
 	quest.4C2DA8313794F9AC.title: "让水晶长出来"
 	quest.4C818472A5267465.quest_desc: ["我们在末地发现了这种神奇的物质，或许这就是我们需要的"]
 	quest.4C818472A5267465.quest_subtitle: "神奇的物质"
+	quest.4CB041190C9D6A74.title: "eio pt3"
 	quest.4D7D787C9864FCEF.quest_desc: ["奇特的菌类物质好像，它似乎还会发光，难道这是诱捕某种微小生物的方式吗？"]
 	quest.4D92FDC6EA6BDD71.quest_desc: [
 		"汇聚生灵之气，调转玄妙之间，聚火成堆。"
@@ -1195,6 +1207,8 @@
 		"柴堆，司炼造、调灵、转化。"
 	]
 	quest.4D92FDC6EA6BDD71.quest_subtitle: "柴堆？小熔炉！"
+	quest.4DD130BA2209697E.title: "AA pt2"
+	quest.4E169A4064FC904D.quest_subtitle: "IU L3"
 	quest.4E2996D1346A91DD.quest_desc: ["我发现粘土与沙子可以混合成一种奇妙的物质，它似乎蕴含着某种神奇的力量。或许，我可以通过柴堆把它们烤干？"]
 	quest.4E2996D1346A91DD.quest_subtitle: "水泥：（"
 	quest.4F29CA92AAE1AE91.quest_desc: [
@@ -2457,6 +2471,7 @@
 	quest.60F89FEE277681EC.quest_desc: ["通过种植一些野根，在其成熟时分启动野性涌动仪式即可催生出一株野树。"]
 	quest.60F89FEE277681EC.quest_subtitle: "野性勃勃"
 	quest.6258080BE6F0EEC4.quest_desc: ["一种生长于岩石之间的植物。"]
+	quest.62C388D883FF5625.title: "nc pt1"
 	quest.62CE6D455E2643E0.quest_desc: [
 		"星系探秘结束之后开放深渊抵抗度99%的生物制剂，允许继续探索深渊。"
 		"S7火山安放一个深渊深部研究站。血魔法石板继续升级为炽热石板，与深渊S7生物掉落物合成开启神秘时代终局，开放灵液合成。灵液合成参与核电工艺制作，推进到核裂变。"
@@ -2585,6 +2600,8 @@
 	quest.6BDDB3A36AADF646.quest_subtitle: "青铜，第一次配比"
 	quest.6BDDB3A36AADF646.title: "好用的合金"
 	quest.6C12306C5CC22051.title: "蒸汽机"
+	quest.6D0D51897BA54679.title: "EAE/ECO L1"
+	quest.6D1ADE991804CD96.title: "eio pt2"
 	quest.6DF0542F0876BFC5.quest_desc: ["埋藏在下界的燃料，似乎与煤炭有些不同之处。"]
 	quest.6E16E688AE7E429D.quest_desc: ["我喜欢这株植物，有着阳光的味道，也似棉花糖柔软的果实。"]
 	quest.6E8B42AD1CFCD6E2.quest_desc: [
@@ -2632,6 +2649,8 @@
 	quest.70C08FAB16CACA19.quest_subtitle: "第一段：富集仓的搭档"
 	quest.70C08FAB16CACA19.title: "用电烧，不吃煤"
 	quest.7204CF628CB6AF47.quest_desc: ["生长于瘤木上的水果"]
+	quest.72ADFB0B3A256A86.quest_subtitle: "到二级"
+	quest.72ADFB0B3A256A86.title: "AD pt1"
 	quest.72F0F0A761F7BAC2.quest_desc: [
 		"§a地震传感器§f立在地上右键，它只回答一个问题：这下面有没有原油，在第几层。"
 		"别对着石头瞎挖。找到油脉，整条石油线才有起点。"
@@ -2684,6 +2703,7 @@
 	]
 	quest.759CE071C62F7828.quest_subtitle: "蒸汽的电动版"
 	quest.759CE071C62F7828.title: "电力干燥机"
+	quest.75E049B59AF451C8.title: "mek pt1"
 	quest.7619F0B43B6DBDA6.quest_desc: [
 		"一千毫巴矮人燃油配八颗赛特斯石英。进搅拌盆转一圈，出八颗。"
 		"矮人燃油从余烬的搅拌机来，桶装的那种也能直接倒。"
@@ -2719,6 +2739,7 @@
 	]
 	quest.77AAA4247AD5F8FF.quest_subtitle: "把树变成车间"
 	quest.77AAA4247AD5F8FF.title: "锯木厂"
+	quest.77FBB017AEE429D9.title: "初级ae"
 	quest.7830616AA30B63CD.quest_desc: ["燧石包着铁。它会被装进粉碎原型机当磨盘，没有它什么也磨不动。"]
 	quest.7830616AA30B63CD.quest_subtitle: "会滚的那种"
 	quest.7830616AA30B63CD.title: "粉碎球"
@@ -2731,6 +2752,7 @@
 	quest.787BF4D3F587AFBA.title: "阳光化合物生成机"
 	quest.78E153322F7D5F0F.quest_desc: ["如你所见，这是一个胸甲。"]
 	quest.78E153322F7D5F0F.quest_subtitle: "胸甲？？"
+	quest.78F370B8DF9B3140.title: "mek pt3"
 	quest.79789218839D6E7D.quest_desc: [
 		"过热蒸汽从这里变成压力。机器下面垫熔岩，它才转。"
 		"压力调到机器要的那一档。高了不动，低了也不动。"
@@ -2752,6 +2774,7 @@
 	]
 	quest.7AB868C12997BBC7.quest_subtitle: "熔融塑料桶 + 腐肉 + 蛛眼 + 火药"
 	quest.7AB868C12997BBC7.title: "酸得自己配"
+	quest.7B078B1FAFE5ABDB.title: "IF pt3"
 	quest.7BFD015338811BC2.quest_desc: ["或许你现在可以尝试狩猎一些动物？哈哈，我是说，你需要它们的皮革。"]
 	quest.7BFD015338811BC2.quest_subtitle: "一块动物身上的皮"
 	quest.7C37F85FE343A710.quest_desc: [
@@ -2895,6 +2918,7 @@
 	quest.7C4E0000000000DE.quest_subtitle: "原子核的最后一扇门"
 	quest.7C4E0000000000DE.title: "研究笔记·束流"
 	quest.7C5D2124B8AE69A6.quest_desc: ["升级你的余烬机器！"]
+	quest.7C697A54364FD660.title: "RFTOOLS pt1"
 	quest.7D948E181234D7D9.quest_desc: [
 		"明明这么可爱，你为什么忍心将其杀害。"
 		"{@pagebreak}"

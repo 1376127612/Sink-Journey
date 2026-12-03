@@ -30,6 +30,8 @@ Studio 那个 `server_scripts/kubejsstudio/` 目录已经删掉，原来混在�
 | 研钵与柴堆炼金属（铜/铁/银/金/锡/铅） | `misc/metallurgy.js` | generateData（`roots:mortar`） |
 | 余烬压模与灰泥 | `embers/stamps.js` | generateData + remove |
 | 黄铜序列装配（精密构件、空白模板 21） | `create/brass_parts.js` | generateData（`create:sequenced_assembly`） |
+| 压缩铁序列装配（铁板 + 液态经验 + 铁锭，循环 1 次；爆炸合成已删） | `create/compressed_iron.js` | `remove` + `custom`（`create:sequenced_assembly`）；液态经验走矿辞 `c:experience`，见 `unify-fluids-review.md` §G |
+| 末影之眼（压力室 3.0 bar） | `pneumatic/ender_eye.js` | `remove` + `custom`（`pneumaticcraft:pressure_chamber`） |
 | IU 原始 / 蒸汽 / 电力时代工作台配方 | `industrial/iu_primal_recipes.js`、`iu_steam_recipes.js`、`iu_electric_recipes.js` | `remove` + `custom`，沿用 IU 原 id |
 | AE2 / 工业先锋机器 | `ae2/ae2_core.js`、`industrial/if_electric.js` | shaped，沿用原 mod id |
 
