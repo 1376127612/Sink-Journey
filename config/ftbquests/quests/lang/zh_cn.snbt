@@ -8,6 +8,7 @@
 	chapter.1B0887C91C13C7D3.title: "时代"
 	chapter.25ACB136E49B8BB8.title: "第一小步"
 	chapter.2CC3684A36A6171B.title: "坠入深渊"
+	chapter.30F2A50B348E856E.title: "起源元素"
 	chapter.32C910BDF9B9291A.title: "水晶晶簇"
 	chapter.345D123B1DD75B75.title: "物质基础"
 	chapter.3F5A7C2B9E1D4A60.title: "原始时代"
@@ -244,7 +245,7 @@
 	quest.0E903C32AE9CC561.quest_subtitle: "生于泥泞之中"
 	quest.0E903C32AE9CC561.title: "烂泥之眼"
 	quest.0F63E5FD6083EF59.title: "不要动"
-	quest.0FBCC897FDF2C9DC.quest_desc: ["我从未如此想念过你，亲爱的精密加热仪器。"]
+	quest.0FBCC897FDF2C9DC.quest_desc: ["我从未如此想念过你，亲爱的精密加热仪器。恭喜你现在可以正常熔炼矿物了，那么接下来要面对什么呢？"]
 	quest.0FBCC897FDF2C9DC.quest_subtitle: "精密加热铸型仪器"
 	quest.0FEC076007556020.quest_desc: [
 		"输入普通蒸汽，输出过热蒸汽。"
@@ -384,7 +385,7 @@
 	]
 	quest.1B1A4055CB185CC1.quest_subtitle: "第二段：锇荧锭"
 	quest.1B1A4055CB185CC1.title: "把光压进锇里"
-	quest.1BEE6719FA581EC9.quest_desc: ["你可以在河边找到海蓝宝石，多收集点"]
+	quest.1BEE6719FA581EC9.quest_desc: ["也许，这并不简单了。"]
 	quest.1BEE6719FA581EC9.quest_subtitle: "像海一样"
 	quest.1C026C6F6FB3ADC3.quest_desc: ["虚域探索完继续推进血魔法到达T5祭坛，开启辉光石板雏形，经由星辉注能后获得辉光石板，接引星辉之力开启植物魔法。"]
 	quest.1C026C6F6FB3ADC3.title: "虚域"
@@ -941,6 +942,9 @@
 	quest.3679A19AA7492767.quest_subtitle: "棍木！"
 	quest.3679A19AA7492767.title: "木棍？"
 	quest.36A0B043CD532395.quest_subtitle: "流体喜欢铜"
+	quest.3719D75099F57A22.quest_desc: ["思考一下怎么进行自动化吧，未来的需求量绝对不低。"]
+	quest.3719D75099F57A22.quest_subtitle: "四元素论？"
+	quest.3719D75099F57A22.title: "元素水晶"
 	quest.38388EADB17FD482.quest_desc: ["现在你需要匍匐在地上寻找石子或者是rock？然后再去河岸搜索一些沙砾挖掘后掉落的燧石，接着将它分解为flint shard（燧石碎片）。然后与破坏树叶后掉落的木棍组合起来，你将获得一把燧石小刀。"]
 	quest.38388EADB17FD482.quest_subtitle: "燧石，但不是打火机"
 	quest.38388EADB17FD482.title: "物理，很神奇吧"

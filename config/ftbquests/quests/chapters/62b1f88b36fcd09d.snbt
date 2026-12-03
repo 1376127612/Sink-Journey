@@ -37,6 +37,14 @@
 		}
 		{
 			id: "1057DBBF8DC8C7C0"
+			rewards: [{
+				id: "5BEBA24FE5B9FF38"
+				item: {
+					count: 1
+					id: "akashictome:tome"
+				}
+				type: "item"
+			}]
 			tasks: [{
 				id: "0C00A63A80F06A00"
 				type: "checkmark"

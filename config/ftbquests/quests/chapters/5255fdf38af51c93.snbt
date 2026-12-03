@@ -8,10 +8,11 @@
 	}
 	id: "5255FDF38AF51C93"
 	images: [ ]
-	order_index: 4
+	order_index: 5
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["098E1DF18EE790D8"]
 			id: "1CB3010EC04C69B5"
 			rewards: [{
 				id: "2E02F0B2E658C1A0"

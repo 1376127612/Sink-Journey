@@ -291,3 +291,20 @@ ServerEvents.generateData('after_mods', event => {
       }
     )
 })
+// kubejsstudio custom: astralsorcery:binding/aquamarine
+ServerEvents.generateData('after_mods', event => {
+    event.json(
+      'astralsorcery:recipe/binding/aquamarine',
+      {
+        "type": "elementalcraft:binding",
+        "element_amount": 5000,
+        "element_type": "water",
+        "ingredients": [
+          {"item":"elementalcraft:springaline_shard"},
+          {"item":"elementalcraft:watercrystal"},
+          {"item":"elementalcraft:swift_alloy_ingot"}
+        ],
+        "output": {"count":4,"id":"astralsorcery:aquamarine"}
+      }
+    )
+})

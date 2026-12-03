@@ -12,6 +12,7 @@
 	quest_links: [ ]
 	quests: [
 		{
+			dependencies: ["6FC90AA2AAA16C3F"]
 			id: "13D835AEC19123AF"
 			tasks: [
 				{
@@ -196,7 +197,7 @@
 				type: "item"
 			}]
 			x: -4.5d
-			y: 2.0d
+			y: -2.5d
 		}
 		{
 			dependencies: ["1DD2062C0AC39532"]
@@ -379,6 +380,17 @@
 			}]
 			x: 0.0d
 			y: -5.0d
+		}
+		{
+			dependencies: ["13D835AEC19123AF"]
+			id: "3D86E691F1899A08"
+			tasks: [{
+				id: "33D8A68EB1F95ECD"
+				item: { count: 1, id: "elementalcraft:inert_crystal" }
+				type: "item"
+			}]
+			x: -4.5d
+			y: 2.0d
 		}
 	]
 }
