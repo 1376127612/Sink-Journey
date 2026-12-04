@@ -143,7 +143,7 @@ ServerEvents.generateData('after_mods', event => {
 // kubejsstudio custom: embers:metal_coefficient/stellar_alloy_block
 ServerEvents.generateData('after_mods', event => {
     event.json(
-      'embers:recipe/metal_coefficient/stellar_alloy_block',
+      'embers:recipe/metal_coefficient/storage_blocks/stellar_alloy',
       {
         "type": "embers:metal_coefficient",
         "block_tag": "c:storage_blocks/stellar_alloy",
@@ -342,6 +342,62 @@ ServerEvents.generateData('after_mods', event => {
           {"item":"roots:moonglow"}
         ],
         "output": {"count":1,"id":"elementalcraft:springaline_shard"}
+      }
+    )
+})
+// kubejsstudio custom: embers:metal_coefficient/storage_blocks/stellar_alloy
+ServerEvents.generateData('after_mods', event => {
+    event.json(
+      'embers:recipe/metal_coefficient/storage_blocks/stellar_alloy',
+      {
+        "type": "embers:metal_coefficient",
+        "block_tag": "c:storage_blocks/stellar_alloy",
+        "coefficient": 10,
+        "neoforge:conditions": [
+          {
+            "type": "almostunified:conditional",
+            "conditions_met": true,
+            "original_conditions": [
+              {
+                "type": "almostunified:conditional",
+                "conditions_met": true,
+                "original_conditions": [
+                  {
+                    "type": "almostunified:conditional",
+                    "conditions_met": true,
+                    "original_conditions": [
+                      {
+                        "type": "almostunified:conditional",
+                        "conditions_met": true,
+                        "original_conditions": [
+                          {
+                            "type": "almostunified:conditional",
+                            "conditions_met": true,
+                            "original_conditions": [
+                              {
+                                "type": "almostunified:conditional",
+                                "conditions_met": true,
+                                "original_conditions": [
+                                  {
+                                    "type": "neoforge:not",
+                                    "value": {
+                                      "type": "neoforge:tag_empty",
+                                      "tag": "c:storage_blocks/stellar_alloy"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     )
 })
