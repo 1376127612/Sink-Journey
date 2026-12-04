@@ -12,15 +12,18 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["113D916789ACE093"]
+			dependencies: [
+				"113D916789ACE093"
+				"2540255CB67B0644"
+			]
 			id: "040AC4A0F65176E3"
 			tasks: [{
 				id: "3E150D03F0FFB0BD"
 				item: { count: 1, id: "pneumaticcraft:thermopneumatic_processing_plant" }
 				type: "item"
 			}]
-			x: 15.0d
-			y: 2.5d
+			x: 12.5d
+			y: 0.0d
 		}
 		{
 			id: "0CD5982948BFD360"
@@ -33,7 +36,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["3B777A65814CB1E6"]
+			dependencies: ["72F0F0A761F7BAC2"]
 			id: "113D916789ACE093"
 			tasks: [
 				{
@@ -48,8 +51,8 @@
 					type: "item"
 				}
 			]
-			x: 15.0d
-			y: 0.0d
+			x: 11.5d
+			y: 2.0d
 		}
 		{
 			dependencies: ["040AC4A0F65176E3"]
@@ -67,8 +70,8 @@
 					type: "item"
 				}
 			]
-			x: 17.5d
-			y: 2.5d
+			x: 14.0d
+			y: 0.0d
 		}
 		{
 			dependencies: ["7B20000000000020"]
@@ -123,8 +126,8 @@
 				item: { count: 1, id: "pneumaticcraft:uv_light_box" }
 				type: "item"
 			}]
-			x: 17.5d
-			y: -2.5d
+			x: 18.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["57EE18783CC19EED"]
@@ -135,17 +138,6 @@
 				type: "item"
 			}]
 			x: 2.5d
-			y: 0.0d
-		}
-		{
-			dependencies: ["72F0F0A761F7BAC2"]
-			id: "3B777A65814CB1E6"
-			tasks: [{
-				id: "2C55C991DB437E8A"
-				item: { count: 1, id: "pneumaticcraft:oil_bucket" }
-				type: "item"
-			}]
-			x: 12.5d
 			y: 0.0d
 		}
 		{
@@ -191,23 +183,43 @@
 		}
 		{
 			dependencies: ["22A7B9C9FE943FBF"]
+			icon: {
+				id: "pneumaticcraft:seismic_sensor"
+			}
 			id: "72F0F0A761F7BAC2"
-			tasks: [{
-				id: "675C566AD7E53E29"
-				item: { count: 1, id: "pneumaticcraft:seismic_sensor" }
+			rewards: [{
+				count: 2
+				id: "62F908F3C7BE179F"
+				item: {
+					count: 1
+					id: "pneumaticcraft:oil_bucket"
+				}
 				type: "item"
 			}]
-			x: 10.0d
-			y: 0.0d
+			tasks: [
+				{
+					id: "675C566AD7E53E29"
+					item: { count: 1, id: "pneumaticcraft:seismic_sensor" }
+					type: "item"
+				}
+				{
+					id: "1F687DE1A9939BFD"
+					item: { count: 1, id: "pneumaticcraft:oil_bucket" }
+					type: "item"
+				}
+			]
+			x: 9.0d
+			y: 2.0d
 		}
 		{
+			dependencies: ["7AB868C12997BBC7"]
 			id: "765570AD06A0C483"
 			tasks: [{
 				id: "42A9482258467402"
 				item: { count: 1, id: "pneumaticcraft:empty_pcb" }
 				type: "item"
 			}]
-			x: 17.5d
+			x: 17.0d
 			y: 0.0d
 		}
 		{
@@ -222,14 +234,15 @@
 			y: 2.0d
 		}
 		{
+			dependencies: ["1FAB7DD2DFC2148D"]
 			id: "7AB868C12997BBC7"
 			tasks: [{
 				id: "5657574B01CED756"
 				item: { count: 1, id: "pneumaticcraft:etching_acid_bucket" }
 				type: "item"
 			}]
-			x: 15.0d
-			y: -2.5d
+			x: 15.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["31204D143AE71F6C"]
@@ -309,7 +322,7 @@
 					type: "item"
 				}
 			]
-			x: 20.5d
+			x: 20.0d
 			y: 0.0d
 		}
 		{
@@ -328,7 +341,7 @@
 				item: { count: 1, id: "pneumaticcraft:drone" }
 				type: "item"
 			}]
-			x: 23.0d
+			x: 21.5d
 			y: 0.0d
 		}
 		{
@@ -355,8 +368,48 @@
 					type: "item"
 				}
 			]
-			x: 25.0d
+			x: 23.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["22A7B9C9FE943FBF"]
+			id: "46C0D3A18B846C46"
+			tasks: [{
+				id: "19EA6F00200BBB3A"
+				item: { count: 1, id: "pneumaticcraft:yeast_culture_bucket" }
+				type: "item"
+			}]
+			x: 9.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["46C0D3A18B846C46"]
+			id: "5CCCF7C5E634BAB1"
+			tasks: [{
+				id: "3CCCAC1FC26EA679"
+				item: { count: 1, id: "pneumaticcraft:ethanol_bucket" }
+				type: "item"
+			}]
+			x: 10.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["5CCCF7C5E634BAB1"]
+			id: "2540255CB67B0644"
+			tasks: [
+				{
+					id: "482A06E07137AE0C"
+					item: { count: 1, id: "pneumaticcraft:fluid_mixer" }
+					type: "item"
+				}
+				{
+					id: "5BCF31B709503503"
+					item: { count: 1, id: "pneumaticcraft:biodiesel_bucket" }
+					type: "item"
+				}
+			]
+			x: 11.5d
+			y: -2.0d
 		}
 	]
 }

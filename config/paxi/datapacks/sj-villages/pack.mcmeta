@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "supported_formats": {
+      "min_inclusive": 15,
+      "max_inclusive": 999
+    },
+    "description": "Sink Journey: 村庄生成调稀（spacing 34→50），僵尸村庄权重 1→2"
+  }
+}

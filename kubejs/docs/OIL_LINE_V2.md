@@ -332,3 +332,43 @@ G2 的分离塔接的是 C4 馏分与裂解富气，用来抽丁二烯、回收�
 2. **电力初期无 PP** 是否接受？可接受则"中期共混塑料"成为真实升级点；不接受就只能给 PP 提前开一条不现实的捷径。
 3. **可选塑料（PS/环氧）**要不要做，做的话多注册 5 个流体。
 4. **末地时代**是否加专属内容（末地油田/龙息催化裂解），还是只当装备继承期。
+
+---
+
+## 14. 原油湖：保持原样生成（2026-12-04）
+
+- 试过的两次改动都已经撤掉，不要重开：
+  1. 把 `pneumaticcraft:oil_lake` 的流体状态换成 `industrialupgrade:fluid/fluidpetroleum` —— 没在游戏里验过，
+     而数据包里的 feature 一旦解析失败会被静默丢弃，风险太大，已删；
+  2. 覆写 `oil_lake_surface` / `oil_lake_underground` 两个 biome_modifier 成 `neoforge:none` 关掉生成 —— 作者要求恢复，已删。
+- 所以现在气动原油湖**照常生成**：地表湖（rarity 1/25）+ 地下湖（rarity 1/6），群系 tag 都是
+  `#minecraft:is_overworld`，地表与地下都有实体油方块。找法：地震传感器右击报"正下方"，抽法：气举（压力 + 钻杆）。
+- 两条原油来源并存：气动油湖（实体方块）与 IU 油脉（虚拟区块，磕头机 / 无线油泵）。
+  两边出来的料在 OEF 里都是 `industrialupgrade:iufluidpetroleum`，精炼塔 2/3/4 层那 18 条配方照吃，可以混用。
+- 研究台**不产原油**：试过在原始研究台加煤液化，作者否掉了，已删除，别再往那边加。
+
+---
+
+## 15. 亚马龙封禁（2026-12-04）
+
+- 服务端：`kubejs/server_scripts/bans/pneumatic_amadron.js` 删掉全部 `pneumaticcraft:amadron` 配方（13 条报价）
+  加上亚马龙平板的合成表；客户端：`kubejs/client_scripts/bans/pneumatic_amadron_jei.js` 把平板从 JEI 里隐藏。
+- 动机是石油线：常驻报价里的 `oil_to_emerald` / `emerald_to_oil` 是一对双向兑换，
+  柴油/煤油/汽油/LPG/润滑油那几条 `*_to_emerald` 同理，等于给整条线开了一个无成本的出货口。
+- PCB 蓝图原来同时靠亚马龙和气压村民，两边现在都封了，改由机械研究台刻录，见 §16 与
+  `kubejs/server_scripts/research/pneumatic_gate.js`。
+
+---
+
+## 16. 村庄与村民（2026-12-04）
+
+作者口径："村民交易 ban 掉，但村民解禁；村庄生成概率调小，僵尸村庄略多一点点。"
+
+- `kubejs/server_scripts/bans/villagers.js`：删掉原来的 `EntityEvents.spawned` 拦截，村民正常生成、繁殖、
+  住进村庄；改为右键取消交互（命名牌与拴绳放行），交易界面根本打不开。原版职业交易与气压村民交易一起作废。
+- `config/paxi/datapacks/sj-villages/`：`worldgen/structure_set/villages` 的 spacing 34 → 50、
+  separation 8 → 12（每村庄覆盖面积约 1156 → 2500 区块，村庄密度约一半）；五个 `village/*/town_centers`
+  池里的僵尸村庄权重 1 → 2（僵尸村占比约 2.0% → 3.9%）。
+- **PCB 蓝图**因为交易全封而断供，补在 `kubejs/server_scripts/research/pneumatic_gate.js`：
+  机械研究台用 演算数据 ×8 + 纸 ×8 + 电子管 ×2 刻一张，60 秒。
+- 流浪商人没动（它不算村民）；要一起封再说。

@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "supported_formats": {
+      "min_inclusive": 15,
+      "max_inclusive": 999
+    },
+    "description": "Sink Journey: 关闭主世界外星飞船（ae2lt:alien_starship）生成"
+  }
+}
