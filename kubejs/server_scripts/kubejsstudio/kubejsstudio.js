@@ -308,3 +308,40 @@ ServerEvents.generateData('after_mods', event => {
       }
     )
 })
+// kubejsstudio custom: elementalcraft:binding/swift_alloy_ingot
+ServerEvents.generateData('after_mods', event => {
+    event.json(
+      'elementalcraft:recipe/binding/swift_alloy_ingot',
+      {
+        "type": "elementalcraft:binding",
+        "element_amount": 1250,
+        "element_type": "air",
+        "ingredients": [
+          {"tag":"c:ingots/gold"},
+          {"tag":"c:ingots/drenched_iron"},
+          {"item":"astral_dimension:astranite_ingot"},
+          {"tag":"c:dusts/redstone"},
+          {"item":"elementalcraft:aircrystal"}
+        ],
+        "output": {"count":1,"id":"elementalcraft:swift_alloy_ingot"}
+      }
+    )
+})
+// kubejsstudio custom: elementalcraft:binding/springaline_shard
+ServerEvents.generateData('after_mods', event => {
+    event.json(
+      'elementalcraft:recipe/binding/springaline_shard',
+      {
+        "type": "elementalcraft:binding",
+        "element_amount": 2500,
+        "element_type": "water",
+        "ingredients": [
+          {"item":"minecraft:amethyst_shard"},
+          {"tag":"c:gems/quartz"},
+          {"item":"elementalcraft:watercrystal"},
+          {"item":"roots:moonglow"}
+        ],
+        "output": {"count":1,"id":"elementalcraft:springaline_shard"}
+      }
+    )
+})
