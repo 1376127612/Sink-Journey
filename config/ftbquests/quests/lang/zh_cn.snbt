@@ -414,11 +414,11 @@
 	quest.1F47C907397E6D9B.quest_desc: ["好大的工作台，材料也好贵"]
 	quest.1F47C907397E6D9B.title: "超大工作台"
 	quest.1FAB7DD2DFC2148D.quest_desc: [
-		"熔融塑料装进桶就是§a熔融塑料桶§f；贴着盛它的容器装一台§a导热框架§f，把它冷到 0℃，凝成§a塑料片§f。"
-		"别只浇一桶。塑料片是电路板的底料，用得比你想象的多。"
+		"这种轻便的材料很好用......"
+		"哦不，现在不是考虑污染的时候"
 	]
-	quest.1FAB7DD2DFC2148D.quest_subtitle: "先灌桶，再冷却"
-	quest.1FAB7DD2DFC2148D.title: "塑料，从气里长出来"
+	quest.1FAB7DD2DFC2148D.quest_subtitle: "熟悉的东西"
+	quest.1FAB7DD2DFC2148D.title: "塑料？"
 	quest.203117A926D8F616.quest_desc: [
 		"生成机送 SE，工厂吃碎片。"
 		"机身是钢板与镍板，不经阳光化合物板制造厂。"
@@ -468,6 +468,9 @@
 	quest.250B509BF4E53DC5.quest_desc: ["来开始真正的蘸豆吧，你会喜欢上的！"]
 	quest.250B509BF4E53DC5.quest_subtitle: "蘸豆！！！"
 	quest.250B509BF4E53DC5.title: "圣所之注视"
+	quest.2540255CB67B0644.quest_desc: ["用生物柴油同样能做出塑料，甚至这还是一种很好的燃料！"]
+	quest.2540255CB67B0644.quest_subtitle: "生物柴油"
+	quest.2540255CB67B0644.title: "生物的能量"
 	quest.2585F030FA9FB76E.title: "eio pt1"
 	quest.25AC0000000000C1.quest_desc: [
 		"太空服外壳是四块铝镁 5052 板。"
@@ -983,12 +986,6 @@
 	]
 	quest.3A8A79B642BC2C15.quest_subtitle: "合成终端"
 	quest.3A8A79B642BC2C15.title: "在窗里合成"
-	quest.3B777A65814CB1E6.quest_desc: [
-		"把油抽上来。气举、机械泵，或者干脆拎个桶下去，都行。"
-		"本包的原油已经统一成 IU 的六种油品，气动的精炼厂一样收。"
-	]
-	quest.3B777A65814CB1E6.quest_subtitle: "黑的，黏的，往后全是它"
-	quest.3B777A65814CB1E6.title: "第一桶原油"
 	quest.3C36940FAC6404ED.quest_desc: ["植物纤维，植物绳。看起来很简单，对吧？割草，捡纤维，搓绳子。但如果你割了十丛草只掉了两根纤维，请不要质疑概率——概率是给有工作台的人准备的，你现在没有。"]
 	quest.3C36940FAC6404ED.quest_subtitle: "植物纤维，不是植物人"
 	quest.3C36940FAC6404ED.title: "草：我招谁惹谁了"
@@ -1109,6 +1106,9 @@
 		"当心，不要掉下去"
 	]
 	quest.469AD01E07552C3C.quest_subtitle: "自从有了粉碎轮之后家里只剩粉碎轮了"
+	quest.46C0D3A18B846C46.quest_desc: ["利用生物的力量，我们或许可以不用石油？"]
+	quest.46C0D3A18B846C46.quest_subtitle: "开始发酵"
+	quest.46C0D3A18B846C46.title: "另一条路？"
 	quest.4717D5F0DFBD7A6C.quest_desc: [
 		"如果你有足够的毅力和时间的话，你甚至可以手搓完机械动力章节"
 		"另外，你需要用指杆制作你的第一个黄铜机壳来制作机械手"
@@ -1530,6 +1530,9 @@
 	]
 	quest.5C741FDE56BF03F6.quest_subtitle: "从原木里挤汁"
 	quest.5C741FDE56BF03F6.title: "流体提取机"
+	quest.5CCCF7C5E634BAB1.quest_desc: ["我想我们不应该喝它......"]
+	quest.5CCCF7C5E634BAB1.quest_subtitle: "不要喝醉了"
+	quest.5CCCF7C5E634BAB1.title: "酒！"
 	quest.5D512F99C459647C.quest_desc: ["开始武装自己吧。"]
 	quest.5D512F99C459647C.quest_subtitle: "另一种熔炉"
 	quest.5E0A0000000000C1.quest_desc: [
@@ -2650,7 +2653,7 @@
 		"先定位油脉再向下挖掘，采集第一桶原油。"
 	]
 	quest.72F0F0A761F7BAC2.quest_subtitle: "勘探地下油田"
-	quest.72F0F0A761F7BAC2.title: "地震传感器"
+	quest.72F0F0A761F7BAC2.title: "寻找黑金"
 	quest.73F4EE5CA018D3AE.quest_desc: [
 		"这台机器将产出本模组最重要的材料，在放置之前你需要去寻找一块余烬能量浓郁的地方。"
 		""
@@ -2759,12 +2762,9 @@
 	quest.79CF9E63494C3148.title: "保护你的机器"
 	quest.7A52841255FD1EFA.quest_desc: ["很简单，也很有用"]
 	quest.7A52841255FD1EFA.title: "基础传动元件"
-	quest.7AB868C12997BBC7.quest_desc: [
-		"一只§a熔融塑料桶§f、两块腐肉、两颗蛛眼、两份火药，压力室里 1 bar 压成一桶§a蚀刻酸§f。"
-		"配方看着像巫术。别问为什么，倒进蚀刻器就行——腐蚀是真的在做。"
-	]
-	quest.7AB868C12997BBC7.quest_subtitle: "熔融塑料桶 + 腐肉 + 蛛眼 + 火药"
-	quest.7AB868C12997BBC7.title: "酸得自己配"
+	quest.7AB868C12997BBC7.quest_desc: ["一只§a熔融塑料桶§f、两块腐肉、两颗蛛眼、两份火药，在压力室里做成一桶§a蚀刻酸§f。"]
+	quest.7AB868C12997BBC7.quest_subtitle: "！！？酸酸？！！"
+	quest.7AB868C12997BBC7.title: "搞半天还得自己配"
 	quest.7B078B1FAFE5ABDB.title: "IF pt3"
 	quest.7B20000000000020.quest_desc: [
 		"使用§a压力管道§f连接用气设备，并在管线上安装§a安全阀管道模块§f。"
