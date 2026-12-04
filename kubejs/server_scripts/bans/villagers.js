@@ -1,30 +1,27 @@
 // ============================================================
-// 彻底封禁村民 (minecraft:villager)
+// 村民：解禁出现，但交易照旧封死
+// ------------------------------------------------------------
+// 2026-12-04 改版（作者要求"村民交易ban掉，但村民解禁"）：
+//   1. 删掉原来的 EntityEvents.spawned 拦截 —— 天然生成、村庄结构、
+//      繁殖、刷怪蛋出来的村民都能正常存在了，村庄里有人住。
+//   2. 交易仍然打不开：右键村民时取消交互，交易界面根本不会创建。
+//      村民只是"人"，不是"商店"。
+//   3. 例外：命名牌与拴绳放行，否则村民连名字都起不了、也牵不走。
 //
-// 策略：拦截实体加入世界 (EntityJoinLevelEvent)。
-//   - 天然生成、村庄结构生成、繁殖、刷怪蛋、刷怪笼、指令生成的村民
-//     在加入世界时全部被取消，不会出现。
-//   - 已经存在的村民在所在区块重新加载时也会走这一事件，
-//     因此同样会被清除。
-//   - 只针对 minecraft:villager，不影响流浪商人、僵尸村民等其他生物。
-// ============================================================
-
-EntityEvents.spawned(event => {
-    if (event.entity.type == 'minecraft:villager') {
-        event.cancel()
-    }
-})
-
-// ============================================================
-// 封禁村民交易
+// 连带后果（都是有意的）：
+//   - 原版各职业交易、气压村民（Pressure Mechanic）的绿宝石交易全部作废。
+//   - PCB 蓝图原本只能从气压村民 / 亚马龙买；亚马龙已封（bans/pneumatic_amadron.js），
+//     这里再封交易之后就彻底没来源了，所以改由机械研究台刻录：
+//     server_scripts/research/pneumatic_gate.js。别只删这一条而不管蓝图。
 //
-// 第二层保险：由于“治疗僵尸村民”等途径产生的村民可能不会立刻触发
-// 加入世界事件，这里再拦截玩家对村民的右键交互，
-// 让交易界面根本无法打开（主副手都会被拦截）。
+// 只针对 minecraft:villager；流浪商人、僵尸村民不受影响。
 // ============================================================
 
 ItemEvents.entityInteracted(event => {
-    if (event.target.type == 'minecraft:villager') {
-        event.cancel()
-    }
+    if (event.target.type != 'minecraft:villager') return
+
+    const held = event.item
+    if (held && (String(held.id) == 'minecraft:name_tag' || String(held.id) == 'minecraft:lead')) return
+
+    event.cancel()
 })
