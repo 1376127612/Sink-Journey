@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input": "tconstruct:vanadium",
-  "result": {
-    "amount": 90,
-    "tag": "c:molten_vanadium"
-  },
-  "temperature": 1910
-}

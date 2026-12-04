@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 90,
-    "tag": "c:molten_vanadium"
-  },
-  "output": "tconstruct:vanadium",
-  "temperature": 1910
-}

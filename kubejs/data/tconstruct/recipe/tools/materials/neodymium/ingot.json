@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/neodymium"
-  },
-  "material": "tconstruct:neodymium",
-  "needed": 1,
-  "value": 1
-}

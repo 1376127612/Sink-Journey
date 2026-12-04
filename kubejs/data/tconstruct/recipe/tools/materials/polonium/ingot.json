@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/polonium"
-  },
-  "material": "tconstruct:polonium",
-  "needed": 1,
-  "value": 1
-}

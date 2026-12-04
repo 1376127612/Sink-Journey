@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input": "tconstruct:molybdenum",
-  "result": {
-    "amount": 90,
-    "tag": "c:molten_molybdenum"
-  },
-  "temperature": 2623
-}

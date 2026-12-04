@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/gallium"
-  },
-  "material": "tconstruct:gallium",
-  "needed": 1,
-  "value": 1
-}

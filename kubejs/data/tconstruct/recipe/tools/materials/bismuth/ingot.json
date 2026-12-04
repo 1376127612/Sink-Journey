@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/bismuth"
-  },
-  "material": "tconstruct:bismuth",
-  "needed": 1,
-  "value": 1
-}

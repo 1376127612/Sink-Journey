@@ -115,7 +115,8 @@ AA 黑石英、AE2cs 赛特斯、Spectrum 光谱矿、ElementalCraft 惰性水�
 | 锗（伴生） | `baseore/germanium` | `deepore/deep_germanium_ore` | −48..0 | 1×3 | 3 |
 
 方块 id 全部加前缀 `industrialupgrade:`。一个 feature 写两个 targets（石质 tag / 深板岩 tag），
-原版铜铁同款写法，所以 y<0 也有矿。
+原版铜铁同款写法，所以 y<0 也有矿。石质/深板岩这一对同时是**氧化相/硫化相**两种矿相，
+现实矿物名与伴生见 `ORE_PHASES.md` §4；本文只定位置与密度，不重复矿相表。
 
 ### 4.2 下界（火山热液）
 

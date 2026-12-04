@@ -3,7 +3,9 @@
     "enderio:fluid_xp_juice_still",
     "industrialforegoing:essence",
     "pneumaticcraft:memory_essence",
-    "sophisticatedcore:xp_still"
+    "sophisticatedcore:xp_still",
+    "neovitae:liquified_experience_source",
+    "neovitae:liquified_experience_flowing"
   ],
   "resultFluid": "create_enchantment_industry:experience"
 }

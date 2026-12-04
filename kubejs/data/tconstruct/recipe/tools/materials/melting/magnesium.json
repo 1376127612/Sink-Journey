@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input": "tconstruct:magnesium",
-  "result": {
-    "amount": 90,
-    "tag": "c:molten_magnesium"
-  },
-  "temperature": 650
-}

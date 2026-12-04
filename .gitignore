@@ -35,6 +35,7 @@ config/sodium-fingerprint.json
 config/ftbchunks-client.snbt
 config/modular-machinery-community-refoxed/server.toml
 config/xaero/
+config/spark/*.hprof
 __pycache__/
 
 # 反编译产物只保留可读源码

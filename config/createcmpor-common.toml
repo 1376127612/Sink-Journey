@@ -1,0 +1,398 @@
+#CreateCMPOR 通用配置
+#CreateCMPOR General Configuration
+[stress]
+	#是否允许应力 IO 方块向外提供应力。
+	#Whether stress I/O blocks are allowed to provide stress outward.
+	#true：应力 > 0 时向外提供（输出模式），同时处理 < 0 的输入。
+	#true: provide stress outward when stress > 0 (output mode), also handle input when < 0.
+	#false：禁止输出，仅在应力 < 0 时从外部吸取，绝不向外提供。
+	#false: never provide outward, only draw from outside when stress < 0.
+	enableStressOutput = true
+	#开发期：是否允许空手右键手动激活/停用应力 IO 方块。
+	#Dev-only: allow empty-hand right-click to manually toggle stress I/O blocks.
+	#true（开发期）：保留右键手动切换，便于测试。
+	#true (dev): keep right-click manual toggle for testing.
+	#false（默认，生产）：仅由本模组评估流程自动激活，右键无效。
+	#false (default, production): activated only by the evaluation flow; right-click does nothing.
+	devManualActivation = false
+	#应力输出损耗系数（0~1，默认 0.1）。
+	#Stress output loss factor (0~1, default 0.1).
+	#应力拓展方块对外输出应力时：实际输出 = 工厂可提供应力 ×(1 - stressLossFactor)。
+	#When the stress extension block outputs stress: actual = factory available ×(1 - stressLossFactor).
+	# Default: 0.1
+	# Range: 0.0 ~ 1.0
+	stressLossFactor = 0.1
+
+#评估安全配置
+#Evaluation Security Configuration
+[evaluation]
+	#是否启用评估前后库存守恒审计。
+	#Enable inventory conservation audit before/after evaluation.
+	enableInventoryAudit = true
+	#模组级黑名单：该命名空间下的任何方块或实体进入房间即拒绝评估。
+	#用于 capability 不可审计的存储模组（AE2/RS 等）——先把模组 ID 填到这里，
+	#再按需用 suspiciousBlocks 放行个别方块。
+	#默认空列表：AE2 方块本身已由 ContainerItemExpander 兼容读取，故不再默认拒绝。
+	#Mod-level blacklist: any block or entity in this namespace aborts the evaluation.
+	#For storage mods whose capabilities cannot be audited (AE2/RS, etc.).
+	#Empty by default: AE2 blocks are already read by the built-in compat layer.
+	suspiciousMods = []
+	#明确禁止进入评估的方块 ID（namespace:path）。
+	#Block IDs explicitly forbidden from entering evaluation.
+	suspiciousBlocks = []
+	#明确禁止进入评估的物品 ID（namespace:path）——物品级黑名单。
+	#检查范围：容器槽位物品、嵌套容器内部物品（潜影盒/AE2 cell 等）、
+	#地板掉落物、contraption 携带物。命中即中止评估。
+	#Item IDs explicitly forbidden from entering evaluation.
+	#Covers container slots, nested container contents, dropped items and contraption cargo.
+	suspiciousItems = []
+	#同时进行区块副本克隆的评估会话上限；超出后按创建顺序排队。
+	#Max concurrent evaluation sessions cloning replica chunks; extra ones queue in creation order.
+	# Default: 4
+	# Range: 1 ~ 16
+	maxConcurrentEvaluations = 4
+	#评估时长（秒）。
+	#Evaluation duration (seconds).
+	# Default: 60
+	# Range: 1 ~ 3600
+	evaluateSeconds = 60
+	#评估开始时的预热秒数（该时段不计入结果）。
+	#Warmup seconds at evaluation start (not counted in the result).
+	# Default: 60
+	# Range: 0 ~ 600
+	recordStart = 60
+	#评估模式：AUTO 自动判定，FORCE_RATE 强制速率拟合，FORCE_REPLAY 强制录制回放。
+	#Evaluation mode: AUTO auto-decide, FORCE_RATE force rate fitting, FORCE_REPLAY force recorded playback.
+	evaluationMode = ["AUTO"]
+	#产出损耗护栏（0-1）：回放/速率结果乘以该系数，默认 0.95 即扣 5%。
+	#Output loss guardrail (0-1): replay/rate results are multiplied by this factor; default 0.95 = 5% deduction.
+	# Default: 0.95
+	# Range: 0.0 ~ 1.0
+	lossRate = 0.95
+	#中间产物过滤比例：总量低于 评估秒数×该比例 的条目视为中间产物。RATE 与 REPLAY 同口径。
+	#Intermediate product filter ratio: entries below (evaluation seconds × this ratio) are treated as intermediates. Same rule for RATE and REPLAY.
+	#只作用于输入（低于门槛的输入条目不建通道），产出条目不受影响；阈值随评估秒数线性放大（60 秒 × 0.25 = 15）。
+	#Applies to inputs only (below-threshold input entries get no channel); outputs are unaffected. The threshold scales with the evaluation length (60 s × 0.25 = 15).
+	#调大它 = 允许小额真实原料不喂也能产出（评估欺骗面），请谨慎。
+	#Raising it lets small amounts of real input go unfed (an evaluation-deception surface); use with care.
+	#附带用途：它同时是 REPLAY 能量噪声阈值的地板（能量阈 = max(评估秒数×该比例, 能量流量×ioErrorRatio)）。
+	#Side use: it also floors the REPLAY energy noise threshold (max(evaluation seconds × this ratio, energy flow × ioErrorRatio)).
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	intermediateRatio = 0.25
+	#动态噪声阈值比例：|净产出| < max(产出,消耗)×该比例 视为噪声。
+	#Dynamic noise threshold ratio: |net output| < max(output, consumption) × this ratio is treated as noise.
+	# Default: 0.001
+	# Range: 0.0 ~ 1.0
+	ioErrorRatio = 0.001
+	#催化剂保留清单：这些物品即使量小也保留为输入（不按中间产物删除）。
+	#Catalyst keep-list: these items are kept as inputs even in small amounts (not removed as intermediates).
+	catalystItems = []
+	#库存扫描需要去重的方块 ID（多视图容器防重复计数）。
+	#Block IDs that need de-duplication during inventory scan (prevent double counting for multi-view containers).
+	#Storage Drawers 压缩抽屉会由代码自动识别，此列表可补充其他模组方块。
+	#Storage Drawers compacting drawers are auto-detected; add other mod blocks here.
+	dedupBlocks = ["storagedrawers:compacting_drawers_2", "storagedrawers:compacting_drawers_3", "storagedrawers:compacting_half_drawers_2", "storagedrawers:compacting_half_drawers_3", "storagedrawers:framed_compacting_drawers_2", "storagedrawers:framed_compacting_drawers_3", "storagedrawers:framed_compacting_half_drawers_2", "storagedrawers:framed_compacting_half_drawers_3"]
+	#能量条目的稳定性容差放宽倍数（能量网络波动大，避免误判为不稳定）。
+	#Stability tolerance relaxation multiplier for energy entries (energy networks fluctuate; avoid false instability).
+	# Default: 2.0
+	# Range: 1.0 ~ 10.0
+	energyStabilityRelaxation = 2.0
+	#应力条目的稳定性容差放宽倍数。
+	#Stability tolerance relaxation multiplier for stress entries.
+	# Default: 2.0
+	# Range: 1.0 ~ 10.0
+	stressStabilityRelaxation = 2.0
+	#是否允许启动棒把工厂还原为原 CompactMachines 机器（新版无库存复制风险，默认开启）。
+	#Allow the launcher stick to revert the factory back to the original CompactMachines machine (no item duplication risk in the new version; enabled by default).
+	enableFactoryRevert = true
+	#源房间冻结成功后其区块又被其他机制重新加载时，是否跳过 idle 复检直接继续评估。
+	#If the frozen source room's chunks get re-loaded again, skip the idle re-check and continue the evaluation anyway.
+	#true：卸载确认成功后即使源区块被复载也继续（快照可能非严格冻结；仅当环境无法让房间保持卸载时用于解除阻塞）。
+	#true: after a successful unload, continue even if source chunks are re-loaded (snapshot may not be strictly frozen; use only when the environment refuses to keep the room unloaded).
+	#false（默认，严格）：卸载后源区块再次加载立即安全取消。
+	#false (default, strict): cancel safely as soon as source chunks load again after unload.
+	continueOnSourceReloaded = false
+	#是否允许玩家以观察者模式进入评估副本查看产线。
+	#Whether players may enter a running evaluation replica as a spectator.
+	#true（默认）：手持 personal_shrinking_device 右键评估方块进入；被传送指令送入评估维度的玩家也会自动转为观察者。
+	#true (default): right-click the evaluator block with personal_shrinking_device; players teleported into an evaluation dimension are converted to spectators automatically.
+	#false：关闭观察功能。
+	#false: disable observation entirely.
+	#观察者不产生区块票据、不参与刷怪，因此不影响评估结果。
+	#Spectators generate no chunk tickets and never participate in mob spawning, so evaluation results are unaffected.
+	enableEvaluationObservation = true
+	#允许观察评估副本的权限等级（0=所有玩家，2=仅管理员）。
+	#Permission level required to observe an evaluation replica (0 = everyone, 2 = operators only).
+	# Default: 0
+	# Range: 0 ~ 4
+	observationPermissionLevel = 0
+
+#防复制：方块点名与实体态包裹（0.5.6）
+#Anti-duplication: block census and package entities (0.5.6)
+[anticheat]
+	#方块点名：把「房间里作为方块存在的库存」纳入三扫描。
+	#Block census: include blocks that exist as world blocks in the three-scan balance.
+	#为什么：库存扫描原本只看容器能力与掉落物，「预置一批方块 → 机器把方块破坏成物品 → 输出方块送出」
+	#Why: the inventory scan only saw container capabilities and dropped items, so "pre-place blocks -> a machine
+	#会算出 S2-S1 = 0 而把破坏产物全额当成净产出，固化出不需要任何输入的产出机器。
+	#breaks them into items -> sends them out" yielded S2-S1 = 0 and booked the drops as pure output.
+	#开启（默认）：终态相对起始态消失的方块按其实掉落物折算并从终态扣掉，等价于记成消耗。
+	#true (default): blocks that vanished between baseline and end are converted to their actual drops and
+	#subtracted from the end snapshot, i.e. booked as consumption.
+	#关闭：上面那条复制路径重新开放，仅在确认误伤时临时关闭。
+	#false: reopens that duplication path; only turn it off when you are sure about a false positive.
+	#口径：空气/流体/随机 tick 方块（雪、树叶等）/本模组方块不参与；房间内 Create 装置携带的方块会被并入统计。
+	#Scope: air/fluids/randomly-ticking blocks (snow, leaves, ...) and this mod's own blocks are excluded; blocks
+	#carried by Create contraption entities in the room are included.
+	blockCensusEnabled = true
+	#副本房间里实体态包裹（create:package）的处理策略。
+	#How package entities (create:package) inside the replica room are handled.
+	#为什么单独处理：Create 的包裹掉落时会变成 PackageEntity（继承 LivingEntity，不是 ItemEntity），
+	#Why: a dropped Create package becomes a PackageEntity (a LivingEntity, not an ItemEntity), which is
+	#既不在容器能力里、也不被掉落物段扫描 —— 「往地上丢一堆装着物品的包裹 → 拆开 → 输出」
+	#invisible to both container capabilities and the dropped-item scan, so "dump loaded packages on the
+	#全程零库存，物品凭空成为净产出。
+	#floor -> unpack -> output" had zero visible inventory and produced items out of nothing.
+	#DELETE（默认）：副本生成后、S0 扫描前删除房间内的包裹实体，彻底断源。
+	#DELETE (default): discard package entities in the room after the replica is created and before S0.
+	#COUNT：不删除，把包裹内部物品计入 S0/S1/S2（保留用实体包裹跑物流的产线；
+	#COUNT: keep them and fold their contents into S0/S1/S2 (keeps package-logistics lines working;
+	#拆包后内容消失会自动记为输入）。
+	#unpacking then shows up as input consumption).
+	#Allowed Values: DELETE, COUNT
+	packageEntityPolicy = "DELETE"
+	#实体掉落点名：把「房间里预养的活体动物」按预期掉落纳入三扫描。
+	#Living-entity loot census: include pre-raised animals as expected loot in the three-scan balance.
+	#为什么：预养动物是房间库存，但不是任何容器，旧扫描看不见；评估中屠宰并输出掉落物，
+	#Why: pre-raised animals are room inventory, but not containers, so the old scan could not see them;
+	#就会把这批库存变成没有输入的纯产出。
+	#slaughtering them during evaluation and exporting their drops turned that inventory into pure output without input.
+	#开启（防护）：起始态每只活体动物按其实体掉落表折算为预期掉落，采集 S0/S1/S2；
+	#true (protection): convert each starting living animal into expected drops using its entity loot table at S0/S1/S2;
+	#S1/S2 活体库存减少量作为独立减法项，屠宰即库存消耗，对应产出在净平衡中自然抵消。
+	#the decrease from S1 to S2 is an independent deduction: slaughter consumes inventory and offsets the corresponding output.
+	#关闭（默认）：保留「预养大批动物 → 自动屠宰」玩法。这是有意的产品选择：玩法本身有趣，
+	#false (default): keep the pre-raise-many-animals -> automatic-slaughter play style. This is an intentional product choice:
+	#大量实体确实卡服务器，用这种方式消费掉是可接受的；而且动物是玩家自己繁殖出来的，不是无中生有。
+	#it is fun, many entities do cause server lag, consuming them this way is acceptable, and players bred the animals themselves.
+	#口径：只统计活体生物（LivingEntity），排除玩家、已移除实体与幼体（对齐原版幼体不掉落的语义）；
+	#Scope: living entities only (LivingEntity), excluding players, removed entities and babies (vanilla babies do not drop loot);
+	#掉落表缺失则跳过（偏保守），不统计已掉在地上的物品（已有独立扫描逻辑）。
+	#missing loot tables are skipped conservatively; dropped item entities remain covered by their separate inventory scan.
+	entityLootCensusEnabled = false
+
+#净化启动棒：评估开始时清理副本房间内的容器残余物（0.5.2）
+#Purification launcher: clear leftover container contents in the replica at evaluation start (0.5.2)
+[purification]
+	#是否允许使用净化启动棒。
+	#Whether the purification launcher stick may be used.
+	#true（默认）：手持净化启动棒右键机器 → 评估开始前清空副本房间内的容器残余物，
+	#true (default): right-click the machine with the purification stick; the replica's containers
+	#随后走既有的「S0 全空简化路径」（只用 IO 追踪的输入/输出，不做 S1/S2 容器净平衡）。
+	#are emptied first, so the existing "empty S0 simplification path" is used instead.
+	#false：净化启动棒等同于普通启动棒（仍可合成/持有，但不清理）。
+	#false: the purification stick behaves exactly like the normal launcher (no clearing).
+	enablePurification = true
+	#清理范围模式。
+	#Clearing scope mode.
+	#ALL：无条件清一切判定为容器的方块（含自定义模组容器）。
+	#ALL: unconditionally clear every block detected as a container.
+	#WHITELIST（默认）：只清 purificationWhitelist 里的方块。
+	#WHITELIST (default): clear only the blocks listed in purificationWhitelist.
+	#BLACKLIST：清一切容器，但跳过 purificationBlacklist 里的方块。
+	#BLACKLIST: clear every container except the blocks listed in purificationBlacklist.
+	#无论哪种模式，掉落物实体一律清理；烈焰人燃烧室的预存余热本次不清理
+	#（Create 无公开的清零 API），故房间里有带余热的燃烧室时 S0 仍可能非空 → 自动退回完整三扫描。
+	#In every mode dropped items are always cleared. Blaze burner pre-stored heat is NOT cleared
+	#for now (Create exposes no public API); a heated burner can therefore keep S0 non-empty,
+	#in which case the evaluation silently falls back to the full three-scan path.
+	#Allowed Values: ALL, WHITELIST, BLACKLIST
+	purificationClearMode = "WHITELIST"
+	#净化白名单（WHITELIST 模式的清理对象）：机械动力的物流/处理缓冲方块。
+	#Purification whitelist (cleared in WHITELIST mode): Create logistics / processing buffers.
+	#为什么默认只清这一批：它们是「评估期间吃进原料、留下半成品」的地方，
+	#Why only these by default: they are where raw materials are consumed and half-products
+	#也就是调试时最容易残留、最会污染三扫描基线的东西。
+	#left behind, i.e. the most common leftovers that pollute the scan baseline.
+	#自定义模组容器请用 purificationClearMode = ALL，或把方块 ID 加进本表。
+	#For custom mod containers use purificationClearMode = ALL or add the block ids here.
+	purificationWhitelist = ["create:belt", "create:chute", "create:smart_chute", "create:depot", "create:weighted_ejector", "create:andesite_funnel", "create:brass_funnel", "create:andesite_tunnel", "create:brass_tunnel", "create:item_hatch", "create:packager", "create:repackager", "create:package_frogport", "create:stock_link", "create:stock_ticker", "create:portable_storage_interface", "create:redstone_requester", "create:basin", "create:spout", "create:item_drain", "create:crushing_wheel", "create:millstone", "create:mechanical_press", "create:mechanical_mixer", "create:mechanical_saw", "create:deployer", "create:item_vault", "create:fluid_tank"]
+	#净化豁免名单（BLACKLIST 模式下被跳过的方块）。
+	#Purification exemption list (blocks skipped in BLACKLIST mode).
+	#默认空。用途：切到 BLACKLIST（清一切自定义容器）后，把不想被清的本模组/他模组方块填进来。
+	#Empty by default: switch to BLACKLIST, then list blocks you do not want cleared.
+	purificationBlacklist = []
+	#净化评估时检测到房间内有动态结构（机械动力装置/移动结构）是否回退为普通评估。
+	#Whether the purification evaluation falls back to a normal evaluation when a moving
+	#structure (a Create contraption) is found in the room.
+	#true（默认）：放弃清理、按普通评估照常执行，并提示发起人原因。
+	#true (default): skip the clearing, run a normal evaluation and tell the initiator why.
+	#为什么：装置内部的库存要跟方块库存双向同步，本次不做支持；
+	#Why: a contraption's cargo must be kept in sync with its block inventory, which is not
+	#与其清出「半净化」的房间（S0 非空 → 净化静默失效），不如明确回退。
+	#supported yet. A half-purified room would silently disable the whole feature.
+	#false：忽略动态结构继续清理（S0 可能因此非空）。
+	#false: clear anyway (S0 may stay non-empty because of the contraption's cargo).
+	purificationFallbackOnContraption = true
+
+#工厂方块微缩预览（0.4.0）
+#Factory miniature preview (0.4.0)
+[preview]
+	#是否在固化时采集房间产线快照，供工厂方块渲染微缩预览。
+	#Whether to capture a room snapshot at solidify time for the factory's miniature preview.
+	#true（默认）：固化那一刻从评估副本采集；采集失败只影响预览，不影响固化。
+	#true (default): captured from the evaluation replica at solidify time; failures never affect solidification.
+	#false：不采集，工厂外观与旧版一致。
+	#false: no capture; factories look like previous versions.
+	enableFactoryPreview = true
+	#手持/物品栏里的工厂物品是否显示它自己携带的微缩预览（0.4.2）。
+	#Whether the held / inventory factory item renders its own miniature preview (0.4.2).
+	#true（默认）：物品显示自带预览（与方块侧同一套烘焙/绘制管线，共用缓存）；
+	#true (default): the item shows its own preview using the same bake/render pipeline as the block;
+	#false：物品只画机壳（与 0.4.1 外观一致），也不烘焙、不占物品侧缓存。
+	#false: shell only (identical to 0.4.1), no baking and no item-side cache use.
+	#纯客户端开关：不需要服务端同步，也不影响已采集的快照数据。
+	#Client-only switch: no server sync required and captured snapshots are unaffected.
+	enableFactoryItemPreview = true
+	#微缩预览网格体积上限（格）。超过该体积的房间先按整数步长盒式降采样再进快照。
+	#Maximum preview grid volume in cells; larger rooms are box-filtered down before snapshotting.
+	#该值同时决定工厂方块实体的 NBT 增量与客户端同步包大小（约 1 字节/格 + 调色板文本）。
+	#This value bounds the block entity NBT growth and the client sync packet size.
+	#默认 8192（约等于 20×20×20）。
+	#Default 8192 (about 20x20x20).
+	# Default: 8192
+	# Range: 64 ~ 32768
+	previewMaxVolume = 8192
+	#微缩预览动画的循环时长（秒）。0 = 静态预览（完全不采集转速，快照里不写速度表）。
+	#Loop duration of the miniature preview animation, in seconds. 0 = static preview (no rotation speed is captured at all, so no speed table is written).
+	#0：不采集转速 → 快照最小（省同步带宽），预览完全不转。
+	#0: no speeds captured -> smallest snapshot (saves sync bandwidth), nothing rotates.
+	#>0：采集转速并让纯旋转部件动起来；该值同时是速度整表缩放的目标周期（目标最大转速 = 60/秒数 RPM，整表统一缩放以保留传动比与啮合相位）。
+	#>0: capture speeds and animate pure-rotation parts; this value is also the normalized revolution period (target max speed = 60/seconds RPM, applied table-wide).
+	#默认 4 秒（约 4 秒转一圈的可视循环）；范围 0~30。
+	#Default 4 seconds; range 0-30.
+	# Default: 4
+	# Range: 0 ~ 30
+	factoryPreviewAnimationSeconds = 4
+	#微缩预览里的实体条数上限（生物/掉落物/展示框…）。0 = 不采集实体（预览只有方块）。
+	#Maximum entities kept in the miniature preview (mobs / dropped items / item frames). 0 = capture no entities (blocks only).
+	#实体随快照一起同步，故超限时按「到取景盒中心的距离」确定性截断；
+	#The entity table rides the same sync payload, so oversized rooms are truncated deterministically by distance to the focus centre.
+	#玩家与机械动力装置（contraption）不在采集范围内。
+	#Players and Create contraptions are never captured.
+	#默认 48；范围 0~512。
+	#Default 48; range 0-512.
+	# Default: 48
+	# Range: 0 ~ 512
+	previewMaxEntities = 48
+	#微缩预览里的机械动力装置（轴承/活塞/龙门/矿车装置/列车车厢…）条数上限。0 = 不采集装置。
+	#Maximum Create contraptions (bearings / pistons / gantries / minecart & train contraptions) kept in the miniature preview. 0 = capture none.
+	#装置的方块结构整个存在实体 NBT 里，单条体积远大于普通实体，故单独限流；
+	#A contraption carries its whole block structure in entity NBT, so it is rate-limited separately from plain entities.
+	#超限按「到取景盒中心的距离」确定性截断；单条裁剪后 > 16 KB 的装置整只丢弃。
+	#Oversized rooms are truncated deterministically by distance; a single contraption whose trimmed NBT exceeds 16 KB is dropped entirely.
+	#默认 8；范围 0~64。
+	#Default 8; range 0-64.
+	# Default: 8
+	# Range: 0 ~ 64
+	previewMaxContraptions = 8
+	#微缩预览里单条普通实体的 NBT 预算（单位 KB）。超出即按「键体积从大到小」裁剪，裁剪只动大于 previewTrimMinKeyKb 的键。
+	#NBT budget per plain entity in the miniature preview snapshot (in KB). Oversized entries are trimmed key-by-key; only keys larger than previewTrimMinKeyKb are removed.
+	#硬上限 = 该值 × 4：裁剪后仍超过才整只丢弃。
+	#Hard limit = 4x this value: an entity is dropped only when it still exceeds that after trimming.
+	#默认 8（KB）；范围 1~1024。
+	#Default 8 (KB); range 1-1024.
+	# Default: 8
+	# Range: 1 ~ 1024
+	previewEntityMaxKb = 8
+	#微缩预览里单条装置（contraption）的 NBT 预算（单位 KB）。装置把整套方块结构存在实体 NBT 的 Contraption 复合里，实测可到 100 KB 以上。
+	#NBT budget per Create contraption in the miniature preview (in KB). A contraption stores its whole block structure in entity NBT - 100 KB+ has been observed in practice.
+	#Contraption 复合本身永不裁剪，所以该值实际是「其它键的裁剪门槛」，同时决定工厂 BE 的 NBT 与客户端同步包的体积增量。
+	#The Contraption compound itself is never trimmed, so this value bounds the other keys and the resulting block-entity NBT / client sync payload growth.
+	#硬上限 = 该值 × 4。默认 192（KB）；范围 4~1024（上限收紧到 1024：再大就可能把实体表顶过 2 MB 的客户端 NBT 配额）。
+	#Hard limit = 4x this value. Default 192 (KB); range 4-1024 (capped: larger values risk exceeding the client's 2 MB NBT quota).
+	# Default: 192
+	# Range: 4 ~ 1024
+	previewContraptionMaxKb = 192
+	#裁剪时的「小键保护」阈值（单位 KB）：小于该体积的键一律保留。
+	#Small-key protection threshold for trimming (in KB): keys smaller than this are never removed.
+	#为什么不建议设 0：实测把装置的 Axis(38 字节) 丢掉后，Create 会静默不再旋转该装置（ControlledContraptionEntity.applyLocalTransforms 里 if (axis != null) 才旋转）。
+	#Why 0 is discouraged: dropping a contraption's Axis (38 bytes) silently stops Create from rotating it (applyLocalTransforms only rotates when axis != null).
+	#默认 1（KB）；范围 0~64（0 = 关闭保护）。
+	#Default 1 (KB); range 0-64 (0 disables the protection).
+	# Default: 1
+	# Range: 0 ~ 64
+	previewTrimMinKeyKb = 1
+	#单条实体超过该体积时打一条日志（提醒快照/同步会明显变大），但不丢弃（单位 KB）。
+	#Log when a single captured entity exceeds this size (payload grows noticeably); it is still kept (in KB).
+	#默认 48（KB）；范围 1~8192。
+	#Default 48 (KB); range 1-8192.
+	# Default: 48
+	# Range: 1 ~ 8192
+	previewBigEntityWarnKb = 48
+	#快照里整张实体表的总体积上限（单位 KB）：超过就按「到取景盒中心的距离」丢弃剩余条目。
+	#Total budget of the whole entity table in one snapshot (in KB); the rest is dropped by distance.
+	#为什么必须有：实体表随方块实体 update tag 同步，而客户端读 NBT 有 2 MB 硬配额（FriendlyByteBuf.DEFAULT_NBT_QUOTA），越界会导致区块包解析失败/断线。
+	#Why mandatory: the table rides the block-entity update tag and the client enforces a 2 MB NBT quota (FriendlyByteBuf.DEFAULT_NBT_QUOTA); exceeding it breaks chunk packets.
+	#默认 1024（1 MB）；范围 64~1536。上限收到 1536 而不是 2048：这条路会把快照随包一次性送给客户端（carryPreviewOnce / FULL 模式），贴着 2 MB 的 NBT 配额太险。配套地，previewContraptionMaxKb 的上限收到 1024。
+	#Default 1024 (1 MB); range 64-1536. The cap is 1536 rather than 2048 because this path can send the snapshot in a single packet (carryPreviewOnce / FULL mode), which is too close to the 2 MB NBT quota. Consequently previewContraptionMaxKb caps at 1024.
+	# Default: 1024
+	# Range: 64 ~ 1536
+	previewEntityTableMaxKb = 1024
+	#物品侧体积兜底（单位 KB）：单个工厂物品的方块实体 NBT 超过它时逐级瘦身——先丢掉预览的快照实体段（装置/动物），仍越界则丢掉整份微缩预览。
+	#Item-side size guard (in KB): when one factory item's block-entity NBT exceeds it, it is trimmed step by step - the snapshot entity section first, then the whole preview.
+	#为什么需要：物品侧原先一道闸门都没有。NBT 随 ItemStack 走进容器/槽位/实体同步包，而客户端读包内 NBT 有 2 MB 硬配额（FriendlyByteBuf.DEFAULT_NBT_QUOTA），单品越界 = 收包方解析失败/断线（方块侧已有 previewSyncMaxKb，物品侧没有）。
+	#Why: the item path previously had no gate at all. The NBT rides ItemStack sync packets while the client enforces a 2 MB NBT quota (FriendlyByteBuf.DEFAULT_NBT_QUOTA); one oversized item breaks the receiver (the block path is gated by previewSyncMaxKb, the item path was not).
+	#正常工厂 ~130 KB，一分不动；默认 1024（1 MB）；范围 16~1792。设成 16 = 故意让正常工厂越界，用于自测这条兜底（会看到 INFO/WARN 日志）。
+	#A normal factory is ~130 KB and is untouched. Default 1024 (1 MB); range 16-1792. Setting 16 deliberately trips the guard on a normal factory for self-testing (an INFO/WARN line is logged).
+	# Default: 1024
+	# Range: 16 ~ 1792
+	previewItemMaxKb = 1024
+	#服务端：微缩快照是否随方块实体 NBT 一起发给客户端。FULL = 随包发（旧行为）；ON_DEMAND = 只发轻量版本号，客户端要渲染时才索取（省流量）。
+	#Server: whether the miniature snapshot rides the block-entity update tag. FULL = yes (old behaviour); ON_DEMAND = only a revision number, the client asks when it renders.
+	#ON_DEMAND 下装旧版本本模组的客户端会静默看不到微缩（不崩不断线），服务端登录时检测到会自动整体回退到 FULL。
+	#With ON_DEMAND an outdated client of this mod silently shows no miniature; the server detects that on login and falls back to FULL globally.
+	#Allowed Values: FULL, ON_DEMAND
+	previewSyncMode = "ON_DEMAND"
+	#客户端：渲染工厂时是否主动索取快照（本地缓存命中就不请求；服务端不支持时一次都不发）。
+	#Client: whether to request the snapshot when rendering a factory (cache hits send nothing; nothing is sent when the server does not support it).
+	#Allowed Values: FULL, ON_DEMAND
+	previewRequestMode = "ON_DEMAND"
+	#客户端请求半径（格）。比渲染 LOD 小，避免在边缘反复请求。默认 48；范围 8~128。
+	#Client request radius in blocks; smaller than the render LOD to avoid edge thrash. Default 48; range 8-128.
+	# Default: 48
+	# Range: 8 ~ 128
+	previewRequestRadius = 48
+	#同一工厂两次请求的最小间隔（tick）。默认 20；范围 1~200。
+	#Minimum ticks between two requests for the same factory. Default 20; range 1-200.
+	# Default: 20
+	# Range: 1 ~ 200
+	previewRequestCooldownTicks = 20
+	#同一工厂最多尝试几次（指数退避），超过本会话放弃。默认 4；范围 1~16。
+	#Max attempts per factory (exponential backoff), then give up for the session. Default 4; range 1-16.
+	# Default: 4
+	# Range: 1 ~ 16
+	previewRequestMaxAttempts = 4
+	#每 tick 最多发起几个请求（一次性走进一堆工厂时的闸门）。默认 2；范围 1~16。
+	#Max requests issued per tick (burst guard when many factories come into view). Default 2; range 1-16.
+	# Default: 2
+	# Range: 1 ~ 16
+	previewRequestPerTick = 2
+	#单个响应包的体积上限（KB），超过则服务端回 TOO_BIG 不发（客户端读 NBT 有 2 MB 硬配额）。
+	#Max size of a single response payload (KB); larger ones are answered with TOO_BIG (the client enforces a 2 MB NBT quota).
+	#默认 1024（1 MB）；范围 16~2048。
+	#Default 1024 (1 MB); range 16-2048.
+	# Default: 1024
+	# Range: 16 ~ 2048
+	previewSyncMaxKb = 1024
+	#服务端愿意响应请求的最大距离（格），比请求半径宽，防远程探测。默认 128；范围 16~512。
+	#Server-side max distance to answer requests (blocks); wider than the request radius to prevent remote probing. Default 128; range 16-512.
+	# Default: 128
+	# Range: 16 ~ 512
+	previewSyncMaxDistance = 128
+	#客户端快照缓存软上限（KB），超出按 LRU 淘汰。默认 16384（16 MB）；范围 1024~262144。
+	#Soft cap of the client-side snapshot cache (KB); LRU eviction beyond it. Default 16384 (16 MB); range 1024-262144.
+	# Default: 16384
+	# Range: 1024 ~ 262144
+	previewCacheMaxKb = 16384

@@ -512,15 +512,21 @@
 		{
 			dependencies: ["59416744F8E7ABE8"]
 			icon: {
-				id: "create_nested_factory:sturdy_alloy_ingot"
+				components: {
+					"ftbquests:missing_item": "create_nested_factory:sturdy_alloy_ingot"
+				}
+				id: "ftbquests:missing_item"
 			}
 			id: "34D552E8494DF63D"
 			rewards: [{
 				count: 16
 				id: "5080B0C46A0AEC7D"
 				item: {
+					components: {
+						"ftbquests:missing_item": "create_nested_factory:sturdy_alloy_ingot"
+					}
 					count: 1
-					id: "create_nested_factory:sturdy_alloy_ingot"
+					id: "ftbquests:missing_item"
 				}
 				type: "item"
 			}]
@@ -528,13 +534,13 @@
 				{
 					count: 8L
 					id: "16D58593C04DB536"
-					item: { count: 1, id: "create_nested_factory:soaked_sturdy_alloy_ingot" }
+					item: { components: { "ftbquests:missing_item": "create_nested_factory:soaked_sturdy_alloy_ingot" }, count: 1, id: "ftbquests:missing_item" }
 					type: "item"
 				}
 				{
 					count: 8L
 					id: "66E8DDA1FB937EA9"
-					item: { count: 1, id: "create_nested_factory:sturdy_alloy_ingot" }
+					item: { components: { "ftbquests:missing_item": "create_nested_factory:sturdy_alloy_ingot" }, count: 1, id: "ftbquests:missing_item" }
 					type: "item"
 				}
 			]
@@ -548,15 +554,18 @@
 				count: 16
 				id: "30AC791449EF5440"
 				item: {
+					components: {
+						"ftbquests:missing_item": "create_nested_factory:soaked_sturdy_alloy_sheet"
+					}
 					count: 1
-					id: "create_nested_factory:soaked_sturdy_alloy_sheet"
+					id: "ftbquests:missing_item"
 				}
 				type: "item"
 			}]
 			tasks: [{
 				count: 8L
 				id: "3053D885FE18DD82"
-				item: { count: 1, id: "create_nested_factory:sturdy_alloy_sheet" }
+				item: { components: { "ftbquests:missing_item": "create_nested_factory:sturdy_alloy_sheet" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 16.0d
@@ -567,7 +576,7 @@
 			id: "1408793381C97EC0"
 			tasks: [{
 				id: "272B9561D47AA824"
-				item: { count: 1, id: "create_nested_factory:sturdy_casing" }
+				item: { components: { "ftbquests:missing_item": "create_nested_factory:sturdy_casing" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 12.0d
@@ -578,7 +587,7 @@
 			id: "058676663FEB137F"
 			tasks: [{
 				id: "32BD96EB6FD4F01D"
-				item: { count: 1, id: "create_nested_factory:space_expand_mechanism" }
+				item: { components: { "ftbquests:missing_item": "create_nested_factory:space_expand_mechanism" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 9.0d
@@ -589,7 +598,7 @@
 			id: "214D1C36178640C8"
 			tasks: [{
 				id: "7BC854E64B648E49"
-				item: { count: 1, id: "create_nested_factory:space_collapse_mechanism" }
+				item: { components: { "ftbquests:missing_item": "create_nested_factory:space_collapse_mechanism" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 15.0d
@@ -600,7 +609,7 @@
 			id: "11C52348E74D5414"
 			tasks: [{
 				id: "6B9C9479ED96634D"
-				item: { count: 1, id: "create_nested_factory:nested_factory" }
+				item: { components: { "ftbquests:missing_item": "create_nested_factory:nested_factory" }, count: 1, id: "ftbquests:missing_item" }
 				type: "item"
 			}]
 			x: 10.5d

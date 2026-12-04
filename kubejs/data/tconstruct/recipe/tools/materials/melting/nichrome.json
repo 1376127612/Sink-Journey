@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input": "tconstruct:nichrome",
-  "result": {
-    "amount": 90,
-    "tag": "c:molten_nichrome"
-  },
-  "temperature": 1400
-}

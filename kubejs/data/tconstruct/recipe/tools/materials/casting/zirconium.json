@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 90,
-    "tag": "c:molten_zirconium"
-  },
-  "output": "tconstruct:zirconium",
-  "temperature": 1855
-}

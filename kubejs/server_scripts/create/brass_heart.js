@@ -8,12 +8,12 @@
 //
 // 黄铜之心：序列装配，以精密构件组为底料，
 //   每轮循环依次：
-//     1. 机械手施加 1 个扩展构件
+//     1. 机械手施加 1 个 IO 拓展方块（createcmpor:io_extension）
 //     2. 机械手施加 1 个精密构件组
 //     3. 压床压制
 //   共循环 8 次
 //
-// 嵌套工厂：原配方中的精密构件替换为黄铜之心
+// 平行评估启动棒：原配方中的木棍替换为黄铜之心
 // ============================================================
 
 ServerEvents.recipes(event => {
@@ -42,7 +42,7 @@ ServerEvents.recipes(event => {
                 type: 'create:deploying',
                 ingredients: [
                     { item: 'kubejs:incomplete_brass_heart' },
-                    { item: 'create_nested_factory:space_expand_mechanism' }
+                    { item: 'createcmpor:io_extension' }
                 ],
                 results: [
                     { id: 'kubejs:incomplete_brass_heart' }
@@ -74,17 +74,14 @@ ServerEvents.recipes(event => {
         loops: 8
     }).id('kubejs:sequenced_assembly/brass_heart')
 
-    // ---- 嵌套工厂：精密构件 -> 黄铜之心 ----
-    event.remove({ id: 'create_nested_factory:nested_factory' })
-    event.shaped('create_nested_factory:nested_factory', [
-        'BEB',
-        'SCS',
+    // ---- 平行评估启动棒：木棍 -> 黄铜之心 ----
+    event.remove({ id: 'createcmpor:launcher_stick' })
+    event.shaped('createcmpor:launcher_stick', [
+        ' B ',
+        ' B ',
         'BHB'
     ], {
-        B: 'create:brass_sheet',
-        E: 'create:electron_tube',
-        S: 'create:sturdy_sheet',
-        C: 'create:bound_cardboard_block',
+        B: 'minecraft:stick',
         H: 'kubejs:brass_heart'
-    }).id('create_nested_factory:nested_factory')
+    }).id('createcmpor:launcher_stick')
 })

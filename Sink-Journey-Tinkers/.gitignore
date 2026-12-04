@@ -1,0 +1,15 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+.idea
+*.iml
+out/
+
+### 本地模组依赖（匠魂本体，不提交） ###
+libs/
+repo/
+
+### 运行时 ###
+run/

@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_melting",
-  "input": "tconstruct:gallium",
-  "result": {
-    "amount": 90,
-    "tag": "c:molten_gallium"
-  },
-  "temperature": 30
-}

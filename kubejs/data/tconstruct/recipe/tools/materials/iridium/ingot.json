@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/iridium_ingot"
-  },
-  "material": "tconstruct:iridium",
-  "needed": 1,
-  "value": 1
-}

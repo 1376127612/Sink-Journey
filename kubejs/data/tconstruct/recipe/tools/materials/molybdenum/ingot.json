@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/molybdenum"
-  },
-  "material": "tconstruct:molybdenum",
-  "needed": 1,
-  "value": 1
-}

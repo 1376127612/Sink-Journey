@@ -378,3 +378,26 @@ AStages 在 `ServerStartingEvent` 读这份文件，**改完要重启**，`/relo
 3. **高熔点四种的产线**：钼、铌、钽、铱的熔点在 2500–3000，冶炼炉到不了；
    §6 只把配方与温度写对，IU 高温炉 → 铸造台这条路线要不要写进任务，等启动验过再定。
 4. **熔体统一后的流程**：§5 只统一了 id，哪台机器熔、哪条产线先建还没排。
+
+---
+
+## 11. 2026-12-04：材料与熔体搬进附属模组
+
+原先写在 `kubejs/` 里的这批内容现在归 **`Sink-Journey-Tinkers`**（modid `sjtinkers`，
+jar 已装进 `mods/`），KubeJS 侧已删除，避免同一批材料被注册两次：
+
+| 原先在这里 | 现在在 |
+| --- | --- |
+| `startup_scripts/metallurgy/ticon_fluids.js`（27 种熔体） | 模组的 `SJTFluids`（Java，`tconstruct:molten_<metal>`，仍不带方块与桶） |
+| `data/tconstruct/tinkering/materials/{definition,stats,traits}/<m>.json`（27 种） | 模组 jar 的同名路径 |
+| `data/tconstruct/recipe/tools/materials/<m>/{ingot,casting,melting}.json`、`recipe/smeltery/melting/metal/<m>/` | 模组 jar 的同名路径 |
+| `assets/tconstruct/lang/{zh_cn,en_us}.json`（135 条） | 模组 jar 的同名路径 |
+| —（KubeJS 的 `.tag([...])` 运行时标签） | `data/c/tags/fluid/molten_<m>.json`，单成员、不 replace |
+
+**id 一个都没改**：材料是 `tconstruct:<metal>`、熔体是 `tconstruct:molten_<metal>`，
+所以老存档里的工具、机器里的熔体和所有按标签写的配方都不受影响。数值也是原样搬的，没有重算。
+
+附属模组在 DJ2 那一侧另外加了 13 种材料（魔力钢 / 泰拉钢 / 源质钢 / 活木 / 赛特斯石英 /
+福鲁伊克斯 / 星辉金属 / 红宝石 / 蓝宝石 / 橄榄石 / 精炼黑曜石 / 精炼萤石 / 戴斯）和
+Tinkers' Addons 的两件机制（额外强化位的四件工具箱、改良 auto-repair），
+口径见附属仓库的 `docs/PORT_SCOPE.md`。

@@ -1,0 +1,54 @@
+[
+  {
+    "user": {
+      "type": "player",
+      "name": "bjdhhh",
+      "uniqueId": "6a0672a7-06d9-429d-a5d9-196c2751cd69"
+    },
+    "time": 1796360283796,
+    "type": "Heap dump summary",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/yfmekSQaNV"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "bjdhhh",
+      "uniqueId": "6a0672a7-06d9-429d-a5d9-196c2751cd69"
+    },
+    "time": 1796359315498,
+    "type": "Heap dump",
+    "data": {
+      "type": "file",
+      "value": "C:\\Users\\Administrator\\pcl\\.minecraft\\versions\\Sink Journey\\config\\spark\\heap-2026-12-04_12.41.47.hprof"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "bjdhhh",
+      "uniqueId": "6a0672a7-06d9-429d-a5d9-196c2751cd69"
+    },
+    "time": 1796358415340,
+    "type": "Profiler",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/cWB6L6sw4z"
+    }
+  },
+  {
+    "user": {
+      "type": "player",
+      "name": "bjdhhh",
+      "uniqueId": "6a0672a7-06d9-429d-a5d9-196c2751cd69"
+    },
+    "time": 1796358096282,
+    "type": "Heap dump summary",
+    "data": {
+      "type": "url",
+      "value": "https://spark.lucko.me/lFnFVtOO47"
+    }
+  }
+]

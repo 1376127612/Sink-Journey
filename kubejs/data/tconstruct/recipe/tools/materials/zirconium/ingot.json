@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material",
-  "ingredient": {
-    "item": "industrialupgrade:itemingots/zirconium"
-  },
-  "material": "tconstruct:zirconium",
-  "needed": 1,
-  "value": 1
-}

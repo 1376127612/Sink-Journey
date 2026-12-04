@@ -1,9 +1,0 @@
-{
-  "type": "tconstruct:material_fluid",
-  "fluid": {
-    "amount": 90,
-    "tag": "c:molten_niobium"
-  },
-  "output": "tconstruct:niobium",
-  "temperature": 2477
-}
